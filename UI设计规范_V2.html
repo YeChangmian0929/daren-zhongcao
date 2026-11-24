@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>达人种草 · UI 设计规范 V2.1（橙色主题）</title>
+<style>
+/* ============================================================
+   DESIGN TOKENS · V2 · 橙色主题
+   4px 基数｜10 级品牌色阶｜语义色独立｜状态六态齐全
+   ============================================================ */
+:root{
+  --dialog-min-width:400px;--dialog-min-height:180px;--dialog-edge:24px;
+  /* Brand · 橙 */
+  --o-50:#FFF5EE; --o-100:#FFE8D6; --o-200:#FFD0AA; --o-300:#FFB277;
+  --o-400:#FF8F45; --o-500:#FF6A00; --o-600:#ED5C00; --o-700:#C74A00;
+  --o-800:#9E3A00; --o-900:#742B00;
+  /* Neutral */
+  --n-0:#FFFFFF; --n-25:#FDFDFE; --n-50:#F7F8FA; --n-100:#F1F3F6;
+  --n-200:#E7EAF0; --n-300:#D8DDE6; --n-400:#B9C0CC; --n-500:#8C95A6;
+  --n-600:#646E80; --n-700:#454E5E; --n-800:#2B3240; --n-900:#171C26;
+  /* Semantic */
+  --ok:#12A26B;   --ok-soft:#E8F8F1;  --ok-ink:#0B7A50;
+  --warn:#E8901A; --warn-soft:#FFF4E2; --warn-ink:#A9640A;
+  --err:#E5483F;  --err-soft:#FDECEA;  --err-ink:#B93028;
+  --info:#2E6BE6; --info-soft:#EAF1FF; --info-ink:#1D4FB8;
+  /* Chart palette：橙为主序列，蓝色仅作对比，不用彩虹色 */
+  --c1:#FF6A00; --c2:#FFA45C; --c3:#2E6BE6; --c4:#7FA0F2;
+  --c5:#12A26B; --c6:#7FD1AC; --c7:#8B5CF6; --c8:#B9C0CC;
+  /* Alias */
+  --brand:var(--o-600); --brand-base:var(--o-500); --brand-soft:var(--o-50);
+  --bg:var(--n-50); --surface:var(--n-0); --surface-2:var(--n-25);
+  --text:var(--n-900); --text-2:var(--n-600); --text-3:var(--n-500);
+  --line:var(--n-200); --line-2:var(--n-300);
+  /* Type */
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+  --fs-xs:11px; --fs-sm:12px; --fs-md:13px; --fs-lg:14px;
+  --fs-xl:16px; --fs-2xl:20px; --fs-3xl:28px; --fs-4xl:36px;
+  /* Spacing · 4px base */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px;
+  --s-6:24px; --s-8:32px; --s-10:40px; --s-12:48px; --s-16:64px;
+  /* Radius */
+  --r-xs:4px; --r-sm:6px; --r-md:10px; --r-lg:14px; --r-xl:20px; --r-full:999px;
+  /* Elevation */
+  --sh-1:0 1px 2px rgba(23,28,38,.04),0 1px 3px rgba(23,28,38,.03);
+  --sh-2:0 2px 8px rgba(23,28,38,.06),0 1px 2px rgba(23,28,38,.04);
+  --sh-3:0 8px 24px rgba(23,28,38,.10),0 2px 6px rgba(23,28,38,.05);
+  --sh-4:0 20px 48px rgba(23,28,38,.16),0 4px 12px rgba(23,28,38,.06);
+  --sh-brand:0 4px 12px rgba(237,92,0,.22);
+  /* Z-index */
+  --z-base:1; --z-sticky:20; --z-nav:60; --z-drawer:80; --z-modal:100; --z-toast:120;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:var(--fs-md);line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;font-size:inherit}
+button{cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--o-200);color:var(--o-900)}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ============================ 规范站外壳 ============================ */
+.app{display:flex;min-height:100vh}
+.side{
+  width:236px;flex:none;background:var(--n-0);border-right:1px solid var(--line);
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:var(--z-nav);
+}
+.side-brand{padding:22px 20px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.logo{
+  width:32px;height:32px;border-radius:var(--r-md);flex:none;
+  background:linear-gradient(135deg,var(--o-400),var(--o-600));
+  display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;
+  box-shadow:var(--sh-brand);
+}
+.side-brand b{font-size:14px;font-weight:700;letter-spacing:-.2px;display:block;line-height:1.3}
+.side-brand small{font-size:11px;color:var(--text-3);letter-spacing:.4px}
+.side-nav{flex:1;overflow-y:auto;padding:14px 10px 20px}
+.side-nav .grp{font-size:10.5px;color:var(--text-3);letter-spacing:1.2px;padding:14px 12px 6px;font-weight:600}
+.side-nav a{
+  display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:var(--r-sm);
+  font-size:12.5px;color:var(--text-2);margin-bottom:2px;transition:all .15s;
+}
+.side-nav a i{font-style:normal;font-size:10px;color:var(--n-400);width:18px;flex:none;font-variant-numeric:tabular-nums}
+.side-nav a:hover{background:var(--n-50);color:var(--text)}
+.side-nav a.on{background:var(--o-50);color:var(--o-700);font-weight:600}
+.side-nav a.on i{color:var(--o-600)}
+.side-foot{padding:14px 20px;border-top:1px solid var(--line);font-size:11px;color:var(--text-3)}
+.side-foot b{color:var(--o-600);font-weight:600}
+.main{flex:1;min-width:0}
+.topbar{
+  height:56px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:var(--z-sticky);
+  display:flex;align-items:center;gap:14px;padding:0 40px;
+}
+.topbar .tt{font-size:13px;font-weight:600}
+.topbar .pill{
+  font-size:11px;padding:3px 9px;border-radius:var(--r-full);
+  background:var(--o-50);color:var(--o-700);font-weight:600;border:1px solid var(--o-100);
+}
+.topbar .sp{flex:1}
+.topbar .lnk{font-size:12px;color:var(--text-2);padding:6px 10px;border-radius:var(--r-sm)}
+.topbar .lnk:hover{background:var(--n-100);color:var(--text)}
+
+.sec{padding:44px 40px 56px;border-bottom:1px solid var(--line);scroll-margin-top:56px;max-width:1400px}
+.sec:last-child{border-bottom:0}
+.kicker{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--o-600);font-weight:700;letter-spacing:1.4px;margin-bottom:10px}
+.kicker::before{content:"";width:18px;height:2px;background:var(--o-500);border-radius:2px}
+.sec h2{font-size:24px;font-weight:700;letter-spacing:-.6px;line-height:1.35}
+.sec .lead{font-size:13px;color:var(--text-2);margin-top:8px;max-width:860px;line-height:1.85}
+.sec h3{font-size:15px;font-weight:650;margin:32px 0 4px;letter-spacing:-.2px}
+.sec h3:first-of-type{margin-top:28px}
+.sec .h3note{font-size:12px;color:var(--text-3);margin-bottom:16px}
+.rule{height:1px;background:var(--line);margin:28px 0 0}
+
+/* 通用小工具 */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1)}
+.demo{padding:22px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-1)}
+.demo-hd{display:flex;align-items:center;gap:8px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.demo-hd b{font-size:12.5px;font-weight:650}
+.demo-hd span{font-size:11px;color:var(--text-3)}
+.demo-hd .sp{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.metric-examples{gap:var(--s-1)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}
+.muted{color:var(--text-3)}
+.tiny{font-size:11px;color:var(--text-3);line-height:1.7}
+
+/* ============================ 组件（规范站自身即使用这套组件） ============================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:32px;padding:0 14px;border-radius:var(--r-sm);font-size:12.5px;font-weight:500;
+  border:1px solid var(--line-2);background:var(--surface);color:var(--text-2);
+  transition:all .16s;white-space:nowrap;
+}
+.btn:hover{border-color:var(--o-400);color:var(--o-600);background:var(--o-50)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--o-300);outline-offset:2px}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:var(--sh-brand)}
+.btn.primary:hover{background:var(--o-700);border-color:var(--o-700);color:#fff}
+.btn.tint{background:var(--o-50);border-color:var(--o-100);color:var(--o-700)}
+.btn.tint:hover{background:var(--o-100);border-color:var(--o-200)}
+.btn.text{border-color:transparent;background:transparent;color:var(--o-600);padding:0 8px}
+.btn.text:hover{background:var(--o-50)}
+.btn.danger{background:var(--err);border-color:var(--err);color:#fff}
+.btn.danger:hover{background:#CF3B33;border-color:#CF3B33;color:#fff}
+.btn.ghost{color:var(--text-2);border-color:transparent}
+.btn.ghost:hover{background:var(--n-100);color:var(--text)}
+.btn.lg{height:38px;padding:0 18px;font-size:13.5px}
+.btn.sm{height:26px;padding:0 10px;font-size:11.5px}
+.btn[disabled],.btn.disabled{opacity:.45;cursor:not-allowed;pointer-events:none;box-shadow:none}
+.btn.loading{pointer-events:none;color:transparent;position:relative}
+.btn.loading::after{content:"";position:absolute;width:13px;height:13px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn .ico{font-size:13px;line-height:1}
+
+.inp{
+  height:32px;width:100%;padding:0 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);
+  background:var(--surface);color:var(--text);font-size:12.5px;outline:none;transition:all .16s;
+}
+.inp::placeholder{color:var(--n-400)}
+.inp:hover{border-color:var(--n-400)}
+.inp:focus{border-color:var(--o-500);box-shadow:0 0 0 3px var(--o-100)}
+.inp:disabled{background:var(--n-50);color:var(--n-400);cursor:not-allowed}
+.inp.err{border-color:var(--err);box-shadow:0 0 0 3px var(--err-soft)}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld label{font-size:11.5px;color:var(--text-2);font-weight:500}
+.fld label .req{color:var(--err);margin-right:2px}
+.fld .hint{font-size:11px;color:var(--text-3)}
+.fld .errtip{font-size:11px;color:var(--err)}
+.field-wrap{position:relative}
+.field-wrap .pre{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--n-400);font-size:12.5px;pointer-events:none}
+.field-wrap .inp{padding-left:28px}
+.field-wrap .suf{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--n-400);font-size:11px}
+
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:var(--r-xs);font-weight:500;line-height:1.7}
+.tag.o{background:var(--o-50);color:var(--o-700);border:1px solid var(--o-100)}
+.tag.ok{background:var(--ok-soft);color:var(--ok-ink)}
+.tag.warn{background:var(--warn-soft);color:var(--warn-ink)}
+.tag.err{background:var(--err-soft);color:var(--err-ink)}
+.tag.info{background:var(--info-soft);color:var(--info-ink)}
+.tag.gray{background:var(--n-100);color:var(--n-600)}
+.tag .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+.tag.round{border-radius:var(--r-full)}
+.badge{min-width:18px;height:18px;padding:0 5px;border-radius:var(--r-full);background:var(--o-500);color:#fff;font-size:10.5px;display:inline-grid;place-items:center;font-weight:600}
+
+.tabs{display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--line)}
+.tabs .tb{padding:9px 15px;font-size:12.5px;color:var(--text-2);position:relative;transition:color .15s;white-space:nowrap}
+.tabs .tb:hover{color:var(--o-600)}
+.tabs .tb.on{color:var(--o-600);font-weight:600}
+.tabs .tb.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--o-500);border-radius:2px 2px 0 0}
+.seg{display:inline-flex;background:var(--n-100);border-radius:var(--r-sm);padding:3px;gap:2px}
+.seg button{padding:5px 14px;border-radius:var(--r-xs);font-size:12px;color:var(--text-2);transition:all .15s}
+.seg button:hover{color:var(--text)}
+.seg button.on{background:var(--surface);color:var(--o-600);font-weight:600;box-shadow:var(--sh-1)}
+
+.mcard{
+  position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:16px 18px;box-shadow:var(--sh-1);overflow:hidden;min-height:118px;
+}
+.mcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--o-500)}
+.mcard.blue::before{background:var(--c3)}
+.mcard.green::before{background:var(--ok)}
+.mcard .mc-lbl{font-size:12px;color:var(--text-2);display:flex;align-items:center;gap:5px}
+.mcard .mc-lbl .q{width:13px;height:13px;border-radius:50%;border:1px solid var(--n-300);color:var(--n-400);font-size:9px;display:grid;place-items:center;cursor:help}
+.mcard .mc-value-row{display:flex;align-items:baseline;gap:8px;min-width:0;margin-top:8px}
+.mcard .mc-val{flex:1 1 auto;min-width:0;font-size:26px;font-weight:700;letter-spacing:-1px;margin-top:0;line-height:1.15;overflow:hidden;text-overflow:ellipsis}
+.mcard .mc-val small{font-size:13px;font-weight:500;margin-right:2px;color:var(--text-2)}
+.mcard .money-display{display:inline-flex;align-items:baseline;white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.mcard .money-prefix{flex:none}
+.mcard .money-number{font-variant-numeric:tabular-nums}
+.mcard .money-display.main-money .money-unit{font-size:calc(1em - 2px);font-weight:500;color:var(--text-2);margin-left:2px}
+.mcard .mc-foot{display:flex;align-items:center;gap:3px;flex:0 0 auto;margin-top:0;font-size:11px;color:var(--text-3);white-space:nowrap}
+.mcard .mc-foot .compare{color:var(--text-3)}
+.mcard .mc-submetrics{display:grid;grid-template-columns:max-content max-content;align-self:flex-start;align-items:baseline;gap:2px 4px;margin-top:5px;color:var(--text-3);font-size:10px;line-height:1.35}
+.mcard .mc-submetrics em{font-style:normal}
+.mcard .mc-submetrics b{text-align:right;white-space:nowrap;font-weight:400;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.money-prefix{flex:none}
+.trend{font-weight:600;font-variant-numeric:tabular-nums}
+.trend.up{color:var(--ok)}
+.trend.down{color:var(--err)}
+.roi-at-or-above{color:#E5483F}.roi-below{color:#12A26B}
+.mcard .trend.up,.metric-trend-example .trend.up{color:#E5483F}
+.mcard .trend.down,.metric-trend-example .trend.down{color:#12A26B}
+.mcard .spark{display:block;width:100%;height:26px;margin-top:auto;padding-top:6px;opacity:.85}
+
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+table.dt{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px;min-width:760px}
+table.dt th{
+  background:var(--n-50);color:var(--text-2);font-weight:500;text-align:left;
+  padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;z-index:2;
+}
+table.dt th .sort{color:var(--n-400);margin-left:3px;font-size:9px}
+table.dt td{padding:10px 14px;border-bottom:1px solid var(--n-100);font-size:var(--fs-md);font-weight:400;color:var(--text);white-space:nowrap}
+table.dt tbody tr:hover td{background:var(--o-50)}
+table.dt tbody tr:last-child td{border-bottom:0}
+table.dt td.strong{color:var(--text);font-weight:600}
+table.dt td.money{font-variant-numeric:tabular-nums}
+#demoTable .total-cost{color:#2E6BE6;font-weight:600}
+#demoTable .total-gmv{color:#6D28D9;font-weight:600}
+#demoTable .demo-currency{font-size:11px;font-weight:400;color:var(--text-3);margin-right:3px}
+#demoTable :is(.total-cost,.total-gmv) .demo-currency{color:inherit}
+table.dt.compact th,table.dt.compact td{padding:4px 12px}
+table.dt.loose th,table.dt.loose td{padding:14px 16px}
+table.dt tfoot td{background:var(--n-50);font-weight:650;color:var(--text);border-top:1px solid var(--line-2)}
+.tbl-bar{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--line);border-bottom:0;border-radius:var(--r-md) var(--r-md) 0 0;background:var(--surface)}
+.tbl-bar b{font-size:13px;font-weight:650}
+.tbl-bar .sp{flex:1}
+.selbar{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--o-50);border:1px solid var(--o-100);border-bottom:0;font-size:12px;color:var(--o-700);border-radius:var(--r-md) var(--r-md) 0 0}
+.selbar b{font-weight:700}
+.pg{display:flex;align-items:center;gap:5px}
+.pg button{min-width:28px;height:28px;padding:0 7px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--text-2);font-size:12px}
+.pg button:hover:not(:disabled){border-color:var(--o-400);color:var(--o-600)}
+.pg button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.pg button:disabled{opacity:.4;cursor:not-allowed}
+
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.palette.six{grid-template-columns:repeat(6,1fr)}
+.sw{border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line);background:var(--surface);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.sw:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
+.sw .chip{height:62px;display:flex;align-items:flex-end;padding:8px}
+.sw .chip span{font-size:10px;color:rgba(255,255,255,.9);font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.light .chip span{color:rgba(23,28,38,.55);text-shadow:none}
+.sw .meta{padding:8px 10px}
+.sw .meta b{font-size:11.5px;font-weight:650;display:block}
+.sw .meta code{font-size:10.5px;color:var(--text-3);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.sw .meta em{font-size:10.5px;color:var(--text-3);font-style:normal;display:block;margin-top:3px;line-height:1.5}
+.sem{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sem .sb{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;background:var(--surface)}
+.sem .sb .bar{height:30px;border-radius:var(--r-xs);margin-bottom:9px}
+.sem .sb b{font-size:12px;display:block}
+.sem .sb code{font-size:10.5px;color:var(--text-3);font-family:ui-monospace,Menlo,monospace}
+.sem .sb p{font-size:11px;color:var(--text-3);margin-top:6px;line-height:1.6}
+
+.pr{display:flex;height:34px;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line);font-size:11px;font-weight:600}
+.pr div{display:grid;place-items:center;color:#fff}
+.type-row{display:grid;grid-template-columns:90px 130px 1fr;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--n-100)}
+.type-row:last-child{border-bottom:0}
+.type-row .tk{font-size:11px;color:var(--text-3);font-family:ui-monospace,Menlo,monospace}
+.type-row .tv{font-size:11px;color:var(--o-600);font-weight:600}
+.spacing-row{display:flex;align-items:center;gap:14px;padding:7px 0}
+.spacing-row .lb{width:104px;font-size:11px;color:var(--text-3);font-family:ui-monospace,Menlo,monospace;text-align:right;flex:none}
+.spacing-row .blk{height:14px;background:linear-gradient(90deg,var(--o-300),var(--o-500));border-radius:3px}
+.spacing-row .vv{font-size:11px;color:var(--text-2);font-weight:600;flex:none}
+.shape{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;text-align:center}
+.shape .bx{height:76px;background:var(--o-50);border:1px solid var(--o-200);display:grid;place-items:center;font-size:11px;color:var(--o-700);font-weight:600}
+.shape small{display:block;margin-top:7px;font-size:10.5px;color:var(--text-3)}
+.shbox{background:var(--surface);border-radius:var(--r-md);padding:20px;text-align:center;font-size:12px;color:var(--text-2)}
+
+.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;box-shadow:var(--sh-1)}
+.pcard .pn{font-size:11px;font-weight:700;color:var(--o-600);letter-spacing:1px}
+.pcard h4{font-size:14px;margin:10px 0 7px;font-weight:650}
+.pcard p{font-size:11.5px;color:var(--text-2);line-height:1.8}
+.meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.meta-i{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px}
+.meta-i span{font-size:11px;color:var(--text-3);display:block}
+.meta-i b{font-size:15px;font-weight:700;margin-top:4px;display:block;letter-spacing:-.3px}
+
+.cmp{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.cmp th{background:var(--n-50);text-align:left;padding:11px 14px;font-weight:600;color:var(--text-2);font-size:11.5px;border-bottom:1px solid var(--line)}
+.cmp td{padding:11px 14px;border-bottom:1px solid var(--n-100);vertical-align:top;line-height:1.7}
+.cmp tr:last-child td{border-bottom:0}
+.cmp td:first-child{font-weight:600;color:var(--text);width:130px}
+.cmp .old{color:var(--text-3)}
+.cmp .new{color:var(--text)}
+.cmp .gain{color:var(--ok);font-weight:600}
+
+.code{
+  background:var(--n-900);color:#E9EDF5;border-radius:var(--r-md);padding:18px 20px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.9;
+  overflow-x:auto;white-space:pre;
+}
+.code .k{color:#FFB277}.code .v{color:#9FD3B4}.code .c{color:#6E7A8F}
+.steps{counter-reset:st;list-style:none}
+.steps li{counter-increment:st;position:relative;padding:0 0 16px 34px;font-size:12.5px;color:var(--text-2);line-height:1.8}
+.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--o-50);border:1px solid var(--o-100);color:var(--o-700);font-size:11px;font-weight:700;display:grid;place-items:center}
+.steps li b{color:var(--text);font-weight:600}
+.linkcard{display:flex;align-items:center;gap:16px;padding:20px;background:linear-gradient(120deg,var(--o-50),var(--surface) 70%);border:1px solid var(--o-100);border-radius:var(--r-md);transition:all .16s}
+.linkcard:hover{box-shadow:var(--sh-2);transform:translateY(-2px);border-color:var(--o-200)}
+.linkcard .ic{width:44px;height:44px;border-radius:var(--r-md);background:var(--brand);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:var(--sh-brand);flex:none}
+.linkcard h4{font-size:15px;font-weight:650}
+.linkcard p{font-size:12px;color:var(--text-2);margin-top:4px}
+.linkcard .go{margin-left:auto;color:var(--o-600);font-weight:600;font-size:12.5px;white-space:nowrap}
+
+/* 图表小样 */
+.chart-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px}
+.chart-box h4{font-size:12.5px;font-weight:650;margin-bottom:2px}
+.chart-box p{font-size:11px;color:var(--text-3);margin-bottom:12px}
+.brow{display:grid;grid-template-columns:82px 1fr 74px;gap:9px;align-items:center;font-size:11px;margin-bottom:9px}
+.brow .nm{color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btrack{height:9px;background:var(--n-100);border-radius:var(--r-full);overflow:hidden}
+.bfill{height:100%;border-radius:var(--r-full)}
+.brow .vv{text-align:right;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.donut{width:152px;height:152px;border-radius:50%;margin:0 auto;position:relative}
+.donut::after{content:"";position:absolute;inset:25px;background:var(--surface);border-radius:50%}
+.donut .ctr{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-size:11.5px;font-weight:700;text-align:center;line-height:1.4;white-space:nowrap}
+.legend{display:flex;flex-direction:column;gap:7px;font-size:11px;color:var(--text-2)}
+.legend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:6px}
+
+/* 反馈 / 空态 / 骨架 */
+.empty{padding:34px 16px;text-align:center;color:var(--text-3)}
+.empty .ei{width:52px;height:52px;margin:0 auto 12px;border-radius:var(--r-md);background:var(--n-100);display:grid;place-items:center;font-size:22px;color:var(--n-400)}
+.empty b{display:block;font-size:13px;color:var(--text-2);font-weight:600}
+.empty p{font-size:11.5px;margin-top:4px}
+.skl{height:11px;border-radius:var(--r-xs);background:linear-gradient(90deg,var(--n-100) 25%,var(--n-200) 50%,var(--n-100) 75%);background-size:200% 100%;animation:shim 1.4s infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.toast{
+  position:fixed;right:24px;bottom:24px;z-index:var(--z-toast);
+  background:var(--n-900);color:#fff;padding:11px 16px;border-radius:var(--r-sm);
+  font-size:12.5px;box-shadow:var(--sh-4);display:flex;align-items:center;gap:8px;
+  opacity:0;transform:translateY(10px);pointer-events:none;transition:all .22s;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast .ok{color:#7FD1AC;font-weight:700}
+.mask{position:fixed;inset:0;background:rgba(23,28,38,.42);z-index:var(--z-modal);display:none;align-items:center;justify-content:center;padding:var(--dialog-edge)}
+.mask.show{display:flex}
+.modal{background:var(--surface);border-radius:var(--r-lg);width:var(--dialog-min-width);max-width:100%;max-height:min(400px,calc(100dvh - 48px));box-shadow:var(--sh-4);overflow:hidden;display:flex;flex-direction:column;min-width:min(var(--dialog-min-width),100%,calc(100vw - 2 * var(--dialog-edge)));min-height:min(var(--dialog-min-height),calc(100dvh - 2 * var(--dialog-edge)))}
+.modal .mh{height:52px;min-height:52px;flex:none;padding:0 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.modal .mh b{font-size:16px;font-weight:650;flex:none;max-width:65%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal .mh .sub{min-width:0;flex:1;font-size:12px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal .mh .x{margin-left:auto;color:var(--text-3);font-size:20px;line-height:1;width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border-radius:var(--r-sm)}
+.modal .mb{padding:16px 20px;font-size:13px;color:var(--text-2);line-height:1.6;flex:1 1 auto;min-height:0;overflow:auto}
+.modal .mf{min-height:52px;flex:none;padding:10px 20px;background:var(--n-50);border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px}
+/* 表单与弹窗规格（V2.2 补齐） */
+.modal.wide{width:640px;max-height:min(640px,calc(100dvh - 48px))}
+@media(max-width:600px){:root{--dialog-edge:16px}.modal,.modal.wide{max-height:calc(100dvh - 32px)}.modal .mh{padding:0 16px;gap:8px}.modal .mf{flex-wrap:wrap}.modal .mf>span{flex-basis:100%}}
+.stbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.stbl th{text-align:left;background:var(--n-50);color:var(--text-2);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.stbl td{padding:8px 10px;border-bottom:1px solid var(--n-100);color:var(--text-2);line-height:1.7;vertical-align:top}
+.stbl td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
+.stbl code{background:var(--n-100);padding:1px 5px;border-radius:3px;font-size:10.5px;color:var(--o-700)}
+.fsec{font-size:12px;font-weight:650;color:var(--text);margin:2px 0 14px;display:flex;align-items:center;gap:8px}
+.fsec:not(:first-child){margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
+.fsec .n{width:18px;height:18px;border-radius:50%;background:var(--o-50);color:var(--o-700);display:grid;place-items:center;font-size:10px;font-weight:700;flex:none}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.fitem{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fitem.full{grid-column:1/-1}
+.fitem>label{font-size:11.5px;color:var(--text-2);font-weight:500}
+.fitem>label .req{color:var(--err);margin-right:2px}
+.fitem .hint{font-size:10.5px;color:var(--text-3);line-height:1.5}
+.fitem .errtip{font-size:10.5px;color:var(--err)}
+.calcbox{background:var(--o-50);border:1px solid var(--o-100);border-radius:var(--r-sm);padding:12px 14px;font-size:11.5px;color:var(--o-800);line-height:1.9}
+.calcbox .cr{display:flex;justify-content:space-between;gap:16px}
+.calcbox .cr b{font-weight:700;font-variant-numeric:tabular-nums}
+.calcbox .cr.main{padding-top:6px;margin-top:4px;border-top:1px dashed var(--o-200);font-size:12px}
+.formfoot{display:flex;align-items:center;gap:10px;padding:12px 0 0;margin-top:16px;border-top:1px solid var(--line)}
+.formfoot .sp{flex:1}
+.formfoot .m-note{font-size:11px;color:var(--text-3)}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr}}
+.notice{display:flex;gap:11px;padding:12px 14px;border-radius:var(--r-sm);font-size:12px;line-height:1.75}
+.notice.warn{background:var(--warn-soft);color:var(--warn-ink);border:1px solid #F5DFB8}
+.notice.info{background:var(--info-soft);color:var(--info-ink);border:1px solid #D3E2FF}
+.notice .ni{font-weight:700;flex:none}
+.navprev{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--surface)}
+.np-top{height:38px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 14px;font-size:11px;color:var(--text-2)}
+.np-top .lg{width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,var(--o-400),var(--o-600))}
+.np-top .ni{display:flex;gap:12px}
+.np-top .ni em{font-style:normal;color:var(--o-600);font-weight:600;border-bottom:2px solid var(--o-500);padding-bottom:9px}
+.np-side{height:150px;display:flex}
+.np-side .sb{width:112px;background:var(--n-800);padding:10px 0;flex:none}
+.np-side .sb div{font-size:10px;color:#A8B0C0;padding:6px 12px}
+.np-side .sb div.on{background:rgba(255,106,0,.16);color:#FFB277;border-left:2px solid var(--o-500)}
+.np-side .ct{flex:1;background:var(--n-50);padding:12px}
+.np-side .ct i{display:block;height:8px;background:var(--n-200);border-radius:3px;margin-bottom:7px}
+.np-side .ct i:nth-child(2){width:70%}.np-side .ct i:nth-child(3){width:85%}
+
+@media(max-width:1100px){
+  .grid4,.principles,.meta-grid{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .palette{grid-template-columns:repeat(4,1fr)}
+  .palette.six{grid-template-columns:repeat(4,1fr)}
+  .sem{grid-template-columns:repeat(2,1fr)}
+  .sec{padding:32px 24px 44px}
+  .topbar{padding:0 24px}
+}
+@media(max-width:760px){
+  .side{display:none}
+  .grid2,.grid3,.grid4,.principles,.meta-grid,.palette,.sem,.shape{grid-template-columns:1fr}
+  .palette.six{grid-template-columns:repeat(2,1fr)}
+  .sec{padding:26px 16px 36px}
+  .topbar{padding:0 16px}
+}
+.metric-layout-example{margin:12px 0 0}.metric-layout-example img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}.metric-layout-example figcaption{margin-top:6px;color:var(--text-2);font-size:12px}@media(max-width:700px){.metric-layout-example img{max-width:390px}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ 目录 ============ -->
+  <aside class="side">
+    <div class="side-brand">
+      <div class="logo">种</div>
+      <div><b>Design System</b><small>达人种草 · V2</small></div>
+    </div>
+    <nav class="side-nav" id="nav">
+      <div class="grp">概览</div>
+      <a href="#s1" class="on"><i>01</i>版本概览</a>
+      <a href="#s2"><i>02</i>设计原则</a>
+      <div class="grp">基础 Foundation</div>
+      <a href="#s3"><i>03</i>色彩体系</a>
+      <a href="#s4"><i>04</i>字体排版</a>
+      <a href="#s5"><i>05</i>间距 · 形状 · 层级</a>
+      <div class="grp">组件 Components</div>
+      <a href="#s6"><i>06</i>组件库</a>
+      <a href="#s7"><i>07</i>图表与数据色板</a>
+      <div class="grp">交付 Delivery</div>
+      <a href="#s8"><i>08</i>V1 → V2 迭代对照</a>
+      <a href="#s9"><i>09</i>页面设计稿</a>
+      <a href="#s10"><i>10</i>开发交付清单</a>
+      <a href="#s11"><i>11</i>飞书通知设置</a>
+    </nav>
+    <div class="side-foot">主题色 <b>Orange #FF6A00</b><br>版本 V2.1 · 2026-11-20</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <span class="tt">UI 设计规范</span>
+      <span class="pill">V2.1 橙色主题</span>
+      <span class="sp"></span>
+      <a class="lnk" href="#s8">迭代对照</a>
+      <a class="lnk" href="新版本页面设计稿_V2.html">打开页面设计稿 →</a>
+    </div>
+
+    <!-- 01 概览 -->
+    <section class="sec" id="s1">
+      <div class="kicker">OVERVIEW · 01</div>
+      <h2>达人种草<br>UI 设计规范 V2</h2>
+      <p class="lead">V2.1 展示达人种草明细；统计分析的原有示例保留在 V2.2 演示稿。以公司橙色主题为品牌锚点，建立一套完整、可复制、可直接转成 CSS 变量的设计系统；重点解决一期界面「信息无层级、颜色无语义、状态不完整」三个问题。</p>
+      <div class="meta-grid mt24">
+        <div class="meta-i"><span>版本</span><b>V2.1</b></div>
+        <div class="meta-i"><span>基线</span><b>页面复刻 V1</b></div>
+        <div class="meta-i"><span>覆盖菜单</span><b>2 个</b></div>
+        <div class="meta-i"><span>组件类别</span><b>12 类 / 60+ 态</b></div>
+      </div>
+
+      <h3>为什么不能只是"把界面刷成橙色"</h3>
+      <p class="h3note">一期页面已经用了橙色，但那是零散的，不是体系。</p>
+      <div class="grid3">
+        <div class="demo">
+          <div class="demo-hd"><b>问题 1 · 颜色无语义</b><span class="sp"></span><span class="tag err">V1</span></div>
+          <p class="tiny">品牌橙 <code>#ff6a00</code> 一个色走天下；金额用蓝色、状态色随手取，用户无法从颜色判断"这是操作、还是数据、还是告警"。hover / 按下 / 禁用也没有区分。</p>
+        </div>
+        <div class="demo">
+          <div class="demo-hd"><b>问题 2 · 信息无层级</b><span class="sp"></span><span class="tag err">V1</span></div>
+          <p class="tiny">7 个筛选条件全展开、6 张指标卡平铺、32 列表格一次怼到眼前。字号长期停在 11–12px，圆角 3–4px，缺少视觉节奏，长时间盯屏极易疲劳。</p>
+        </div>
+        <div class="demo">
+          <div class="demo-hd"><b>问题 3 · 状态不完整</b><span class="sp"></span><span class="tag err">V1</span></div>
+          <p class="tiny">只有正常态。没有空状态、加载骨架、错误提示、批量选中反馈、列配置与密度切换；一旦数据为 0 或接口慢，界面直接"空白"，用户不知道发生了什么。</p>
+        </div>
+      </div>
+      <div class="notice info mt16"><span class="ni">口径不变</span><span>本次只改视觉与交互，<b>沿用已核验口径，历史千川按最新部署说明单独统计</b>：总 GMV、总成本、ROI、云账户 ×1.0665、千川 10% 折算、锁死规则全部沿用。所有指标卡在新版中都保留口径提示入口。</span></div>
+    </section>
+
+    <!-- 02 设计原则 -->
+    <section class="sec" id="s2">
+      <div class="kicker">PRINCIPLES · 02</div>
+      <h2>四条设计原则</h2>
+      <p class="lead">这四条是后面所有令牌与组件取舍的依据，遇到冲突时按顺序裁决。</p>
+      <div class="principles mt24">
+        <div class="pcard"><div class="pn">01 / DATA FIRST</div><h4>口径优先，视觉让位于数字</h4><p>高密度经营看板里，数字是主角。装饰、渐变、动效只用于建立层级与引导视线，不抢数值。所有金额等宽对齐、保留两位小数、单位弱化处理。</p></div>
+        <div class="pcard"><div class="pn">02 / ORANGE AS SIGNAL</div><h4>橙色是信号，不是背景</h4><p>橙色只出现在四处：品牌标识、主操作按钮、当前激活态、正向强调（重点指标 / 增长）。界面橙色面积控制在 <b>5–8%</b>，大额背景一律中性色，避免长时间使用的视觉疲劳。</p></div>
+        <div class="pcard"><div class="pn">03 / DENSITY CONTROL</div><h4>密度可控，交给用户</h4><p>表格默认紧凑，支持列配置、首列冻结、横向滚动。全部26列默认显示，打开、刷新或恢复默认均全选，用户可在当前页面按需隐藏。</p></div>
+        <div class="pcard"><div class="pn">04 / SIX STATES</div><h4>状态永远可见</h4><p>每个可交互组件必须定义六态：default / hover / focus / disabled / loading / error；每个数据容器必须定义 empty 与 error 态。不允许出现"看起来能点但没反应"。</p></div>
+      </div>
+
+      <h3>橙色用量示意</h3>
+      <p class="h3note">推荐配比 60 / 30 / 8 / 2，橙色只占 8%。点击色卡可复制色值。</p>
+      <div class="demo">
+        <div class="pr">
+          <div style="width:60%;background:var(--n-0);color:var(--n-600);border-right:1px solid var(--line)">60% 中性底 · 内容区 / 表格 / 卡片</div>
+          <div style="width:30%;background:var(--n-100);color:var(--n-700)">30% 次级灰 · 表头 / 分组</div>
+          <div style="width:8%;background:var(--o-500)">8%</div>
+          <div style="width:2%;background:var(--n-800)"></div>
+        </div>
+        <div class="row mt12" style="font-size:11.5px;color:var(--text-2)">
+          <span class="tag o">橙色 8%：主按钮 · 激活 Tab · 品牌 · 重点指标</span>
+          <span class="tag gray">中性 90%：底 / 卡 / 表 / 文字</span>
+          <span class="tag ok">语义色 2%：成功 / 告警 / 危险</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 色彩 -->
+    <section class="sec" id="s3">
+      <div class="kicker">COLOR · 03</div>
+      <h2>色彩体系</h2>
+      <p class="lead">品牌色保留公司橙 <b>#FF6A00</b> 作为识别基准（o-500），但把主操作色下沉到 o-600 <b>#ED5C00</b>——纯橙在大面积按钮与长时间盯屏下偏刺眼，深一档更耐看且不改品牌感知。所有色值点击即复制。</p>
+
+      <h3>3.1 品牌橙 · 10 级色阶</h3>
+      <p class="h3note">o-500 为品牌基准色（Logo / 营销 / 图形），o-600 为界面主操作色，o-50/100 为浅底，o-700/800 为按下与深色文字。</p>
+      <div class="palette" id="palOrange"></div>
+
+      <h3>3.2 中性灰 · 10 级色阶</h3>
+      <p class="h3note">中性色带轻微冷调（蓝灰底），比纯灰更干净，也更能把橙色衬出来。文字分三级：n-900 主文 / n-600 次文 / n-500 辅助。</p>
+      <div class="palette six" id="palNeutral"></div>
+
+      <h3>3.3 语义色</h3>
+      <p class="h3note">每组含主色、浅底、深字三件套，保证浅底上的文字对比度达标。语义色不参与品牌表达。</p>
+      <div class="sem">
+        <div class="sb"><div class="bar" style="background:var(--ok)"></div><b>成功 / 已通过</b><code>#12A26B · #E8F8F1</code><p>已通过、数据已同步。</p></div>
+        <div class="sb"><div class="bar" style="background:var(--warn)"></div><b>提醒 / 待处理</b><code>#E8901A · #FFF4E2</code><p>审批中、锁死提醒、口径待确认、云账户手续费提示。</p></div>
+        <div class="sb"><div class="bar" style="background:var(--err)"></div><b>危险 / 校验失败</b><code>#E5483F · #FDECEA</code><p>删除操作、必填未填、金额异常。</p></div>
+        <div class="sb"><div class="bar" style="background:var(--info)"></div><b>信息 / 说明</b><code>#2E6BE6 · #EAF1FF</code><p>口径脚注、帮助说明、可点击的链接与跳转。</p></div>
+      </div>
+      <div class="notice warn mt16"><span class="ni">注意</span><span><b>金额不再使用蓝色。</b>V1 把金额统一染成蓝色，与"可点击链接/信息色"冲突，用户会误以为数字可点。V2 金额回归主文字色 + 等宽数字，靠字重和对齐建立层级，蓝色仅保留给链接与信息提示。</span></div>
+
+      <h3>3.4 数据可视化色板</h3>
+      <p class="h3note">橙色为主序列，蓝色仅作对比维度，绿色用于正向，紫色克制使用，灰色代表"其他"。同一图表不超过 5 个系列色。</p>
+      <div id="chartPalette" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px"></div>
+      <div class="grid2 mt16">
+        <div class="demo">
+          <div class="demo-hd"><b>序列色使用顺序</b></div>
+          <div class="brow"><span class="nm">主指标（GMV）</span><div class="btrack"><div class="bfill" style="width:100%;background:var(--c1)"></div></div><span class="vv">c1 橙</span></div>
+          <div class="brow"><span class="nm">对比指标（成本）</span><div class="btrack"><div class="bfill" style="width:74%;background:var(--c3)"></div></div><span class="vv">c3 蓝</span></div>
+          <div class="brow"><span class="nm">次级 / 分摊</span><div class="btrack"><div class="bfill" style="width:52%;background:var(--c2)"></div></div><span class="vv">c2 浅橙</span></div>
+          <div class="brow"><span class="nm">正向状态</span><div class="btrack"><div class="bfill" style="width:38%;background:var(--c5)"></div></div><span class="vv">c5 绿</span></div>
+          <div class="brow"><span class="nm">其他 / 未归类</span><div class="btrack"><div class="bfill" style="width:22%;background:var(--c8)"></div></div><span class="vv">c8 灰</span></div>
+        </div>
+        <div class="demo">
+          <div class="demo-hd"><b>涨跌色约定</b></div>
+          <p class="tiny metric-trend-example">数据块环比：<span class="trend up">↑ 较上期上涨 = 红色</span>，<span class="trend down">↓ 较上期下跌 = 绿色</span>。列表ROI按所选时段均值比较：达到或高于均值为红色，低于为绿色。</p>
+          <div class="row mt12">
+            <span class="tag ok">● ROI 3.42 ↑ 12.6%</span>
+            <span class="tag err">● 转化率 1.8% ↓ 3.1%</span>
+            <span class="tag gray">● 持平 0.0%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 字体 -->
+    <section class="sec" id="s4">
+      <div class="kicker">TYPOGRAPHY · 04</div>
+      <h2>字体与排版</h2>
+      <p class="lead">中文字体优先 PingFang SC，数字启用等宽数字（tabular-nums）。V1 全站 11–12px 导致层级塌陷，V2 建立 6 级字号阶梯，页面正文从 12px 提到 13px。</p>
+      <div class="grid2">
+        <div class="demo">
+          <div class="demo-hd"><b>字号阶梯</b><span class="sp"></span><span>Token / 值 / 用途</span></div>
+          <div class="type-row"><span class="tk">--fs-xs</span><span class="tv">11px / 400</span><span style="font-size:11px">脚注、口径说明、时间戳、表格辅助信息</span></div>
+          <div class="type-row"><span class="tk">--fs-sm</span><span class="tv">12px / 400</span><span style="font-size:12px">标签、按钮小号、表格次要列</span></div>
+          <div class="type-row"><span class="tk">--fs-md</span><span class="tv">13px / 400</span><span style="font-size:var(--fs-md);font-weight:400;color:var(--text)">页面正文与表格主内容（V2 默认）</span></div>
+          <div class="type-row"><span class="tk">--fs-lg</span><span class="tv">14px / 500</span><span style="font-size:14px">卡片标题、表单标签</span></div>
+          <div class="type-row"><span class="tk">--fs-xl</span><span class="tv">16px / 600</span><span style="font-size:16px">区块标题</span></div>
+          <div class="type-row"><span class="tk">--fs-2xl</span><span class="tv">20px / 700</span><span style="font-size:20px">页面主标题</span></div>
+          <div class="type-row"><span class="tk">--fs-3xl</span><span class="tv">28px / 700</span><span style="font-size:28px">指标卡核心数值</span></div>
+        </div>
+        <div class="demo">
+          <div class="demo-hd"><b>字重 / 行高 / 数字</b></div>
+          <div class="type-row"><span class="tk">字重</span><span class="tv">400 / 500 / 600 / 700</span><span>正文 / 强调 / 小标题 / 数值与标题</span></div>
+          <div class="type-row"><span class="tk">行高</span><span class="tv">1.6 正文 · 1.35 标题</span><span>表格内单行 1.5，避免行高虚胖</span></div>
+          <div class="type-row"><span class="tk">字距</span><span class="tv">标题 −0.6px</span><span>大字号收紧字距，小字号不收紧</span></div>
+          <h3 style="margin:22px 0 10px;font-size:13px">金额排版规则</h3>
+          <div class="row" style="gap:20px">
+            <div><div class="tiny">正确</div><div style="font-size:20px;font-weight:700;margin-top:4px"><small style="font-size:12px;color:var(--text-3);font-weight:500">¥ </small><span class="num">1,285,690.00</span></div></div>
+            <div><div class="tiny">避免</div><div style="font-size:20px;font-weight:700;margin-top:4px;color:var(--info)">¥1285690</div></div>
+          </div>
+          <p class="tiny mt12">规则：符号与单位小一号并弱化；千分位分隔；金额固定两位小数；全部等宽右对齐；零值显示为 <code>—</code> 而非 0.00，减少噪声。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 间距形状层级 -->
+    <section class="sec" id="s5">
+      <div class="kicker">LAYOUT · 05</div>
+      <h2>间距 · 形状 · 层级</h2>
+      <p class="lead">全部尺寸以 4px 为基数，禁止出现 5px / 7px / 13px 这类零散值。圆角从 V1 的 3–4px 统一提升到 6–14px，让界面从"紧凑表单"转向"现代卡片"。</p>
+
+      <h3>5.1 间距刻度（4px base）</h3>
+      <p class="h3note"><b>业务页面紧凑间距（V2.0 补充1.59）：</b>独立内容区块默认相隔8px，并排或换行的图表卡也留8px；同组指标块之间留4px。达人种草明细顶部的“视频发布时间”筛选卡与下方品类卡相隔16px，桌面八项同排、手机每行两项；总千川GMV详情的标题区下方留8px，再接表格分隔线。统计分析的筛选、指标、洞察、图表与业绩透视遵循同一规则。</p>
+      <div class="demo" id="spaceList"></div>
+
+      <h3>5.2 圆角</h3>
+      <div class="demo shape">
+        <div><div class="bx" style="border-radius:4px">4px</div><small>--r-xs · 标签</small></div>
+        <div><div class="bx" style="border-radius:6px">6px</div><small>--r-sm · 按钮 / 输入</small></div>
+        <div><div class="bx" style="border-radius:10px">10px</div><small>--r-md · 卡片（默认）</small></div>
+        <div><div class="bx" style="border-radius:14px">14px</div><small>--r-lg · 弹窗</small></div>
+        <div><div class="bx" style="border-radius:20px">20px</div><small>--r-xl · 大容器</small></div>
+        <div><div class="bx" style="border-radius:999px">∞</div><small>--r-full · 胶囊 / 头像</small></div>
+      </div>
+
+      <h3>5.3 阴影层级</h3>
+      <div class="grid4">
+        <div class="shbox" style="box-shadow:var(--sh-1)">sh-1 · 卡片静置<br><span class="tiny">1px 描边替代</span></div>
+        <div class="shbox" style="box-shadow:var(--sh-2)">sh-2 · 悬浮 / 下拉<br><span class="tiny">hover 抬升</span></div>
+        <div class="shbox" style="box-shadow:var(--sh-3)">sh-3 · 抽屉 / 吸顶<br><span class="tiny">浮层</span></div>
+        <div class="shbox" style="box-shadow:var(--sh-4)">sh-4 · 弹窗 / Toast<br><span class="tiny">最高层</span></div>
+      </div>
+      <p class="tiny mt12">另有品牌阴影 <code>--sh-brand: 0 4px 12px rgba(237,92,0,.22)</code>，只用于主按钮与品牌标识，不要给普通卡片叠加橙色阴影。</p>
+
+      <h3>5.4 Z-index 层级</h3>
+      <div class="demo">
+        <table class="cmp" style="border:0">
+          <thead><tr><th>Token</th><th>值</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td>--z-base</td><td class="num">1</td><td class="new">普通内容、表格冻结列</td></tr>
+            <tr><td>--z-sticky</td><td class="num">20</td><td class="new">吸顶表头、吸底合计行、页面工具条</td></tr>
+            <tr><td>--z-nav</td><td class="num">60</td><td class="new">顶部导航栏（白色）</td></tr>
+            <tr><td>--z-drawer</td><td class="num">80</td><td class="new">详情抽屉、列配置面板</td></tr>
+            <tr><td>--z-modal</td><td class="num">100</td><td class="new">弹窗与遮罩</td></tr>
+            <tr><td>--z-toast</td><td class="num">120</td><td class="new">全局轻提示</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 06 组件库 -->
+    <section class="sec" id="s6">
+      <div class="kicker">COMPONENTS · 06</div>
+      <h2>组件库</h2>
+      <p class="lead">规范站自身就是用这套组件搭的——下面每个样例都是真实渲染，可直接复制到新版本页面。所有交互态都可以鼠标悬停 / 点击验证。</p>
+
+      <h3>6.1 按钮</h3>
+      <p class="h3note">层级只允许一个主按钮出现在同一视野内。尺寸三档，状态六态。</p>
+      <div class="demo">
+        <div class="row">
+          <button class="btn primary">主操作 · 查询</button>
+          <button class="btn tint">次级强调 · 新增达人</button>
+          <button class="btn">默认 · 重置</button>
+          <button class="btn text">文字按钮 · 导出数据</button>
+          <button class="btn ghost">幽灵 · 更多</button>
+          <button class="btn danger">危险 · 删除</button>
+        </div>
+        <div class="rule" style="margin:18px 0"></div>
+        <div class="row">
+          <button class="btn primary lg"><span class="ico">＋</span> 大号 38px</button>
+          <button class="btn primary">标准 32px</button>
+          <button class="btn primary sm">小号 26px</button>
+          <button class="btn primary loading">加载中</button>
+          <button class="btn primary" disabled>禁用态</button>
+          <button class="btn" onclick="showToast('已触发操作')">点击试 Toast</button>
+        </div>
+        <p class="tiny mt12">规范：主按钮 = 品牌橙 o-600；hover 下沉到 o-700；focus 显示 2px 橙色描边；loading 保留宽度并隐藏文字；disabled 统一 45% 透明度且禁用指针事件。</p>
+      </div>
+
+      <h3>6.2 表单</h3>
+      <div class="grid2">
+        <div class="demo">
+          <div class="demo-hd"><b>输入与选择</b></div>
+          <div class="grid2" style="gap:14px">
+            <div class="fld"><label>视频 ID</label><input class="inp" placeholder="请输入视频ID"></div>
+            <div class="fld"><label>达人名称</label><input class="inp" value="橙子同学" ></div>
+            <div class="fld"><label>合作方式</label><select class="inp"><option>全部合作方式</option><option>星图指派</option><option>星图招募</option><option>人工新增</option></select></div>
+            <div class="fld"><label>线下打款方式</label><select class="inp"><option>全部</option><option>对公</option><option>云账户</option></select></div>
+          </div>
+          <div class="grid2 mt16" style="gap:14px">
+            <div class="fld"><label><span class="req">*</span>线下打款金额</label><div class="field-wrap"><span class="pre">¥</span><input class="inp" value="12,800.00"></div><span class="hint">云账户按 ×1.0665 计总花费</span></div>
+            <div class="fld"><label><span class="req">*</span>审批编号</label><input class="inp err" value="—"><span class="errtip">审批编号不能为空，请先在飞书发起审批</span></div>
+          </div>
+          <div class="fld mt16"><label>禁用 / 只读</label><input class="inp" value="视频 GMV 已锁死到发布次月 7 号" disabled></div>
+        </div>
+        <div class="demo">
+          <div class="demo-hd"><b>筛选条（新版一行式）</b></div>
+          <div class="row" style="gap:8px;flex-wrap:nowrap">
+            <div class="field-wrap" style="flex:1.4"><span class="pre">⌕</span><input class="inp" placeholder="搜索视频ID / 达人 / 视频名称" style="padding-left:28px"></div>
+            <select class="inp" style="width:120px;flex:none"><option>全部品类</option></select>
+            <select class="inp" style="width:118px;flex:none"><option>审批状态</option></select>
+            <input class="inp" style="width:190px;flex:none" value="2026-10-01 ~ 2026-10-31" readonly>
+            <button class="btn primary" style="flex:none">查询</button>
+            <button class="btn text" style="flex:none">高级筛选 ▾</button>
+          </div>
+          <div class="rule" style="margin:18px 0"></div>
+          <div class="demo-hd"><b>分段控件 / 标签选择</b></div>
+          <div class="row">
+            <div class="seg" id="segDemo"><button class="on">全部</button><button>已通过</button><button>审批中</button><button>未提交</button></div>
+          </div>
+          <div class="row mt16">
+            <span class="tag o">● 气垫</span><span class="tag o">● 粉底液</span><span class="tag gray">＋ 更多品类</span>
+            <span class="tag info round">已选 2 项 <b class="badge" style="margin-left:4px">2</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid2 mt16">
+        <div class="demo">
+          <div class="demo-hd"><b>表单规格</b><span class="sp"></span><span>字段级规则</span></div>
+          <table class="stbl">
+            <tr><th>项</th><th>规则</th></tr>
+            <tr><td>分组</td><td>按业务语义分节（基础信息 / 费用侧 / 效果侧 / 审批），节标题带序号圆点，节间用虚线分隔</td></tr>
+            <tr><td>栅格</td><td>默认两列 <code>1fr 1fr</code>，间距 <code>16 / 14</code>；长字段用 <code>.full</code> 跨列</td></tr>
+            <tr><td>标签</td><td>11.5px / 500，置于输入框上方；必填红星 <code>.req</code> 在标签前</td></tr>
+            <tr><td>输入</td><td>高 32px，圆角 6px；focus 显示 <code>o-100</code> 三圈光圈</td></tr>
+            <tr><td>金额</td><td>左前缀 <code>¥</code> + 等宽数字右对齐；千分位、两位小数；零值显示 <code>—</code></td></tr>
+            <tr><td>提示</td><td>字段下方 10.5px 灰字；口径类提示固定写法「云账户按 × 1.0665 计总花费」</td></tr>
+            <tr><td>校验</td><td>错误态红边 + 浅红底 + 红字说明，提交时逐项校验并聚焦首个错误项</td></tr>
+            <tr><td>只读</td><td>灰底禁用 + 锁死原因条；不给「看起来能改」的假输入</td></tr>
+            <tr><td>联动</td><td>云账户 / 对公切换、金额输入 → 实时重算总花费、总成本、总 GMV、ROI</td></tr>
+            <tr><td>六态</td><td>default / hover / focus / disabled / loading / error 全定义，容器补 empty / error</td></tr>
+          </table>
+        </div>
+        <div class="demo">
+          <div class="demo-hd"><b>完整表单 · 分组与栅格</b><span class="sp"></span><span>静态预览</span></div>
+          <div class="fsec"><span class="n">1</span>基础信息</div>
+          <div class="fgrid">
+            <div class="fitem"><label><span class="req">*</span>视频 ID</label><input class="inp" placeholder="请输入视频ID（唯一关联）"></div>
+            <div class="fitem"><label><span class="req">*</span>达人名称</label><input class="inp" value="橙子同学"></div>
+            <div class="fitem"><label><span class="req">*</span>品类</label><select class="inp"><option>气垫</option><option>粉底液</option></select></div>
+            <div class="fitem"><label>视频发布时间</label><input class="inp" value="2026-10-08"></div>
+          </div>
+          <div class="fsec"><span class="n">2</span>费用侧（元）</div>
+          <div class="fgrid">
+            <div class="fitem"><label>星图含税价</label><div class="field-wrap"><span class="pre">¥</span><input class="inp" value="28,600.00"></div></div>
+            <div class="fitem"><label>线下打款金额</label><div class="field-wrap"><span class="pre">¥</span><input class="inp" value="12,800.00"></div><span class="hint">云账户按 × 1.0665 计总花费</span></div>
+            <div class="fitem"><label><span class="req">*</span>审批编号</label><input class="inp err" value="—"><span class="errtip">审批编号不能为空，请先在飞书发起审批</span></div>
+            <div class="fitem"><label>视频 GMV（锁死）</label><input class="inp" value="已锁死到发布次月 7 号" disabled></div>
+          </div>
+          <div class="fitem full" style="margin-top:14px">
+            <div class="calcbox">
+              <div class="cr"><span>手续费（6.65%，仅云账户）</span><b>¥ 851.20</b></div>
+              <div class="cr main"><span>线下打款总花费 = 金额 × 1.0665</span><b>¥ 13,651.20</b></div>
+              <div class="cr" style="margin-top:8px;padding-top:7px;border-top:1px dashed var(--o-200)"><span>试算总成本 / 总 GMV / ROI</span><b>¥ 40,451.20 / ¥ 118,420.00 / 2.93</b></div>
+            </div>
+          </div>
+          <div class="formfoot"><span class="m-note">口径依据 S03 · 提交后 T+1 15:00 同步</span><span class="sp"></span><button class="btn sm">取消</button><button class="btn sm">保存草稿</button><button class="btn sm primary" onclick="openFormModal()">提交并送审</button></div>
+        </div>
+      </div>
+      <div class="notice info mt16"><span class="ni">打开真实弹窗</span><span>上面是通用表单组件预览，实际列表编辑见第09节。点右侧「提交并送审」或下方按钮，可打开<b>可交互的表单弹窗</b>（含云账户联动与必填校验）： <button class="btn sm tint" style="margin-left:6px" onclick="openFormModal()">打开表单弹窗示例</button></span></div>
+
+      <h3>6.3 标签与状态</h3>
+      <div class="demo">
+        <div class="row">
+          <span class="tag gray"><span class="dot"></span>未提交</span>
+          <span class="tag warn"><span class="dot"></span>审批中</span>
+          <span class="tag ok"><span class="dot"></span>已通过</span>
+          <span class="tag err"><span class="dot"></span>已拒绝</span>
+          <span class="tag gray"><span class="dot"></span>已撤回</span>
+          <span class="tag gray"><span class="dot"></span>已删除</span>
+          <span class="tag err"><span class="dot"></span>已终止</span>
+          <span class="tag warn"><span class="dot"></span>已超时</span>
+          <span class="tag gray"><span class="dot"></span>超时关闭</span>
+          <span class="tag info">数据已同步</span>
+          <span class="tag o">品类 · 气垫</span>
+          <span class="tag o round">ROI 达标</span>
+          <span class="tag err round">口径待确认</span>
+        </div>
+        <p class="tiny mt12">状态标签统一"浅底 + 深字 + 小圆点"，不用实心高饱和块；同一表格内状态色不得超过 4 种。</p>
+      </div>
+
+      <h3>6.4 指标卡</h3>
+      <p>主表的千川归因累计与成交详情共用逐日数据：视频7391820465在10月8日至11月7日累计141,300元。总ROI在成交未采集时留空；已知零成交且成本为正才显示0.00，列表合计一致。</p>
+      <p class="h3note">视口宽于700px时，8项同排，依次分为“投产概览”3项、“成交构成”3项、“含历史视频”2项。宽度不超过700px时，按原顺序每行2项，共4行，无需横向滚动。三组底色依次为浅杏色（#FCF7F1）、浅蓝灰色（#F3F7FB）和浅紫色（#F8F6FB）；桌面整组铺色，手机每项沿用所属组的颜色。最后两项共用“含历史视频”标题。金额使用完整人民币和千分位，数字不拆行；问号保留完整指标名称，第7项另有详情入口。“环比”和涨跌值在主数字下方左对齐，点击可查看本期、上期的起止日期和数值。选中一个完整自然月，与上一自然月比较；其他日期范围按首尾日都计入的天数，与紧邻的前一段等长时段比较。两期无可比值时隐藏该行；持平用中性色，不画箭头。前六项保留原有走势；“含历史视频”组的总千川GMV和总ROI底部均不显示曲线。</p>
+      <figure class="metric-layout-example">
+        <picture><source media="(max-width:700px)" srcset="assets/指标区-手机.png"><img src="assets/指标区-桌面.png" alt="八个指标按投产、成交及历史口径排列；示例总ROI为3.21，含历史视频为3.41。" loading="lazy"></picture>
+        <figcaption>2026年10月演示数据　·　<a href="新版本页面设计稿_V2.html">打开原型查看备注与千川详情 →</a></figcaption>
+      </figure>
+
+      <h3>6.5 导航（已定稿 · 白色框架 + 顶部菜单）</h3>
+      <p class="h3note">用户 2026-11-18 明确拍板：系统 UI 框架使用白色，<b>不要黑色/深色侧栏</b>；菜单<b>统一放在顶部</b>。原 A 深色侧栏方案作废，不再保留 A/B 切换。</p>
+      <div class="grid2">
+        <div class="demo">
+          <div class="demo-hd"><b>定稿形态 · 白色顶栏</b><span class="sp"></span><span class="tag o">V2.2 已定稿</span></div>
+          <div class="navprev">
+            <div class="np-top"><span class="lg"></span><div class="ni"><em>达人种草明细</em></div><span style="margin-left:auto">搜索 · 头像</span></div>
+            <div class="np-side"><div class="ct" style="padding:14px"><i style="width:36%"></i><i style="width:90%"></i><i style="width:80%"></i><i style="width:94%"></i><i style="width:66%"></i></div></div>
+          </div>
+          <p class="tiny mt12">顶栏 <code>n-0</code> 纯白 + 1px 分隔线，页面底 <code>n-50</code> 浅灰白，内容卡片纯白。当前菜单用 2px 橙色下划线，不用深色底、不用实心块。</p>
+        </div>
+        <div class="demo">
+          <div class="demo-hd"><b>框架规范</b><span class="sp"></span><span>白色三层</span></div>
+          <table class="stbl">
+            <tr><th>层</th><th>规则</th></tr>
+            <tr><td>明细与千川详情：桌面路径和日期筛选</td><td>桌面视口宽度≥901px时，达人种草明细与总千川GMV详情共用约40px的路径区，从顶栏底边量到第一张内容卡上沿：文字上方12px，下方10px，字号与行高不变。明细页顶部日期范围框高36px；详情页在“视频发布时间”表头筛选，弹窗内的开始、结束日期输入框各高32px。</td></tr>
+        <tr><td>顶部栏</td><td>纯白 <code>--surface</code>，高 58px，底部 1px <code>--line</code>；品牌区在左，菜单紧随，右侧放搜索/工具/头像；时间筛选放在页面内容区</td></tr>
+            <tr><td>页面底</td><td><code>--bg</code>（n-50 浅灰白），只做留白衬托，不铺深色</td></tr>
+            <tr><td>内容卡片</td><td>纯白 + <code>--sh-1</code> + 10px 圆角 + 1px 边框</td></tr>
+            <tr><td>菜单项</td><td>默认 <code>--text-2</code>；hover 转 <code>o-600</code>；激活转 <code>o-600</code> + 600 字重 + 2px 下划线</td></tr>
+            <tr><td>橙色用量</td><td>只出现在 Logo、主按钮、激活下划线、正向强调；框架白色面积 ≥ 90%</td></tr>
+            <tr><td>禁用</td><td><b>禁止</b>深色/黑色侧边栏、深色顶栏、大面积深色背景块</td></tr>
+          </table>
+          <div class="notice o mt12"><span class="ni">决策</span><span>若二期菜单增多导致顶栏拥挤，用「分组下拉」或「更多」收纳，<b>不回退到侧边栏</b>。</span></div>
+        </div>
+      </div>
+
+      <h3>6.6 Tab 与分段</h3>
+      <div class="grid2">
+        <div class="demo">
+          <div class="demo-hd"><b>下划线 Tab</b><span class="sp"></span><span>用于页面级切换</span></div>
+          <div class="tabs" id="tabsDemo"><button class="tb on">全部品类</button><button class="tb">粉底液</button><button class="tb">气垫</button><button class="tb">口红</button><button class="tb">遮瑕</button><button class="tb">洗面奶</button></div>
+          <p class="tiny mt12" id="tabsOut">当前：全部品类 · 激活态用 2px 橙色下划线，不用实心块。</p>
+        </div>
+        <div class="demo">
+          <div class="demo-hd"><b>胶囊分段</b><span class="sp"></span><span>用于视图 / 密度切换</span></div>
+          <div class="row"><div class="seg"><button class="on">标准</button><button>紧凑</button><button>宽松</button></div><div class="seg"><button class="on">人员业绩</button><button>组级汇总</button><button>品类数据</button></div></div>
+          <p class="tiny mt12">分段控件用 n-100 底 + 白面浮起，比下划线 Tab 更轻，不争夺页面级注意力。</p>
+        </div>
+      </div>
+
+      <h3>6.7 表格</h3>
+      <p class="h3note">明细ROI：以所选视频发布时间内所有有效明细ROI的算术平均值为基准。大于或等于均值显示红色，小于均值显示绿色。缺失值留空，真实0参与。筛选负责人、品类或翻页不改变时段均值；合计ROI按汇总金额计算。</p>
+      <p class="h3note">工具条、批量选中条、密度切换、排序、冻结首列、合计行吸底。切换密度只改变间距。每条明细的普通字段值统一使用系统正文字体、13px、常规字重400、主文字色#171C26。品牌、负责人、发布时间、普通金额数字（含千川GMV）、人数和观看次数均遵循此规则；数字使用等宽数字。切换列表密度不改变字体。人民币符号、编号和次行说明可以弱化；标题、标签、状态、总成本、总GMV、ROI及合计行保留各自的强调样式。</p>
+      <div class="demo">
+        <div class="tbl-bar" style="border:1px solid var(--line);border-bottom:0;border-radius:0">
+          <b>种草明细</b><span class="tag gray">共 128 条</span><span class="sp"></span>
+          <div class="seg" id="densitySeg"><button class="on" data-d="std">标准</button><button data-d="compact">紧凑</button><button data-d="loose">宽松</button></div>
+          <button class="btn sm">⚙ 列配置</button><button class="btn sm primary" onclick="showToast('已导出 CSV')">导出数据</button>
+        </div>
+        <div class="selbar" id="selbar" style="display:none;border-radius:0"><span>已选择 <b>3</b> 条明细</span><a class="btn sm tint" href="新版本页面设计稿_V2.html?dialog=batch">批量提交线下打款审批</a><button class="btn sm">批量修改负责人</button><button class="btn sm text" onclick="toggleSel()">取消选择</button></div>
+        <div class="tbl-wrap" style="border-radius:0 0 var(--r-md) var(--r-md)">
+          <table class="dt" id="demoTable">
+            <thead><tr><th>视频 ID</th><th>达人名称</th><th>品类</th><th>视频发布时间</th><th>星图含税价 <span class="sort">⇅</span></th><th>总成本 <span class="sort">⇅</span></th><th>总 GMV <span class="sort">⇅</span></th><th>ROI <span class="sort">⇅</span></th><th>审批状态</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td class="strong">7391820465</td><td>橙子同学</td><td><span class="tag o">气垫</span></td><td class="num">2026-10-08</td><td class="money num"><span class="demo-currency">¥</span>28,600.00</td><td class="money num total-cost"><span class="demo-currency">¥</span>31,240.00</td><td class="money num total-gmv"><span class="demo-currency">¥</span>118,420.00</td><td class="num"><span class="trend roi-at-or-above">3.79</span></td><td><span class="tag ok">已通过</span></td><td><button class="btn sm text" onclick="toggleSel()">选择</button></td></tr>
+              <tr><td class="strong">7392041873</td><td>小满日记</td><td><span class="tag o">粉底液</span></td><td class="num">2026-10-11</td><td class="money num"><span class="demo-currency">¥</span>19,800.00</td><td class="money num total-cost"><span class="demo-currency">¥</span>22,105.00</td><td class="money num total-gmv"><span class="demo-currency">¥</span>64,930.00</td><td class="num"><span class="trend roi-below">2.94</span></td><td><span class="tag warn">审批中</span></td><td><button class="btn sm text" onclick="toggleSel()">选择</button></td></tr>
+              <tr><td class="strong">7392450912</td><td>阿柚Ayu</td><td><span class="tag o">口红</span></td><td class="num">2026-10-15</td><td class="money num"><span class="demo-currency">¥</span>35,200.00</td><td class="money num total-cost"><span class="demo-currency">¥</span>36,880.00</td><td class="money num total-gmv"><span class="demo-currency">¥</span>152,610.00</td><td class="num"><span class="trend roi-at-or-above">4.14</span></td><td><span class="tag ok">已通过</span></td><td><button class="btn sm text" onclick="toggleSel()">选择</button></td></tr>
+              <tr><td class="strong">7392816634</td><td>栗子酱</td><td><span class="tag o">遮瑕</span></td><td class="num">2026-10-19</td><td class="money num"><span class="demo-currency">¥</span>12,000.00</td><td class="money num total-cost"><span class="demo-currency">¥</span>13,410.00</td><td class="money num total-gmv"><span class="demo-currency">¥</span>28,760.00</td><td class="num"><span class="trend roi-below">2.14</span></td><td><span class="tag gray">未提交</span></td><td><button class="btn sm text" onclick="toggleSel()">选择</button></td></tr>
+            </tbody>
+            <tfoot><tr><td colspan="4" class="strong">合计（当前筛选）</td><td class="money num"><span class="demo-currency">¥</span>95,600.00</td><td class="money num total-cost"><span class="demo-currency">¥</span>103,635.00</td><td class="money num total-gmv"><span class="demo-currency">¥</span>364,720.00</td><td class="num">3.52</td><td colspan="2"></td></tr></tfoot>
+          </table>
+        </div>
+        <div class="row mt12"><span class="tiny">显示 1–4 / 共 128 条</span><span class="sp" style="flex:1"></span><div class="pg"><button disabled>‹</button><button class="on">1</button><button>2</button><button>3</button><button>…</button><button>32</button><button>›</button></div></div>
+      </div>
+
+      <h3>6.8 弹窗 / 抽屉 / 反馈</h3>
+      <div class="grid3">
+        <div class="demo">
+          <div class="demo-hd"><b>弹窗</b></div>
+          <p class="tiny">居中、圆角 14px、sh-4 阴影、遮罩 42% 黑。标题 + 内容 + 底部右对齐操作区，危险操作放最左并单独用红色。</p>
+          <div class="row mt12"><button class="btn primary sm" onclick="openModal()">打开示例弹窗</button><button class="btn sm" onclick="showToast('操作已保存')">触发 Toast</button></div>
+        </div>
+        <div class="demo">
+          <div class="demo-hd"><b>空状态</b></div>
+          <div class="empty" style="padding:18px 8px"><div class="ei">▤</div><b>暂无匹配的种草明细</b><p>试试放宽筛选条件，或切换品类后重试</p><button class="btn sm tint mt12">重置筛选</button></div>
+        </div>
+        <div class="demo">
+          <div class="demo-hd"><b>加载骨架</b></div>
+          <div style="padding:6px 0"><div class="skl" style="width:52%;margin-bottom:10px"></div><div class="skl" style="width:100%;margin-bottom:10px"></div><div class="skl" style="width:88%;margin-bottom:10px"></div><div class="skl" style="width:70%"></div></div>
+          <p class="tiny mt12">骨架用 n-100→n-200 微光扫过，不用旋转 spinner；表格加载时保留表头，避免布局跳动。</p>
+        </div>
+      </div>
+      <div class="grid2 mt16">
+        <div class="demo">
+          <div class="demo-hd"><b>弹窗规格</b><span class="sp"></span><span>尺寸 / 层级 / 行为</span></div>
+          <table class="stbl">
+            <tr><th>项</th><th>规则</th></tr>
+            <tr><td>最小尺寸</td><td>居中弹窗的外框最小为400×180px（宽×高，含内边距和底栏）。空间不足时优先保留安全边距，允许低于最小宽高；日期、筛选等浮层和侧边抽屉不适用。无标题的同步提示不留标题占位；正文靠左、在内容区垂直居中，白色底栏不加分隔线，“关闭”靠右。 <a class="btn text sm" href="新版本页面设计稿_V2.html?dialog=approval-sync-preview">预览最小提示窗</a></td></tr>
+            <tr><td>常用尺寸</td><td>确认 <code>400px</code> / 新增 <code>640px</code> / 单个/批量付款 <code>1320px</code> / 批量导入 <code>440px</code>；按100%缩放的CSS像素计</td></tr>
+            <tr><td>高度与留白</td><td>确认最高400px、新增640px、导入720px；按内容收缩，桌面四周至少24px，小屏16px。</td></tr>
+            <tr><td>宽表付款弹窗</td><td>付款弹窗最大宽1320px、高680px。以原型顶栏下沿到窗口底部为可用区域，居中显示；四周至少留32px，窗口宽度≤600px时留16px。空间不足时缩小外框；短表单按内容收缩，长表单只滚动正文，标题和底部按钮保持可见。</td></tr>
+            <tr><td>标题行</td><td>审批记录详情沿用付款弹窗；常规标题栏52px高，16px标题、12px灰色说明在右侧同行，相距12px；长说明省略并可查看全文，28px关闭按钮固定最右。</td></tr>
+            <tr><td>内容密度</td><td>正文16px/20px，底栏最小52px；输入框32px，字段间距12px/16px。普通表单两列，付款明细每条视频一行，窄屏在表内横向滚动。</td></tr>
+            <tr><td>浮层</td><td>日期660px、普通筛选280px、达人筛选320px、列配置280px；保留详情抽屉400px。</td></tr>
+            <tr><td>圆角 / 阴影</td><td><code>--r-lg</code> 14px + <code>--sh-4</code>；白色卡面，不用深色</td></tr>
+            <tr><td>遮罩</td><td><code>rgba(23,28,38,.42)</code>，<code>--z-modal 100</code>；点击遮罩关闭</td></tr>
+            <tr><td>结构</td><td>标题栏（标题与说明同行） / 正文独立滚动 / 底部操作区（灰底，右对齐）；不使用固定满屏高度</td></tr>
+            <tr><td>滚动</td><td>只滚内容区，标题栏与底部按钮固定；打开时锁 <code>body</code> 滚动</td></tr>
+            <tr><td>键盘</td><td><code>Esc</code> 关闭；打开后焦点落在首个输入项；关闭后焦点归还触发按钮</td></tr>
+            <tr><td>按钮</td><td>取消 / 次要操作 / 主操作，主操作唯一且最右；危险操作放最左并单独红色</td></tr>
+            <tr><td>提交态</td><td>loading 保留按钮宽度、隐藏文字、转圈；成功 Toast 后关闭</td></tr>
+            <tr><td>校验</td><td>逐项标红 + 字段下红字说明；不清空用户已填内容</td></tr>
+          </table>
+        </div>
+        <div class="demo">
+          <div class="demo-hd"><b>三种形态</b><span class="sp"></span><span>可交互</span></div>
+          <table class="stbl">
+            <tr><th>形态</th><th>用途 / 触发点</th></tr>
+            <tr><td>表单型 · 640</td><td>通用字段状态示例；正式明细在对应单元格编辑，付款另设入口</td></tr>
+            <tr><td>确认型 · 400</td><td>独立的「提交确认」等操作；写清后果与口径影响</td></tr>
+            <tr><td>抽屉型 · 400</td><td>「详情」只读查看；展示口径拆解、公式与审批时间线，右侧滑入</td></tr>
+          </table>
+          <div class="row mt16" style="gap:8px;flex-wrap:wrap">
+            <button class="btn sm primary" onclick="openFormModal()">表单型弹窗</button>
+            <button class="btn sm" onclick="openModal()">确认型弹窗</button>
+            <button class="btn sm" onclick="showToast('设计稿中点「详情」查看抽屉')">抽屉型（见设计稿）</button>
+          </div>
+          <p class="tiny mt12">以下为通用样式示例，线下新增与批量导入以本页第09节 V2.2 规则及正式设计稿为准。原三个入口对应「表单组件示例 / 付款」「批量审批」「详情」；口径公式与真实页面一致，不是装饰性示例。</p>
+        </div>
+      </div>
+      <div class="grid2 mt16">
+        <div class="notice warn"><span class="ni">锁死提醒</span><span>视频 GMV 锁死到发布次月 <b>7 号</b>；线下打款金额跨月锁死。金额锁定后不可改金额和方式，有付款维护权限时仍可补收款账户；审批只读或无权限时禁用付款编辑入口。</span></div>
+        <div class="notice info"><span class="ni">口径提示</span><span>所选时间内所有视频的千川GMV数据；全额不叠加到第1、3项。Demo使用假数据¥2,152,000，云账户总花费 = 金额 × <b>1.0665</b>。</span></div>
+      </div>
+    </section>
+
+    <!-- 07 图表 -->
+    <section class="sec" id="s7">
+      <div class="kicker">DATA VIZ · 07</div>
+      <h2>图表与数据色板</h2>
+      <p class="lead">分析页的图表统一用内联 SVG / CSS 实现，无外部图表库依赖。规则：单图不超过 5 系列、必带单位与口径脚注、零值不画点、趋势色遵循 3.4 约定。</p>
+      <div class="grid3">
+        <div class="chart-box">
+          <h4>GMV / 成本 双轴趋势</h4><p>单位：万元 · 近 8 周</p>
+          <svg viewBox="0 0 300 130" style="width:100%;height:130px">
+            <g stroke="#E7EAF0" stroke-width="1"><line x1="0" y1="20" x2="300" y2="20"/><line x1="0" y1="50" x2="300" y2="50"/><line x1="0" y1="80" x2="300" y2="80"/><line x1="0" y1="110" x2="300" y2="110"/></g>
+            <polygon points="0,88 43,80 86,84 129,62 172,68 215,44 258,50 300,28 300,110 0,110" fill="rgba(255,106,0,.10)"/>
+            <polyline points="0,88 43,80 86,84 129,62 172,68 215,44 258,50 300,28" fill="none" stroke="#FF6A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="0,100 43,97 86,99 129,93 172,95 215,88 258,90 300,84" fill="none" stroke="#2E6BE6" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+            <g fill="#FF6A00"><circle cx="300" cy="28" r="3.5"/></g><g fill="#2E6BE6"><circle cx="300" cy="84" r="3"/></g>
+            <g font-size="9" fill="#8C95A6"><text x="0" y="126">W1</text><text x="86" y="126">W3</text><text x="172" y="126">W5</text><text x="262" y="126">W8</text></g>
+          </svg>
+          <div class="row" style="font-size:11px;color:var(--text-2);gap:14px"><span><i style="display:inline-block;width:12px;height:2px;background:var(--c1);vertical-align:middle;margin-right:5px"></i>总 GMV</span><span><i style="display:inline-block;width:12px;height:2px;background:var(--c3);vertical-align:middle;margin-right:5px"></i>总成本</span></div>
+        </div>
+        <div class="chart-box">
+          <h4>费用结构</h4><p>总成本构成 · 已扣分摊与返点</p>
+          <div class="donut" style="background:conic-gradient(var(--c1) 0 55%,var(--c2) 55% 76%,var(--c3) 76% 92%,var(--c8) 92% 100%)"><div class="ctr num">¥400,163<small style="display:block;font-size:10px;color:var(--text-3);font-weight:500">总成本</small></div></div>
+          <div class="legend mt12">
+            <span><i style="background:var(--c1)"></i>星图含税价 55%</span>
+            <span><i style="background:var(--c2)"></i>线下打款 21%</span>
+            <span><i style="background:var(--c3)"></i>DOU+消耗 16%</span>
+            <span><i style="background:var(--c8)"></i>其他 8%</span>
+          </div>
+        </div>
+        <div class="chart-box">
+          <h4>品类 GMV 排行</h4><p>单位：万元 · Top 5 · 降序</p>
+          <div class="brow"><span class="nm">气垫</span><div class="btrack"><div class="bfill" style="width:100%;background:var(--c1)"></div></div><span class="vv">42.8</span></div>
+          <div class="brow"><span class="nm">粉底液</span><div class="btrack"><div class="bfill" style="width:78%;background:var(--c2)"></div></div><span class="vv">33.4</span></div>
+          <div class="brow"><span class="nm">口红</span><div class="btrack"><div class="bfill" style="width:61%;background:var(--c2)"></div></div><span class="vv">26.1</span></div>
+          <div class="brow"><span class="nm">遮瑕</span><div class="btrack"><div class="bfill" style="width:44%;background:var(--c4)"></div></div><span class="vv">18.9</span></div>
+          <div class="brow"><span class="nm">洗面奶</span><div class="btrack"><div class="bfill" style="width:29%;background:var(--c4)"></div></div><span class="vv">12.4</span></div>
+          <p class="tiny mt12">排行条第一名用主橙，其余按同色系递减，不用彩虹色区分品类。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 对照 -->
+    <section class="sec" id="s8">
+      <div class="kicker">MIGRATION · 08</div>
+      <h2>V1 → V2 迭代对照</h2>
+      <p class="lead">逐项说明改了什么、为什么改，方便评审时逐条确认或否决。<b>数据口径与业务规则一列都没动。</b></p>
+      <table class="cmp mt24">
+        <thead><tr><th style="width:120px">维度</th><th style="width:36%">V1 现状（页面复刻）</th><th>V2 新版</th><th style="width:110px">收益</th></tr></thead>
+        <tbody>
+          <tr><td>品牌色</td><td class="old">单一 <code>#ff6a00</code>，无深浅层级，hover 靠猜</td><td class="new">10 级色阶；o-500 品牌基准 / o-600 主操作 / o-700 按下 / o-50 浅底</td><td class="gain">状态可辨</td></tr>
+          <tr><td>金额色</td><td class="old">统一蓝色 <code>#2468f2</code>，与链接色冲突</td><td class="new">回归主文字色 + 等宽数字；蓝色只给链接与信息提示</td><td class="gain">消除误触</td></tr>
+          <tr><td>语义色</td><td class="old">成功/警告/危险随手取色，无浅底配套</td><td class="new">4 组 ×（主色 / 浅底 / 深字），对比度达标</td><td class="gain">状态一致</td></tr>
+          <tr><td>字号</td><td class="old">全站 11–12px，层级塌陷</td><td class="new">6 级阶梯，正文 13px，指标 28px 等宽</td><td class="gain">减疲劳</td></tr>
+          <tr><td>圆角</td><td class="old">3–4px，紧凑表单感</td><td class="new">6px 按钮 / 10px 卡片 / 14px 弹窗 / 全圆胶囊</td><td class="gain">现代感</td></tr>
+          <tr><td>间距</td><td class="old">10/13/26px 等零散值</td><td class="new">统一 4px 基数刻度（4/8/12/16/20/24/32/40/48）</td><td class="gain">可维护</td></tr>
+          <tr><td>阴影 / 层级</td><td class="old">几乎无阴影，z-index 硬编码</td><td class="new">4 级 elevation + 品牌阴影 + 6 级 z-index token</td><td class="gain">浮层不乱</td></tr>
+          <tr><td>导航</td><td class="old">顶部 6 项平铺，菜单增多即拥挤</td><td class="new"><b>已定稿：白色框架 + 顶部菜单</b>，深色侧栏方案作废；菜单拥挤时用下拉收纳</td><td class="gain">框架统一</td></tr>
+          <tr><td>筛选区</td><td class="old">7 个条件 3 列全展开，占首屏</td><td class="new">一行常用筛选 + 高级筛选折叠，条件可回显为标签</td><td class="gain">首屏留白</td></tr>
+          <tr><td>指标卡</td><td class="old">6 张平铺，只有数值</td><td class="new">按业务口径分组，数值对齐；保留环比、走势和问号</td><td class="gain">可读数</td></tr>
+          <tr><td>明细表</td><td class="old">32 列一次平铺，仅正常态</td><td class="new">全部列默认 + 列配置；默认紧凑；批量选中条；空/错/加载/锁死四态</td><td class="gain">密度可控</td></tr>
+          <tr><td>分析页</td><td class="old">S03 标「待开发」，仅设计稿占位</td><td class="new">补齐洞察卡、双轴趋势、费用结构、品类排行、ROI 矩阵、三维透视</td><td class="gain">核算落地</td></tr>
+          <tr><td>反馈体系</td><td class="old">只有正常态，失败/为空无提示</td><td class="new">Toast / 空状态 / 骨架屏 / 校验错误 / 锁死原因 / 口径提示条</td><td class="gain">不"白屏"</td></tr>
+          <tr><td>数据口径</td><td class="old">S03 公式写死在脚本</td><td class="new"><b>完全沿用</b>，仅在界面上增加口径入口与脚注</td><td class="gain">零风险</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 09 页面设计稿 -->
+    <section class="sec" id="s9">
+      <div class="kicker">SCREENS · 09</div>
+      <h2>新版本页面设计稿</h2>
+      <div class="notice o mt16"><span class="ni">V2.0补充1.13</span><span>本次三项统一归属V2.0补充修订1.13：列表和数据块中的“千川成交”更名为“千川GMV”，源键qc/qianchuanTransaction和取值不变；看后搜GMV在橱窗GMV前，列配置、导出及相关字段展示顺序同步；当时在主值右侧显示较上月的环比涨跌（明细页现按1.66改在主数字下方），明细和分析数据块上涨为红色#E5483F、下跌为绿色#12A26B，箭头同色；千川GMV主值下方以灰色小字显示“直播：xxx”“商品：xxx”。当时以固定上月为基准；现行明细页按所选周期比较，见PRD第2节。</span></div>
+      <div class="notice o mt16"><span class="ni">星图ID</span><span>12条预置演示记录均保存不同的19位星图ID：首条保留7654521295865905194，其余11条按用户授权编制，仅用于Demo，不代表真实账号。全部以字符串保存，复制和导出保留完整19位；只补充预置记录缺失值，不覆盖已有ID。新增线下合作的视频解析不获取星图ID；弹窗不展示该项，不作为解析或保存的必填条件，不从抖音ID替代生成。新建记录的星图ID留空；列表保留原系统返回的authorId供星图ID复制、筛选及导出。昵称右侧的平台图标可打开浮窗，供跳转主页和复制该平台ID；达人信息不显示独立ID行。达人信息表头支持星图ID模糊搜索，导出同名独立字段，底层字段键保留authorId。</span></div>
+      <div class="notice o mt16"><span class="ni">总额列强调</span><span>明细列表的总成本使用蓝色#2E6BE6，总GMV使用深紫色#6D28D9，数值为600字重，人民币前缀同色；明细行与合计行一致。缺失值留空，颜色不表示盈亏。</span></div>
+      <div class="notice o mt16"><span class="ni">V2.1链接新增</span><span>只粘贴已发布视频链接，解析ID、标题、时间及达人信息；品牌单选，品类可勾选一项或多项，唯一识别时自动预选，未命中或多候选时留空待选；保存用户最终选择。链接变化即清空旧结果，失败/超时可重试；示例明确标注，真实解析待接入。沿用640px表单与52px同行标题。此前V2.2至V2.5为历史内部标记，后续优化按产品V2.1登记。</span></div>
+      <div class="notice o mt16"><span class="ni">弹窗统一规格</span><span>确认400px、新增640px、单个/批量付款1320px、导入440px；常规标题栏52px，说明位于标题右侧，单行省略可查看全文。正文紧凑排布并独立滚动，外框最小400×180px，空间不足时按可用范围收缩；普通弹窗桌面留白24px、小屏16px；付款弹窗最高680px，顶栏下居中，桌面留32px，小屏留16px。</span></div>
+      <div class="notice o mt16"><span class="ni">人工维护空值</span><span>人工填写或选择项为线下打款金额、线下打款方式、直播团队分摊成本、达人返点、内容标签、账号标签、负责人。未填留空，不补0或“-”；金额输入框和依赖该金额的线下总花费同样留空。分摊、返点显式填写0时保留¥0.00，筛选和导出区分空值与0。结算前负责人须填写线下打款、直播团队分摊成本和达人返点，没有费用填写0；到期通过飞书提醒，结算后仍为空不自动补0，统计按0参与。</span></div>
+      <div class="notice o mt16"><span class="ni">线下打款合并列</span><span>表头为线下打款金额，金额在上、方式在下，两行均左对齐；金额未填（或清空）时金额、方式在列表和导出中都留空；明确填0时列表显示¥0.00、导出金额为0，方式留空，不要求其他打款信息，该记录不可勾选批量送审。正金额保存时只必填打款方式，提交审批前再补齐该方式所需的收款资料。有维护权时保留铅笔。同一表头弹层提供金额范围与方式多选，可单独或组合筛选。导出分别保留金额和方式。列配置26项，达人信息及视频发布时间必选，视频信息可取消。</span></div>
+      <div class="notice o mt16"><span class="ni">最终页面变更总表</span><span>以当前用户确认结果为准：达人信息270px固定，负责人113.4px居第二列且随横向滚动，后接视频发布时间和视频信息；合作方式为星图指派/星图招募/人工新增；抖加费用更名为DOU+消耗；单条打款从金额列右侧铅笔进入，操作列不展示打款入口；指标环比右侧不放备注；Tab、条件、指标、列表共用白色卡片；列表采用页面与表格滚动交接。完整规则见项目中的 `资料库/提炼/UI设计规范_V2.md` 第十九节。</span></div>
+
+      <div class="notice o mt16"><span class="ni">指标区备注</span><span>涨跌值与“环比”在主数字正下方同排、左对齐，不展示目标、数据说明或空白占位；千川GMV主值下方保留灰色小字“直播：xxx”“商品：xxx”，前六项保留原有走势，“含历史视频”两项均无底部曲线。</span></div>
+      <div class="notice o mt16"><span class="ni">操作与单条审批</span><span>单条打款从金额列右侧铅笔进入，操作列不展示打款入口，无详情。删除仅人工新增且从未走过飞书打款审批可用，确认前重验；单条与批量共用表单和校验，批量飞书审批只支持云账户；单条可选对公或云账户，对公审批使用对公收款字段，不展示个人收款信息。</span></div>
+      <div class="notice o mt16"><span class="ni">合作方式</span><span>合作方式使用星图指派、星图招募、人工新增三种来源，多值分别显示标签并支持多选筛选；手动和导入新增均记为人工新增。星图指派、星图招募在来源标签下依次显示下单方的「星图账号」和可复制的「星图任务ID」，紧跟标签右侧7px，靠左显示与“查看审批记录”同字体样式（9px、字重500、行高20px、橙色文字）的“查看任务详情”按钮，点击在新窗口打开星图任务详情页面；星图任务ID下方显示「创建时间」，格式为YYYY-MM-DD HH:mm，精确到分钟。两种发布状态的样例均用19位数字字符串；同一任务发布前后沿用原ID，复制和导出均取完整原值。账号、任务ID或创建时间缺失留空，缺任务ID时详情按钮置灰。人工新增只显示系统生成的「任务ID」，不显示星图账号。（V2.1修订2.1.35）</span></div>
+      <div class="notice o mt16"><span class="ni">列表滚动交接</span><span>页面下滚至批量栏抵达顶部导航下沿后，批量栏固定在上方、分页固定在可视区底部，中间表格独立滚动；表格回顶后继续上滚交还页面。停靠时隐藏页面纵向滚动条，横向浏览及弹窗滚动保留；窗口或分页高度变化自适应。</span></div>
+      <div class="notice o mt16"><span class="ni">列配置默认全选</span><span>打开、刷新及恢复默认均展示全部26列；列配置不再显示顶部说明段落，达人信息排第一并固定、负责人第二且随横向滚动，其后发布时间、视频信息；达人信息与视频发布时间均必选，视频信息及其他23个字段默认全选。当前页面可手动隐藏其他字段，后续补充字段也默认显示。</span></div>
+      <div class="notice o mt16"><span class="ni">顶部筛选操作卡片</span><span>时间筛选、更新时间、刷新及右侧操作统一放入整行白色卡片，使用1px浅灰边框、10px圆角、轻阴影，上下14px/左右16px内边距。视频发布时间筛选右侧紧邻数据更新时间和“刷新”文字按钮，刷新保留前置↻图标，不带常态底色及可见边框。右侧依次为新增线下合作、批量导入，批量导入位于最右。窄屏允许换行，更新时间与刷新成组显示。</span></div>
+      <table class="stbl mt16"><tr><th>V2.1效果字段</th><th>来源与公式说明</th></tr>
+<tr><td>看后搜 GMV</td><td>来源：抖音罗盘 · 合作非挂车视频报表。<br>按视频 ID 汇总看后搜用户支付金额。</td></tr>
+<tr><td>橱窗 GMV</td><td>来源：抖音罗盘 · 橱窗达人报表。<br>按达人昵称和商品品类匹配橱窗成交金额。</td></tr>
+<tr><td>千川直播导出字段（S08）</td><td>本次千川直播导出中，Z 列「整体消耗」为投放花费（元），AB 列「整体支付ROI」为平台支付回报比，AC 列「整体成交金额」为千川直播GMV（元）。Z、AB 不占用视频详情表的新列；AB 不替代系统总ROI。</td></tr>
+<tr><td>千川直播 GMV</td><td>来源：巨量千川-数据-素材数据-视频数据-推直播<br>优先按素材 ID 匹配，缺失时按视频标题匹配。</td></tr>
+<tr><td>千川商品 GMV</td><td>来源：巨量千川-数据-素材数据-视频数据-推商品<br>优先按素材 ID 匹配，缺失时按视频标题匹配。</td></tr>
+<tr><td>千川GMV</td><td>千川GMV = 千川直播 GMV + 千川商品 GMV。</td></tr>
+<tr><td>看后搜人数</td><td>来源：星图指派任务数据报告中的“看后搜人数”。<br>展示最近一次采集保存的人数。</td></tr>
+<tr><td>A3询问用户数</td><td>来源：星图指派任务数据报告中的“A3询问用户数”。<br>展示最近一次采集保存的人数。</td></tr>
+<tr><td>观看次数</td><td>来源：抖音罗盘 · 合作非挂车视频报表的观看次数。<br>按视频跨店去重，合并最新月报和后续日报。</td></tr>
+<tr><td>总 GMV</td><td>总 GMV = 达人橱窗 GMV + 看后搜 GMV+ 千川 GMV × 10%</td></tr>
+<tr><td>总ROI（含历史视频）</td><td>「（所选时段内发布视频的当月看后搜GMV+当月橱窗GMV+当月千川GMV×10%）+剔除当月发布视频的总千川GMV（含历史视频）×10%」/当月总成本</td></tr>
+<tr><td>ROI / 总 ROI</td><td>ROI = 总 GMV ÷ 总成本。<br>汇总 ROI 用汇总后的总 GMV 除以总成本，不取各行 ROI 的平均值。</td></tr>
+</table>
+      <table class="stbl mt16"><tr><th>V2.1字段问号</th><th>用户可见说明</th></tr>
+<tr><td>上方视频发布时间</td><td>选日期看该时段内发布的视频；不选日期看所有尚未发布视频的星图任务，含往月创建的任务。<br>提成核算数据按每条视频从发布当天累计至次月7日。</td></tr>
+<tr><td>列表视频发布时间</td><td>不显示“？”，保留筛选与排序按钮。</td></tr>
+<tr><td>线下打款金额</td><td>线下打款金额须在视频发布当月填完，跨月默认锁定。跨月补填或更正需单独申请权限；实际付款可在发票、合同齐备后发起。</td></tr>
+<tr><td>线下打款总花费</td><td>云账户：线下打款金额 × 1.0665（含6.65%手续费）。<br>对公：等于线下打款金额，无手续费。</td></tr>
+<tr><td>总成本</td><td>总成本 = 星图含税价 + DOU+消耗 + 线下打款总花费<br>− 直播团队分摊成本 − 达人返点</td></tr></table>
+      <div class="notice o mt16"><span class="ni">字段规则备注</span><span>上方时间筛选保留“？”解释发布范围和提成统计期，列表发布时间移除“？”且保留筛选排序；打款金额备注保持，线下总花费与总成本改为独立公式。相关费用字段在指标、列表、详情与弹窗共用文案，状态和禁用逻辑保持。</span></div>
+      <div class="notice o mt16"><span class="ni">品类控制范围</span><span>页面依次为品类Tab、已生效条件整行、数据指标卡、批量操作、列表；品类同时控制下方指标、明细、合计与导出。上述区域连同底部分页共用一张白色圆角卡片，仅保留统一外框，内部用留白和分隔线区分，指标不再使用独立边框阴影；右侧操作及列配置弹层随条件行，外层不裁切弹层。标签栏保持单行且禁止纵向滚动。</span></div>
+      <div class="notice o mt16"><span class="ni">批量切换不位移</span><span>普通行和选择栏共用固定42px区域；不自动跳到复选框，提示不换行撑高；进入、取消和勾选时保留当前页面与表格滚动位置。</span></div>
+      <div class="notice o mt16"><span class="ni">批量操作原位切换</span><span>“已生效条件”“批量操作：”使用相同字体样式。选择模式直接替换原批量操作行，确认或取消后恢复；不再新增第二行。</span></div>
+      <div class="notice o mt16"><span class="ni">预置演示数据</span><span>12条预置视频均提供看后搜人数、A3询问用户数和观看次数（原称曝光）的演示值。9条有飞书演示审批单的视频均有线下打款金额；列表取本视频最近一次提交的金额，不取整批合计。已保存的历史审批保留原值。仅补预置样例，新增及导入未采集的效果仍留空。</span></div>
+      <div class="notice o mt16"><span class="ni">明细列表正文</span><span>千川GMV等普通金额数字与品牌、看后搜人数、A3询问用户数、观看次数、视频发布时间共用第6.7节的列表正文样式。三项计数保留千分位整数；未采集留空，真实0显示为0。</span></div>
+      <div class="notice o mt16"><span class="ni">V2.0补充1.15</span><span>“曝光”统一更名为“观看次数”，表头、筛选、条件摘要、列配置、导出和相关字段展示同步。底层字段exposureCount、取数与汇总不变；整数不加¥，支持范围筛选，缺失留空、真实0保留。</span></div>
+      <div class="notice o mt16"><span class="ni">V2.5 字段补齐</span><span>按线上当前部署列定义补齐<b>内容标签、账号标签、千川直播GMV、千川商品GMV、看后搜人数、A3询问用户数、观看次数</b>；当前26列中25列支持筛选，打款金额入口同时支持方式多选。千川GMV显示完整金额，计入总GMV才×10%；人数与观看次数不加货币符号。缺失数据留空。</span></div>
+
+      <div class="notice o mt16"><span class="ni">品类标签</span><span>标签栏保持单行，不出现纵向滚动条；仅保留超宽时的横向浏览，激活下划线在栏内显示。</span></div>
+      <div class="notice o mt16"><span class="ni">V2.4.4 分页</span><span>批量「确认选择」「取消操作」并排靠左，去掉清空勾选。列表默认20条/页，可选20、50、100，支持数字页与输入页码跳转；合计与导出覆盖全部筛选结果，跨页勾选保留。</span></div>
+      <div class="notice o mt16"><span class="ni">列表精简</span><span>品类标签下不再重复展示“达人种草明细”和“共N条”，删除整行占位，直接衔接已生效条件行；底部条数保留。</span></div>
+      <div class="notice o mt16"><span class="ni">最新操作布局</span><span>已生效条件行右侧：<b>只展示我的达人 → 重置筛选 → 导出数据 → 列配置</b>。数据指标卡下方、表格上方独立显示“批量操作：<b>提交线下打款审批 → 刷新审批状态</b>（刷新图标配文字）”，批量入口及选择操作均为文字按钮。</span></div>
+      <div class="notice o mt16"><span class="ni">操作位置</span><span>已生效条件行右侧依次为 <b>只展示我的达人 → 重置筛选 → 导出数据</b>。明细导出仅保留此入口，表格工具栏不再重复显示。</span></div>
+      <div class="notice o mt16"><span class="ni">V2.1 只展示我的达人</span><span>“只展示我的达人”默认不勾选。勾选即把负责人设为当前登录人，替换原负责人选择；取消勾选只清除负责人，保留日期、品类等其他条件。该快捷项与负责人表头共用一个条件。勾选后，表头选中本人，摘要只显示负责人姓名，例如“负责人：刘欣”；表头改选他人或多人，勾选随之取消。匹配使用登录人员标识和达人账号归属，同名、未分配或归属不明的达人不会因名称相同而误入。</span></div>
+      <div class="notice o mt16"><span class="ni">V2.4.3 简化</span><span>发布时间筛选仅选择年月日，起止日均包含全天；列表保留日期后同行时分。上方重复导出删除；列表默认紧凑且不展示密度切换；重置筛选移到已生效条件行最右侧。</span></div>
+      <div class="notice o mt16"><span class="ni">表格空值展示</span><span>V2.0补充1.14：明细表中抓取的文本、金额、人数及观看次数数据未取得时留空，不显示“-”或补0；总成本、总GMV、ROI缺失同样留空。真实0保留，金额显示¥0.00；全列无有效值的合计留空。人工维护项和打款复合列沿用已定空值规则。仅调整列表展示，筛选、计算和导出保留原值；顶部历史指标未接入仍显示“-”。</span></div>
+      <div class="notice o mt16"><span class="ni">V2.4.1 展示调整</span><span>视频发布时间同行显示 <b>YYYY-MM-DD HH:mm</b>，日期和时分统一列表正文13px、400字重、主文字色#171C26，不使用辅助灰色小字；列表全部金额及合计增加人民币前缀 <b>¥</b>，千分位、两位小数，零值为¥0.00、缺失值留空。ROI和编号不加货币符号，筛选与计算保留原数值。</span></div>
+      <div class="notice o mt16"><span class="ni">V2.4 表头筛选</span><span>达人种草明细与总千川GMV详情的表头筛选弹窗均不横向滚动。起止日期和数值上下限在空间足够时并排，不足时上下排列；长选项自动换行。内容较多时可纵向滚动，确认和重置按钮不需要左右滑动即可使用。业务字段由表头筛选（操作列除外），“只展示我的达人”是负责人条件的快捷入口。视频发布时间与页面入口双向同步，默认早到晚；品类标签选定单品类时锁定表头品类筛选。</span></div>
+      <table class="stbl mt16"><thead><tr><th>字段</th><th>交互</th></tr></thead><tbody>
+        <tr><td>视频信息 / 达人信息 / 飞书审批状态</td><td>分项模糊搜索；标题/视频ID、昵称/抖音号/抖音ID/星图ID；审批状态表头内搜索历史单号；复合项同时填写需同时满足。</td></tr>
+        <tr><td>品牌 / 品类 / 合作方式 / 打款方式 / 审批状态</td><td>多选；同列任一满足，跨列同时满足；品类在单品类标签下锁定。</td></tr>
+        <tr><td>负责人</td><td>搜索候选名单后选择，支持多选和未分配。</td></tr>
+        <tr><td>只展示我的达人快捷筛选</td><td>位于“重置筛选”前的复选框；默认关闭，勾选按当前登录人员标识筛选本人负责的达人任务，与其他条件取交集并同步列表、指标、合计、导出和批量选择。</td></tr>
+        <tr><td>金额与数据</td><td>输入最小/最大值，包含边界，支持单端与零值；非法数字或反向范围保留原条件并提示。</td></tr>
+        <tr><td>视频发布时间</td><td>共享页面双月日期范围；默认正序，支持倒序；筛选与排序同步列表、合计、指标及导出。</td></tr>
+        <tr><td>反馈</td><td>已生效漏斗橙色高亮；条件摘要显示隐藏列筛选，可单独移除；重置保留视频发布时间范围、上方品类标签、列配置和密度，清除其他表头条件，排序仍恢复正序。</td></tr>
+      </tbody></table><div class="row mt16"><a class="btn tint" href="新版本页面设计稿_V2.html">查看表头筛选正式设计稿 →</a></div>
+
+      <div class="notice o mt16"><span class="ni">V2.3 批量审批</span><span>列表按钮「<b>批量提交线下打款审批</b>」→ 勾选记录 → 确认选择 → 批量审批弹窗。支持混合 BABI / PHX，由提交人选择审批品牌。</span></div>
+      <table class="stbl mt16"><thead><tr><th>阶段</th><th>交互要求</th></tr></thead><tbody>
+        <tr><td>列表选择</td><td>点击后才显示复选框；支持全选当前筛选内可提交记录、清空勾选和取消；对公及已有审批记录禁选。</td></tr>
+        <tr><td>单个/批量付款明细表（1.35、1.36、1.37）</td><td>单条和批量共用同一表格，每个视频一行；达人信息含昵称和抖音号，视频信息含名称、ID及发布时间。单条对公隐藏个人收款列，审批填写对公收款人全称、开户行和银行账户；云账户和批量保留个人收款信息。金额和收款资料在本行填写，错误在对应输入框下方提示。小屏在表内横向滚动，达人信息固定在左，多行纵向滚动时保留表头。批量方式固定云账户；单条对公使用对公收款字段，云账户审批使用个人收款字段。锁定金额只读但可补资料。下方汇总视频数、金额、手续费与最终总花费。</td></tr>
+        <tr><td>不发送审批</td><td>所选记录均可维护时，云账户默认选「否」；四项收款资料选填，底部关闭 / 保存付款信息。单条对公只保存金额及方式，不填写个人收款信息。</td></tr>
+        <tr><td>发送审批</td><td>单条对公选「是」显示对公收款人、开户行和银行账户；云账户选「是」自动带入四项个人收款资料并要求填全；批量固定云账户；均展开付款_取得发票表单及流程；手填付款金额，与最终总花费核对；单条手传附件最多30个、50MB/个；批量云账户显示只读说明，系统按原模板生成打款表并随单附上，无上传或移除按钮（2.1.32）。底部为关闭 / 保存草稿 / 提交审批。</td></tr>
+        <tr><td>版式与原型</td><td>单个和批量共用最大1320×680px的表格弹窗；标题说明同行，头尾固定、中间滚动；内嵌表单适配可用宽度。当前只做本地演示，不创建真实审批、不发起付款。</td></tr>
+      </tbody></table><div class="row mt16"><a class="btn tint" href="新版本页面设计稿_V2.html?dialog=batch">体验批量审批选择流程 →</a></div>
+
+      <div class="notice o mt16"><span class="ni">V2.2 业务定稿</span><span>系统名称：<b>达人种草</b>；V2.1 仅保留<b>达人种草明细</b>；V2.2 另有统计分析菜单。演示顶栏不设“线下合作表单预览”按钮；有新增权限的用户从明细页的“新增线下合作”打开表单。页面只保留菜单路径，时间筛选进入页面内容区。下方规则优先于通用样式示例。</span></div>
+      <table class="stbl mt16"><thead><tr><th>组件</th><th>最新规则</th></tr></thead><tbody>
+        <tr><td>视频发布时间</td><td>双月日历 + 开始/结束年月日（不含时分秒）；今天、昨天、最近7/15/30/90天、本月、上月；可清空查看未发布任务，或确定日期范围查看已发布视频。不选日期时，上方筛选按钮显示“未发布”，已生效条件显示“视频发布时间：未发布”。</td></tr>
+        <tr><td>日期快捷区（1.46）</td><td>日期浮层桌面宽660px，左侧快捷区由100px增至120px；所有快捷项单行显示，不省略或折行。视口650px及以下左栏100px，日历单月纵排，整体仍受视口边距限制。底部文字按钮统一为“不选日期，查看未发布视频的任务”；窄屏底栏可换行，按钮文字保持完整，确定按钮可见。页面和表头两个入口使用同一组件，日期选择及切换逻辑不变。</td></tr>
+        <tr><td>标签合并（V2.0补充1.19）</td><td>内容标签展示在视频信息内的视频ID下方，使用浅橙底；账号标签展示在达人信息内的抖音号下方，使用浅蓝底。标签保持浅底深字，多标签可换行；未填不显示占位标签，允许打标时仍显示“+标签”。两类标签不再单独占列或列配置项；分别在视频信息、达人信息表头筛选中多选，标签之间取任一，和文字条件同时满足。重置本列清除文字和标签条件，导出随所属信息列保留独立标签字段。</td></tr>
+<tr><td>总千川GMV详情（V2.1修订2.1.37）</td><td>详情页桌面路径和发布时间筛选尺寸见“框架规范”。第7项名称后依次显示备注问号、列表图标。问号显示原备注，列表图标进入独立详情页。继承来源时段及筛选，按成交日期汇总到视频；未追加详情筛选时，合计与卡片一致。视频发布日在所选成交时段内（含起止日）时，在视频发布时间下方以灰色小字标注“当月发布”；时段外或发布时间缺失时不标注。详情页的表头筛选和排序不改变判断范围。字号11px，字重400。十五列依次为达人信息、负责人、视频发布时间、视频信息、品牌、品类、千川直播消耗、千川直播GMV、千川直播ROI、千川商品消耗、千川商品GMV、千川商品ROI、千川消耗、千川GMV、千川ROI。各来源分别取对应素材报表的整体消耗、整体成交金额、整体支付ROI；合计消耗相加，合计ROI按合计GMV÷合计消耗。未发布状态不显示入口。<br>达人信息在抖音号下显示账号标签，视频信息在视频ID下显示该条视频的内容标签。两处仅展示已保存的标签；所有角色都没有新增、移除或编辑入口，未打标处留空。<br>十五列表头均可筛选。达人与视频支持按昵称、标题或对应编号模糊查询，并可多选各自的标签；负责人、品牌、品类支持多选。视频发布时间可选起止日，九项指标可填数值上下限，均含边界并支持单端。不同列条件同时满足，同组多选命中任一项即可。可重置本列或清除全部详情筛选。<br>默认按视频发布时间从新到旧；发布时间和九项指标均可点表头切换升序、降序。日期按原始时间、数值按未格式化的原值排序，缺失始终在末尾，真实0参与比较，同值保持稳定次序。<br>详情页继承主表的成交时段与筛选；详情内的附加条件和排序不回写主表。筛选后底部显示“筛选合计”，各ROI用命中记录的GMV合计除以对应消耗合计；无匹配时显示空态。不加详情筛选时合计与来源卡片一致，重新进入详情恢复默认视图。<br>列宽与达人种草明细共用配置：桌面达人信息270px、负责人113.4px、视频发布时间184px、视频信息285.6px、品牌104px、品类120px。直播、商品的消耗与GMV均为174px，千川消耗与千川GMV均为160px。ROI按主表列名长度规则留出排序和筛选空间：直播与商品各153px，千川ROI为127px。视口宽度不超过700px时，达人信息随视口收窄，负责人为93.6px，其余列保持宽度，可在表内横向浏览。<br>详情表沿用达人种草明细的系统字体。表头为12px、字重500；负责人、品牌、发布时间以及直播、商品的消耗和GMV为13px、字重400、主文字色#171C26。末三列“千川消耗、千川GMV、千川ROI”的表头、明细值和底部合计统一用700字重。昵称为13px、字重600，视频标题为13px、字重500；抖音号与视频ID为12px灰字，品类与达人种草明细共用同一标签：浅橙底、深橙字、细边框、圆角和内边距一致；空品类留空。人民币符号为11px灰字，金额与ROI使用等宽数字；各ROI为13px，千川直播ROI、千川商品ROI与同组消耗和GMV均为400常规字重，千川ROI为700字重，不使用主表总ROI的红绿比较色。底部“合计”标签保持原样，前六项指标的合计数字使用400常规字重。</td></tr>
+        <tr><td>星图任务详情入口（V2.1修订2.1.35）</td><td>合作方式为星图指派或星图招募时，“查看任务详情”紧跟来源标签右侧7px，两者靠左同行排列，沿用“查看审批记录”的文字按钮样式（9px、字重500、行高20px、橙色文字）；点击在新窗口打开带任务ID的星图任务详情页。星图任务ID下方显示“创建时间”，格式YYYY-MM-DD HH:mm，精确到分钟；缺任务ID时按钮置灰，缺创建时间时留空。</td></tr>
+<tr><td>总千川GMV（含历史视频）折线图（V2.0补充1.21）</td><td>修订1.21曾展示第7项折线，现按V2.0补充1.66取消。直播与商品金额按千分位分隔符对齐，不贴齐数据块右边缘。</td></tr>
+        <tr><td>达人ID同行（V2.0补充1.20）</td><td>历史规则：两类ID曾同行展示名称和复制图标。本条展示方式已由V2.0补充1.25取代。 抖音号及视频ID保持原值展示；筛选和导出保持。</td></tr>
+        <tr><td>数据块金额单位（V2.0补充1.22）</td><td>数据块金额恢复完整人民币与千分位展示，不使用“万”单位；“当月千川GMV”下方的直播/商品分项同样展示完整金额，鼠标移入可查看完整金额。</td></tr>
+        <tr><td>列表行距与标签配色（V2.0补充1.23）</td><td>默认紧凑列表进一步收紧单元格上下留白、标题/编号行高和标签内边距，使达人列表内容更紧密；内容标签使用浅橙底，账号标签使用浅蓝底，均保持浅底深字和多标签换行。</td></tr>
+        <tr><td>列表合计排序（V2.1修订2.1.16）</td><td>明细列表表头为“总成本”“总 GMV”“ROI”增加升降序排序按钮；点击后按全部筛选结果排序并回到第一页，缺失值排在末尾，视频发布时间排序继续保留。</td></tr>
+        <tr><td>审批状态与单号（V2.0补充1.24）</td><td>飞书审批状态固定为未提交、审批中、已通过、已拒绝、已撤回、已删除、已终止、已超时、超时关闭，按此顺序提供多选筛选。“未提交”为本地状态，表示尚未成功提交；其余8项来自飞书同步，前端不得根据时间、金额、编号或操作结果推断状态。状态与审批单号按同一审批实例一起回写；未知状态或同步失败不伪装成未提交。Demo中未提交无单号，其余状态均有DEMO-FS前缀的演示单号，非真实飞书审批。 已通过绿色，审批中/已超时橙色，已拒绝/已终止红色，其余灰色。任何审批历史均禁止删除种草明细。</td></tr>
+<tr><td>审批记录弹窗（V2.0补充1.26 / 1.30 / 1.51 / 1.52 / 1.53）</td><td>主列表不再单独展示或配置飞书审批编号列。飞书审批状态列保留状态标签；只要曾提交过审批，标签右侧同行显示橙色文字按钮“查看审批记录”，与负责人列“认领”共用同一字体（9px、字重500）；从未提交的记录不显示。点击打开“飞书审批记录”弹窗，按提交时间从新到旧展示提交时间、线下打款金额、线下打款方式、线下打款总花费、审批范围、状态、审批编号、操作；金额带¥及两位小数。点击审批编号仅提示“跳转飞书审批单”，停留在记录列表。“查看详情”打开该次提交的“线下打款信息”，完整回显付款明细、汇总及审批表。表单项全部置灰禁用，附件仅展示文件名；不提供保存、上传或提交操作。表头筛选在同一弹层内提供九种状态多选和历史审批单号模糊搜索，两者取交集；重置本列同时清除。导出状态列时仍拆出最新审批编号。<br>审批记录使用提交时快照，包含本视频金额、打款方式、总花费、单条/批量范围、付款表单、全部关联视频及收款信息、附件名称。重新提交追加新记录，不覆盖旧记录；当前明细金额或收款信息的后续修改不改变历史表单。状态由飞书同步到对应实例，金额和表单快照保持不变。Demo提供单条、批量和重新提交样例，点击查看仅展示本地数据，不发起真实同步或审批。历史缺失字段留空，不拿当前值补作历史值。<br>线下打款方式取该次审批保存的快照；缺失时只可读取同一快照中本视频的方式，仍缺失则留空，不用当前明细值补历史。金额和总花费仍按本视频在该次审批中的金额展示。<br>审批记录弹窗标题固定为“飞书审批记录”，宽1180px、最大高720px。按统一规范使用52px标题栏、16px标题及同行12px灰色达人/视频标识，正文内边距16px/20px。表格正文13px、单元格内边距10px/12px、浅灰表头、横向分隔线，金额左对齐，提交日期时间同行，操作列仅放“查看详情”。关闭按钮在白色底栏右侧；头尾固定，正文内滚动，窄屏宽表在内部横向滚动。详情复用付款弹窗，最大1320×680px；标题与编号、提交时间及只读说明同行。关闭或Escape返回主列表，详情底部“返回审批记录”回到同一视频，关闭后焦点回到原入口。<br>点击“刷新审批状态”立即执行，无需勾选或确认。弹窗无标题栏和右上角叉号，正文固定为“已执行同步操作，请30秒后刷新页面”，底部保留“关闭”。按单去重，同步全部在途审批单，不受筛选或分页影响。仅回写状态和单号；失败保留原值并另行提示。原型只检查演示数据，真实同步待接入。</td></tr>
+        <tr><td>达人平台操作浮窗（V2.0补充1.25）</td><td>昵称右侧保留抖音、星图两个图标。点击抖音图标，浮窗显示“跳转抖音主页”“复制抖音ID”；点击星图图标，对应显示“跳转星图主页”“复制星图ID”。列表不再单列这两个ID，抖音号及复制按钮保留，账号标签紧随其下。主页在新标签页打开；无有效主页地址或无ID时，仅禁用对应操作。复制当前达人该平台的完整原值，星图ID取authorId，不用抖音号或其他ID替代。切换图标时只保留一个浮窗，点击外部或按Esc收起。</td></tr>
+        <tr><td>分项金额排版（V2.0补充1.32）</td><td>每笔金额连写，如 ¥350,000。两行在标签旁按金额右端对齐，同位逗号上下对齐；符号、数字和逗号之间不插入空位，也不重叠。</td></tr>
+        <tr><td>数据块卡名与完整金额（V2.0补充1.28）</td><td>第6项数据块显示“当月千川GMV”，与列表字段“千川GMV”区分；数据块金额恢复完整人民币与千分位展示，不使用“万”单位，直播/商品分项同样展示完整金额。</td></tr>
+        <tr><td>信息列直接打标（V2.0补充1.27、1.55）</td><td>达人信息的账号标签（浅蓝）、视频信息的内容标签（浅橙）末尾各放浅灰色“+标签”，允许打标时即使没有标签也显示。点击打开当前对象的标签弹窗，勾选可添加，取消勾选可移除；保存后更新列表、筛选与导出，取消或关闭不改动。普通内容营销人员只能在本人有权限的记录上选用已有标签；主管可对可见记录进入打标弹窗，不受当前负责人限制。列表中的“+标签”始终是打标入口，主管的“管理标签库”按钮只在打标弹窗内展示，维护当前品类和类型的选项。保存标签库后立即更新候选；取消或关闭放弃库内草稿。返回打标弹窗保留原有勾选，打标另行保存。删除库内选项后不再供新打标使用，已打标签保留，可在对象上移除。取消勾选不影响标签库。内容标签按视频ID保存；账号标签按稳定的平台达人ID共享，没有可靠ID时只改本条，不按昵称合并。标签可随时维护，不受付款金额锁定影响；记录无编辑或打标权限时只读。弹窗宽460px、最高580px。</td></tr>
+        <tr><td>标签弹窗布局（V2.0补充1.29、1.55）</td><td>账号与内容标签共用等宽网格，选项、复选框和文字逐列左对齐；长名称换行，极窄屏单列。主管的“管理标签库”按钮只位于打标弹窗标题区，独立弹窗保存或取消，返回后焦点回到管理入口。两个弹窗均宽460px、最高580px。</td></tr>
+        <tr><td>复合信息列</td><td>达人信息（270px，固定，抖音号下展示账号标签）→ 负责人（113.4px，随横滚）→ 视频发布时间 → 视频信息（视频ID下展示内容标签）→ 品牌 → 品类。标题最多两行；抖音号和视频ID统一12px、400字重、灰色#8C95A6。封面和头像使用用户指定图1、图2。</td></tr>
+        <tr><td>列宽与横向滚动（1.44）</td><td>负责人仍在达人信息右侧第二列，桌面由126px缩小10%至113.4px，窄屏由104px缩至93.6px；取消横向固定，随其他字段一起滚动，表头纵向停靠保留。达人信息270px继续固定，批量模式仅随勾选列偏移46px。未发布行与已发布行共用上述列宽和滚动规则。认领、编辑、筛选及列配置保持可用。</td></tr>
+        <tr><td>线下打款金额编辑（V2.0补充1.34）</td><td>点击“线下打款金额”右侧铅笔，金额可空或填0；正金额须选对公或云账户。汇总下方显示“是否提交飞书审批”，有维护权时首次打开默认选“否”；点“保存付款信息”只更新本条费用。选“是”展开相应审批表单，可保存草稿或提交审批。未选打款方式时“是”不可选。关闭或按Esc放弃未保存的修改。付款弹窗最大1320×680px，小屏表内横滚。金额锁定时金额与方式只读，可补资料并按审批状态送审，无维护权隐藏铅笔，不显示格内送审按钮；有维护权但审批只读时铅笔置灰。</td></tr>
+        <tr><td>线下打款审批代提交（2.1.31）</td><td>内容营销人员及主管可对可见记录代提交单条或批量线下打款审批，不受达人归属限制；财务BP无送审权限。营销人员按原业务条件送审，无须先认领或改派；同一批次可混选不同负责人的记录。没有付款维护权限时，金额格只读，不显示编辑或送审入口。代提交仍可保存自己的审批草稿，不能单独保存付款信息。批次中只要有一条无维护权限，整批也只提供送审。代填的金额、方式和收款资料保存在该次审批单，不覆盖无维护权限记录的原付款资料；审批详情显示实际提交人，达人负责人不变。</td></tr>
+        <tr><td>财务BP（V2.1，只读）</td><td>在“演示身份”中选择“财务BP”。保留日期、品类、表头筛选、排序、列配置、分页、详情和“导出数据”；导出当前筛选命中的全部可见明细。列表保留字段值和“查看审批记录”，隐藏新增、批量导入、行内编辑、认领、打标、删除及整个批量操作栏。财务BP不能维护付款资料、存审批草稿、送审或触发审批状态同步。</td></tr>
+        <tr><td>负责人及编辑权限（2.1.26）</td><td>主管继承内容营销人员权限，可认领未认领任务、增删内容标签和账号标签，并可改派所有归属明确的任务。主管进入列表记录时，信息列继续显示“+标签”打标入口；管理标签库只在打标弹窗内提供，不因当前负责人不同而替换打标入口。普通人员只能认领给本人或转交本人任务。转交后立即刷新权限；查看历史、提交审批和独立维护付款分别判断。无权限时不显示编辑入口；有权限但受金额锁定、审批状态等限制时，图标置灰并提示原因。金额锁定不阻止改派。离职者姓名下方以9px灰字显示“已离职”；负责人筛选默认“未认领”排第一，离职人员须搜索姓名后选择。</td></tr>
+        <tr><td>无人负责合作认领（2.1.21）</td><td>负责人为空时，在负责人单元格右侧显示橙色文字按钮“认领”，字号9px，点击区域28×24px。主管同时看到“认领”和编辑铅笔时，两者靠右并排、垂直居中，按钮在铅笔左侧，间距4px；仅显示“认领”时，文字中心仍与上下行铅笔对齐，沿用列表文字操作样式；不增加操作列按钮或占位横线。点击直接认领给当前人员，同达人合作共用归属，已有负责人不能重领。负责人筛选支持“未认领”，与“归属待确认”分开；筛选未认领时，成功后记录移出结果，保留当前条件。<br>提交时复核身份和空归属，过期入口显示已被认领，不覆盖他人；重复点击只成功一次。认领不改变金额、审批或标签，也不解除锁定。失败保留原值。Demo演示两条空归属样例，刷新后恢复；正式并发写入、审计与持久化待接入，详见PRD第23节。未发布星图任务继承此规则，本地任务视图已支持认领。</td></tr>
+        <tr><td>品牌与品类更正（V2.1，2.1.45）</td><td>品牌和品类的单元格右侧显示铅笔。品牌保持单选；点击品类铅笔复用表头多选浮层：标题“编辑品类”，支持搜索和跨关键词勾选。浮层内显示“取消”“保存”；至少选一项才可保存。单元格只展示已保存标签，不因打开编辑而增高行高。每个品类单独显示标签；点“取消”或按 Esc 保留原值。只有该合作的营销负责人且有编辑权限时显示入口，财务BP只查看。保存仅更正本条合作；若不再符合当前品牌或品类筛选，保留筛选条件并将该行移出。</td></tr>
+        <tr><td>单元格编辑（V2.0补充1.31、1.33）</td><td>直播团队分摊成本、达人返点和负责人在各自单元格内编辑。字段值靠左，铅笔固定在单元格右侧；空值和禁用时也保持对齐。点击后，金额显示输入框，负责人显示名单，下方为“保存”“取消”。一次编辑一格，保存金额只更新本行，变更负责人则对该达人的全部视频生效；取消或按Esc保留原值。窄屏收窄固定达人列，输入框和操作按钮保持可见。金额清空留空，真实零显示¥0.00；没有费用应填写0。结算前三项费用均须维护，留空到期触发飞书提醒；结算后仍留空不自动补0，列表和导出保留空值，成本和统计按0参与。校验错误就地提示，金额锁定时置灰，无权限时隐藏。金额保存后更新成本与投资回报率，不发起审批。</td></tr>
+        <tr><td>新增线下合作</td><td>640px弹窗，标题「新增线下合作」；初始填写视频链接，解析后只读展示视频和达人信息。品牌单选；品类用32px高的多选下拉框，默认收起，显示已选标签，超过两项用“+数量”收纳。展开后按名称搜索、连续勾选或取消；换词保留已选项，无匹配时显示提示，点外部或按 Esc 收起。唯一识别自动预选，未唯一识别留空；解析后填写费用并可选填四项收款资料，云账户审批自动带入并必填。头尾固定、说明同行；取消 / 新增合作。</td></tr>
+        <tr><td>批量导入</td><td>440px弹窗（由880px缩小一半），预览表格在内容区横向滚动，不撑宽外框；“选择 Excel 文件”右侧紧邻“下载导入模版”标准文字按钮，两者32px高、间距8px，同组靠左。格式、10MB及每表5000条说明移到下方，顶距8px、12px灰色文字、20px行高，与文件选择左对齐；不展示其他整段说明。下载用户附件原件；按视频链接、品牌、品类三列逐行解析与校验，预览含原链接及失败原因，仅导入有效行；下载不影响当前预览。V2.1导入逻辑修订2.1.12、布局修订2.1.13及2.1.14。</td></tr>
+      </tbody></table>
+      <div class="row mt16"><a class="btn tint" href="新版本页面设计稿_V2.html?dialog=cell-edit">体验达人返点单元格编辑</a><a class="btn tint" href="新版本页面设计稿_V2.html?dialog=date">查看时间筛选</a><a class="btn tint" href="新版本页面设计稿_V2.html?dialog=offline">查看线下合作弹窗</a><a class="btn tint" href="新版本页面设计稿_V2.html?dialog=import">查看批量导入弹窗</a></div>
+
+      <p class="lead">V2.1 打开达人种草明细，可进入总千川GMV详情。V2.2 单独保留统计分析示例，供下期改版时参考。</p>
+      <div class="grid2 mt24">
+        <a class="linkcard" href="新版本页面设计稿_V2.html">
+          <div class="ic">▦</div><div><h4>达人种草明细 · V2.1</h4><p>指标卡带趋势 / 全字段表头筛选 / 列配置 / 批量条 / 详情抽屉 / 锁死态</p></div><span class="go">打开 →</span>
+        </a>
+        <div class="linkcard">
+          <div class="ic">◈</div><div><h4>统计分析 · V2.2</h4><p>洞察卡 / 双轴趋势 / 费用结构 / 品类排行 / ROI 矩阵 / 三维透视</p></div><span class="go">本次未发布</span></div>
+      </div>
+      <div class="notice warn mt16"><span class="ni">校准提示</span><span>「统计分析」在 S03 中标注为「待开发」，现有 14 张线上截图里没有该页面的实景。因此该页是<b>按口径设计的新版设计稿，不是现状复刻</b>；字段与布局在评审前需对照线上真实页面或产品需求确认。</span></div>
+    </section>
+
+    <!-- 10 交付清单 -->
+    <section class="sec" id="s10">
+      <div class="kicker">HANDOFF · 10</div>
+      <h2>开发交付清单</h2>
+      <p class="lead">把下面这段变量表贴进项目全局样式即可对齐本规范；组件类名与设计稿中的命名保持一致。</p>
+
+      <h3>10.1 CSS 变量（可直接复制）</h3>
+      <div class="code"><span class="c">/* Design Tokens · 达人种草 V2 · 橙色主题 */</span>
+<span class="k">:root</span>{
+  <span class="c">/* Brand */</span>
+  <span class="k">--o-50</span>:<span class="v">#FFF5EE</span>; <span class="k">--o-100</span>:<span class="v">#FFE8D6</span>; <span class="k">--o-200</span>:<span class="v">#FFD0AA</span>;
+  <span class="k">--o-300</span>:<span class="v">#FFB277</span>; <span class="k">--o-400</span>:<span class="v">#FF8F45</span>; <span class="k">--o-500</span>:<span class="v">#FF6A00</span>;
+  <span class="k">--o-600</span>:<span class="v">#ED5C00</span>; <span class="k">--o-700</span>:<span class="v">#C74A00</span>; <span class="k">--o-800</span>:<span class="v">#9E3A00</span>; <span class="k">--o-900</span>:<span class="v">#742B00</span>;
+  <span class="c">/* Neutral */</span>
+  <span class="k">--n-0</span>:<span class="v">#FFFFFF</span>; <span class="k">--n-50</span>:<span class="v">#F7F8FA</span>; <span class="k">--n-100</span>:<span class="v">#F1F3F6</span>;
+  <span class="k">--n-200</span>:<span class="v">#E7EAF0</span>; <span class="k">--n-300</span>:<span class="v">#D8DDE6</span>; <span class="k">--n-400</span>:<span class="v">#B9C0CC</span>;
+  <span class="k">--n-500</span>:<span class="v">#8C95A6</span>; <span class="k">--n-600</span>:<span class="v">#646E80</span>; <span class="k">--n-800</span>:<span class="v">#2B3240</span>; <span class="k">--n-900</span>:<span class="v">#171C26</span>;
+  <span class="c">/* Semantic */</span>
+  <span class="k">--ok</span>:<span class="v">#12A26B</span>; <span class="k">--ok-soft</span>:<span class="v">#E8F8F1</span>;
+  <span class="k">--warn</span>:<span class="v">#E8901A</span>; <span class="k">--warn-soft</span>:<span class="v">#FFF4E2</span>;
+  <span class="k">--err</span>:<span class="v">#E5483F</span>; <span class="k">--err-soft</span>:<span class="v">#FDECEA</span>;
+  <span class="k">--info</span>:<span class="v">#2E6BE6</span>; <span class="k">--info-soft</span>:<span class="v">#EAF1FF</span>;
+  <span class="c">/* Alias */</span>
+  <span class="k">--brand</span>:var(--o-600); <span class="k">--brand-soft</span>:var(--o-50);
+  <span class="k">--text</span>:var(--n-900); <span class="k">--text-2</span>:var(--n-600); <span class="k">--text-3</span>:var(--n-500);
+  <span class="k">--line</span>:var(--n-200); <span class="k">--surface</span>:var(--n-0); <span class="k">--bg</span>:var(--n-50);
+  <span class="c">/* Radius / Shadow */</span>
+  <span class="k">--r-xs</span>:4px; <span class="k">--r-sm</span>:6px; <span class="k">--r-md</span>:10px; <span class="k">--r-lg</span>:14px; <span class="k">--r-full</span>:999px;
+  <span class="k">--sh-1</span>:0 1px 2px rgba(23,28,38,.04); <span class="k">--sh-3</span>:0 8px 24px rgba(23,28,38,.10);
+  <span class="k">--sh-brand</span>:0 4px 12px rgba(237,92,0,.22);
+}</div>
+      <div class="row mt12"><button class="btn sm tint" onclick="copyCode()">复制变量表</button><span class="tiny">粘贴到全局样式表后，组件只需引用 alias，不直接写 hex。</span></div>
+
+      <h3>10.2 落地顺序</h3>
+      <ol class="steps">
+        <li><b>先替换变量层</b>：把 V1 的 <code>--brand:#ff6a00</code> 等散落色值收敛到上表，这一步不动任何 DOM，风险最低。</li>
+        <li><b>再统一基础组件</b>：按钮 / 输入 / 标签 / 分页 / 弹窗五类，全局替换类名，一次覆盖两个菜单。</li>
+        <li><b>然后升级「达人种草明细」</b>：指标卡加趋势与口径入口、筛选收成一行、表格加列配置与三档密度、补空/错/锁死态。</li>
+        <li><b>V2.2 统计分析</b>：保留原有示例，待下期评审后改版。</li>
+        <li><b>验收</b>：用 <code>页面复刻说明.md</code> 的 6 项待校准点逐条对线上核对，确认后再冻结版式。</li>
+      </ol>
+
+      <h3>10.3 定稿结论与待确认事项</h3>
+      <div class="grid3">
+        <div class="demo"><div class="demo-hd"><b>① 导航 · 已定稿</b><span class="sp"></span><span class="tag ok">无需再选</span></div><p class="tiny">白色框架 + 顶部菜单，深色侧栏作废。设计稿与规范均已按此实现，无需再确认。</p></div>
+        <div class="demo"><div class="demo-hd"><b>② 分析页口径</b></div><p class="tiny">分析页是设计稿不是实景。请提供线上截图或需求，确认「人员 / 组级 / 品类」三维透视的字段与排序。</p></div>
+        <div class="demo"><div class="demo-hd"><b>③ 橙色基准</b></div><p class="tiny">若公司有 VI 指定的橙（如 #FF6A00 之外的色值），告诉我准确 HEX，我按新基准重算 10 级色阶。</p></div>
+      </div>
+
+      <h3>10.4 星图未发布任务与财务冻结余额 · V2.1修订2.1.68</h3>
+      <p>星图任务创建后即可点原明细表「线下打款金额」列的铅笔登记费用。弹窗显示达人、品牌、星图任务名称和任务ID；有订单ID时同时展示。不需要视频ID、链接或发布时间。支持对公和云账户。对公无手续费；云账户按金额×1.0665四舍五入到分，收款账号、户名、身份证号和联系电话选填，已填项校验格式。保存后回显金额、方式和线下打款总花费；取消不写入。先按任务ID与达人ID定位合作，再按来源账号、订单区分付款明细；保存时复核归属、发布状态、审批状态和金额锁定。未发布时可登记付款信息并提交飞书审批，不修改冻结余额或视频效果。</p>
+      <p>仅财务BP可在明细页八项指标下查看“未发布任务冻结资金”。摘要显示当前余额，展开可只读查看各笔金额。部分缺失显示已知余额及未同步笔数；全部缺失或没有匹配任务各有说明，真实零显示¥0.00。切到主管或普通营销人员立即移除余额区域。</p>
+      <p>视频日期只切换已发布视频和有效未发布任务，往月未发布订单也可纳入财务余额。财务余额跟随品牌、品类、负责人、合作方式，不受视频专属筛选和分页影响；同一来源账号下按计费订单去重，取消、关闭、终止或已发布任务排除。</p>
+      <p>未发布任务沿用同一明细表。视频效果、总成本和ROI留空，可按原权限登记线下打款。冻结余额不计入任何月份成本和ROI；不在明细导出中给出。本期不做资金对账、余额变动流水或专项导出。生产环境另按服务端财务角色及授权范围取数。</p>
+
+      <div class="rule"></div>
+      <p class="tiny mt16">产品版本 V2.1 · 2026-11-19 · 白色框架/顶部导航定稿，补齐表单与弹窗规格 · 依据 S03 口径标准与进度手册、S02 填写手册、14 张线上界面截图、<code>种草系统页面复刻.html</code>。本规范只约束视觉与交互，不改变任何数据口径与业务规则。</p>
+    </section>
+    <section class="sec" id="s11">
+      <div class="kicker">V2.1 · 2.1.59</div><h2>飞书通知设置</h2>
+      <p class="lead">原型右上角入口命名为“飞书通知设置”，展示四类通知模版、通知时间和通知人。主管可编辑时间，并搜索添加角色和指定人员；普通身份只读查看。</p>
+      <p>明细页右上角“飞书通知设置”按顺序展示四项：达人种草任务认领提醒、达人种草任务未认领统计、月末费用维护提醒、达人种草任务创建60日未发布视频提醒。四项以列表展示，每条一行，列为通知名称、通知模板、通知时间、通知人；模板正文下方的灰字只显示清单字段，正文数量占位符统一使用“{任务数}”。两条认领通知以“未认领清单：”开头，另起一行显示“未认领达人为0时不发送。”；月末通知只显示“当月结算清单：”及七个字段；60日提醒以“未发布清单：”开头，另起一行显示“无符合条件的任务时不发送。”编辑设置沿用相同文案和换行，样式预览沿用列表顺序。模板正文完整换行，通知人列分别展示所选角色和指定人员（姓名及所属角色）。主管另有行末“操作”列，其他身份不显示这一列。窄屏仅列表横向滚动，通知名称固定在左侧。</p>
+      <p>内容营销主管在对应项点击“编辑设置”，选择每周或每月最后一个指定星期，并输入北京时间的时分。“通知人”下分设“按角色添加”“按人员添加”两个搜索框，桌面并排、窄屏上下排列。前者只搜角色名称，后者只搜在职人员姓名；搜索结果和已选标签均留在各自框内。两栏都支持点选多项、逐项移除，也可以只填其中一栏；都为空时不能保存。发送时按人员去重。取消或关闭不生效。员工和财务BP只读查看，没有编辑入口。</p>
+      <p>点击“查看通知样式”即展示四类飞书消息卡片，标明示例数据；不设置日期选择器，不按身份或发送日筛选。四类卡片底部统一显示“去查看”；预览保留右箭头，只展示样式。两条认领提醒在正文下列出达人昵称、任务创建时间、品牌、品类、视频发布时间；未发布留空，未认领人数为0不发。月末费用提醒正文后、“去查看”前展示本人当月全部结算视频，一条视频一行；列为达人昵称、品牌、品类、视频发布时间、线下打款金额、直播团队分摊、达人返点。未填写的金额留空，明确填0显示¥0.00，没有结算任务时只显示表头。按视频发布月结算，分别显示结算达人数和任一费用缺项的达人数，填0算已填；结算前未补齐的记录到期提醒，结算后仍留空不自动补0，列表和导出保留空值，统计按0参与。财务提醒每任务一行，列出达人昵称、负责人、任务创建时间、任务状态、星图含税价、创建时长（如“60天”），满60天且命中才发。明细表可横向浏览；已生成的消息清单保持发送时的值。不向飞书发送消息。</p>
+      <p><a class="lnk" href="新版本页面设计稿_V2.html?dialog=notices">查看飞书通知设置 →</a></p>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"><span class="ok">✓</span><span id="toastTxt">已复制</span></div>
+<div class="mask" id="formMask" onclick="if(event.target===this)closeFormModal()">
+  <div class="modal wide">
+    <div class="mh"><b>表单组件示例</b><span class="sub" title="按 S03 口径填写 · 带 * 为必填">按 S03 口径填写 · 带 * 为必填</span><button class="x" type="button" aria-label="关闭弹窗" onclick="closeFormModal()">×</button></div>
+    <div class="mb">
+      <div class="fsec"><span class="n">1</span>基础信息</div>
+      <div class="fgrid">
+        <div class="fitem"><label><span class="req">*</span>视频 ID</label><input class="inp" id="d-vid" placeholder="请输入视频ID（唯一关联）"></div>
+        <div class="fitem"><label><span class="req">*</span>达人名称</label><input class="inp" id="d-talent" placeholder="请输入达人昵称"></div>
+        <div class="fitem"><label><span class="req">*</span>品类</label><select class="inp"><option>气垫</option><option>粉底液</option><option>口红</option></select></div>
+        <div class="fitem"><label>视频发布时间</label><input class="inp" value="2026-11-18"></div>
+      </div>
+      <div class="fsec"><span class="n">2</span>费用侧（元）</div>
+      <div class="fgrid">
+        <div class="fitem"><label>星图含税价</label><div class="field-wrap"><span class="pre">¥</span><input class="inp" id="d-star" value="28,600.00" oninput="demoCalc()"></div></div>
+        <div class="fitem"><label>DOU+消耗</label><div class="field-wrap"><span class="pre">¥</span><input class="inp" id="d-doujia" value="3,200.00" oninput="demoCalc()"></div></div>
+        <div class="fitem"><label>线下打款方式</label><div class="seg" id="d-payseg"><button class="on" id="d-corp" onclick="demoSetPay('corp')">对公</button><button id="d-cloud" onclick="demoSetPay('cloud')">云账户</button></div></div>
+        <div class="fitem"><label>线下打款金额</label><div class="field-wrap"><span class="pre">¥</span><input class="inp" id="d-amt" value="12,800.00" oninput="demoCalc()"></div><span class="hint" id="d-hint">对公：总花费 = 金额，无手续费</span></div>
+      </div>
+      <div class="fitem full" style="margin-top:14px">
+        <div class="calcbox">
+          <div class="cr"><span>手续费（6.65%，仅云账户）</span><b id="d-fee">¥ 0.00</b></div>
+          <div class="cr main"><span>线下打款总花费</span><b id="d-total">¥ 12,800.00</b></div>
+          <div class="cr" style="margin-top:8px;padding-top:7px;border-top:1px dashed var(--o-200)"><span>试算总成本（含星图/DOU+消耗）</span><b id="d-cost">¥ 44,600.00</b></div>
+        </div>
+      </div>
+      <div class="fsec"><span class="n">3</span>审批信息</div>
+      <div class="fgrid">
+        <div class="fitem"><label><span class="req">*</span>审批编号</label><input class="inp" id="d-appr" placeholder="请先在飞书发起审批"><span class="errtip" id="d-appr-err" style="display:none">审批编号不能为空，请先在飞书发起审批</span></div>
+        <div class="fitem"><label>审批状态</label><input class="inp" value="未提交" disabled></div>
+      </div>
+    </div>
+    <div class="mf"><span style="margin-right:auto;font-size:11px;color:var(--text-3)">口径依据 S03 · 提交后 T+1 15:00 同步</span><button class="btn" onclick="closeFormModal()">取消</button><button class="btn" onclick="showToast('已保存草稿')">保存草稿</button><button class="btn primary" id="d-submit" onclick="demoSubmit()">提交并送审</button></div>
+  </div>
+</div>
+<div class="mask" id="mask" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="mh"><b>确认提交审批？</b><button class="x" type="button" aria-label="关闭弹窗" onclick="closeModal()">×</button></div>
+    <div class="mb">本次将提交 <b class="num">3</b> 条种草明细至飞书审批。提交后线下打款金额将<b>跨月锁死</b>，如需修改请先撤回审批。<div class="notice warn mt12" style="font-size:11.5px"><span class="ni">口径</span><span>云账户按金额 × 1.0665 计入总花费。</span></div></div>
+    <div class="mf"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="closeModal();showToast('已提交 3 条审批')">确认提交</button></div>
+  </div>
+</div>
+
+<script>
+/* ---------- 色板数据 ---------- */
+var ORANGE=[
+ ['o-50','#FFF5EE','浅底 / 选中行 / 标签底',1],['o-100','#FFE8D6','浅底描边 / hover 底',1],
+ ['o-200','#FFD0AA','分隔 / 禁用主色',1],['o-300','#FFB277','focus 描边 / 图形',1],
+ ['o-400','#FF8F45','渐变起点 / 图标',0],['o-500','#FF6A00','★ 品牌基准色 / 图形',0],
+ ['o-600','#ED5C00','★ 主操作按钮 / 激活态',0],['o-700','#C74A00','按下 / 深字',0],
+ ['o-800','#9E3A00','深强调',0],['o-900','#742B00','最深文字',0]];
+var NEUTRAL=[
+ ['n-0','#FFFFFF','卡片 / 表体',1],['n-25','#FDFDFE','次级面',1],
+ ['n-50','#F7F8FA','页面底 / 表头',1],['n-100','#F1F3F6','分段底 / 骨架',1],
+ ['n-200','#E7EAF0','边框 / 分隔线',1],['n-300','#D8DDE6','输入框描边',1],
+ ['n-400','#B9C0CC','占位符 / 禁用',1],['n-500','#8C95A6','辅助文字',0],
+ ['n-600','#646E80','次要文字',0],['n-700','#454E5E','正文弱化',0],
+ ['n-800','#2B3240','深色已弃用 · 仅备用',0],['n-900','#171C26','主文字',0]];
+function pal(el,arr){
+  el.innerHTML=arr.map(function(x){
+    return '<div class="sw '+(x[3]?'light':'')+'" onclick="cp(\''+x[1]+'\')">'+
+      '<div class="chip" style="background:'+x[1]+'"><span>'+x[0]+'</span></div>'+
+      '<div class="meta"><b>'+x[0]+'</b><code>'+x[1]+'</code><em>'+x[2]+'</em></div></div>';
+  }).join('');
+}
+pal(document.getElementById('palOrange'),ORANGE);
+pal(document.getElementById('palNeutral'),NEUTRAL);
+
+var CHART=[['c1','#FF6A00','主指标 · GMV'],['c2','#FFA45C','次级 / 分摊'],['c3','#2E6BE6','对比 · 成本'],['c4','#7FA0F2','次级对比'],['c5','#12A26B','正向 / 达标'],['c6','#7FD1AC','次级正向'],['c7','#8B5CF6','克制使用'],['c8','#B9C0CC','其他 / 占位']];
+document.getElementById('chartPalette').innerHTML=CHART.map(function(x){
+  return '<div class="sw" style="min-width:0" onclick="cp(\''+x[1]+'\')"><div class="chip" style="height:44px;background:'+x[1]+'"><span>'+x[0]+'</span></div><div class="meta"><b>'+x[2]+'</b><code>'+x[1]+'</code></div></div>';
+}).join('');
+
+var SP=[['--s-1','4','4px'],['--s-2','8','8px'],['--s-3','12','12px'],['--s-4','16','16px'],['--s-5','20','20px'],['--s-6','24','24px'],['--s-8','32','32px'],['--s-10','40','40px'],['--s-12','48','48px'],['--s-16','64','64px']];
+document.getElementById('spaceList').innerHTML=SP.map(function(x){
+  return '<div class="spacing-row"><span class="lb">'+x[0]+'</span><div class="blk" style="width:'+x[1]+'px"></div><span class="vv">'+x[2]+'</span><span class="tiny" style="margin-left:8px">'+(x[1]==='4'?'同组指标间距 / 图标与文字':x[1]==='8'?'业务区块 / 图表卡间距':parseInt(x[1])<=16?'组件内间距':parseInt(x[1])<=24?'卡片内边距':'展示版面大留白')+'</span></div>';
+}).join('');
+
+/* ---------- 交互 ---------- */
+function toastEl(){return document.getElementById('toast')}
+var toastTimer=null;
+function showToast(t){
+  document.getElementById('toastTxt').textContent=t;
+  toastEl().classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toastEl().classList.remove('show')},2200);
+}
+function cp(txt){
+  var done=function(){showToast('已复制 '+txt)};
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(done).catch(fb);
+  }else fb();
+  function fb(){
+    var ta=document.createElement('textarea');ta.value=txt;
+    ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done()}catch(e){showToast('请手动复制：'+txt)}
+    document.body.removeChild(ta);
+  }
+}
+function copyCode(){
+  var s=document.querySelector('.code').innerText;
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(function(){showToast('变量表已复制')}).catch(function(){showToast('请手动选取复制')})}
+  else showToast('请手动选取复制');
+}
+function openModal(){document.getElementById('mask').classList.add('show')}
+var DPAY='corp';
+function dn(id){var e=document.getElementById(id);return e?parseFloat((e.value||'0').replace(/,/g,''))||0:0}
+function dm(n){return Number(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function demoSetPay(m){DPAY=m;document.getElementById('d-corp').classList.toggle('on',m==='corp');document.getElementById('d-cloud').classList.toggle('on',m==='cloud');demoCalc()}
+function demoCalc(){
+  var a=dn('d-amt'),t=DPAY==='cloud'?a*1.0665:a,f=t-a,c=dn('d-star')+dn('d-doujia')+t;
+  document.getElementById('d-fee').textContent='¥ '+dm(f);
+  document.getElementById('d-total').textContent='¥ '+dm(t);
+  document.getElementById('d-cost').textContent='¥ '+dm(c);
+  document.getElementById('d-hint').textContent=DPAY==='cloud'?'云账户：总花费 = 金额 × 1.0665（含 6.65% 手续费）':'对公：总花费 = 金额，无手续费';
+}
+function openFormModal(){DPAY='corp';demoSetPay('corp');document.getElementById('formMask').classList.add('show');document.body.style.overflow='hidden'}
+function closeFormModal(){document.getElementById('formMask').classList.remove('show');document.body.style.overflow=''}
+function demoSubmit(){
+  var bad=true,e=document.getElementById('d-vid'),t=document.getElementById('d-talent'),a=document.getElementById('d-appr');
+  [e,t,a].forEach(function(x){x.classList.remove('err')});
+  document.getElementById('d-appr-err').style.display='none';
+  if(!a.value.trim()){a.classList.add('err');document.getElementById('d-appr-err').style.display='block';showToast('请补全必填项后再提交');return}
+  if(!e.value.trim()){e.classList.add('err');showToast('请填写视频 ID');return}
+  if(!t.value.trim()){t.classList.add('err');showToast('请填写达人名称');return}
+  var b=document.getElementById('d-submit');b.classList.add('loading');b.disabled=true;
+  setTimeout(function(){b.classList.remove('loading');b.disabled=false;closeFormModal();showToast('已提交审批 · 数据将于 T+1 15:00 同步')},700);
+}
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')closeFormModal()});
+function closeModal(){document.getElementById('mask').classList.remove('show')}
+
+/* 分段 / Tab / 密度 / 批量条 */
+function bindSeg(id,cb){
+  var el=document.getElementById(id);if(!el)return;
+  el.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      el.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');if(cb)cb(b);
+    });
+  });
+}
+bindSeg('segDemo');
+bindSeg('densitySeg',function(b){
+  var t=document.getElementById('demoTable');
+  t.classList.remove('compact','loose');
+  if(b.dataset.d==='compact')t.classList.add('compact');
+  if(b.dataset.d==='loose')t.classList.add('loose');
+  showToast('表格密度：'+(b.dataset.d==='compact'?'紧凑':b.dataset.d==='loose'?'宽松':'标准'));
+});
+var tabs=document.getElementById('tabsDemo');
+tabs.querySelectorAll('.tb').forEach(function(b){
+  b.addEventListener('click',function(){
+    tabs.querySelectorAll('.tb').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    document.getElementById('tabsOut').textContent='当前：'+b.textContent+' · 激活态用 2px 橙色下划线，不用实心块。';
+  });
+});
+function toggleSel(){
+  var s=document.getElementById('selbar');
+  var show=s.style.display==='none';
+  s.style.display=show?'flex':'none';
+  if(show)showToast('已选中 3 条明细');
+}
+
+/* 目录高亮 */
+var links=[].slice.call(document.querySelectorAll('#nav a'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+function onScroll(){
+  var y=window.scrollY+90,cur=0;
+  secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+  links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>
