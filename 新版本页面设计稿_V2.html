@@ -892,6 +892,8 @@ html.list-scroll-docked{overflow-y:hidden}
 .cell-pencil:focus-visible{outline:2px solid var(--o-400)}
 .cell-pencil:disabled{background:none;color:var(--n-300);cursor:not-allowed}
 .cell-editor{display:grid;gap:4px;width:100%;max-width:152px;padding:3px 0;white-space:normal}
+.allocation-team{display:block;color:var(--muted,#707682);font-size:11px;font-weight:400;line-height:16px}
+.cell-editor[data-edit-key=share] .inp{width:100%}
 .cell-editor .inp{height:28px;padding:0 6px;min-width:0}
 .cell-editor[data-edit-key=brand]{grid-template-columns:minmax(0,1fr)}
 .cell-editor[data-edit-key=brand] select{width:100%}
@@ -1286,30 +1288,31 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 <script>
 /* 字段规则统一备注：悬停/键盘焦点时显示，不占据正文和表格布局。 */
 var FIELD_RULE_TEXT={
-  search:"来源：抖音罗盘 · 合作非挂车视频报表。\n按视频 ID 汇总看后搜用户支付金额。",
+  search:"来源：抖店电商罗盘 → 搜索 → 看后搜分析 → 看后搜来源分析 → 短视频列表。\n按视频 ID 匹配，取“引流支付金额”（元）。",
   win:"来源：抖音罗盘 · 橱窗达人报表。\n按达人昵称和商品品类匹配橱窗成交金额。",
   qcLive:"来源：巨量千川-数据-素材数据-视频数据-推直播\n优先按素材 ID 匹配，缺失时按视频标题匹配。",
   qcCart:"来源：巨量千川-数据-素材数据-视频数据-推商品\n优先按素材 ID 匹配，缺失时按视频标题匹配。",
   qc:"千川GMV = 千川直播 GMV + 千川商品 GMV。",
   afterSearchUv:"来源：星图指派任务数据报告中的“看后搜人数”。\n展示最近一次采集保存的人数。",
   a3IncrCntAll:"来源：星图指派任务数据报告中的“A3询问用户数”。\n展示最近一次采集保存的人数。",
-  exposureCount:"来源：抖音罗盘 · 合作非挂车视频报表的观看次数。\n按视频跨店去重，合并最新月报和后续日报。",
+  exposureCount:"来源：抖店电商罗盘 → 搜索 → 看后搜分析 → 看后搜来源分析 → 短视频列表。\n按视频 ID 匹配，取同一行的“观看次数”（次）。",
   gmv:"总 GMV = 达人橱窗 GMV + 看后搜 GMV+ 千川 GMV × 10%",
   roi:"ROI = 总 GMV ÷ 总成本。\n汇总 ROI 用汇总后的总 GMV 除以总成本，不取各行 ROI 的平均值。",
 
   publicationFilter:'选日期看该时段内发布的视频；不选日期看所有尚未发布视频的星图任务，含往月创建的任务。\n提成核算数据按每条视频从发布当天累计至次月7日。',
   paymentTotal:'云账户：线下打款金额 × 1.0665（含6.65%手续费）。\n对公：等于线下打款金额，无手续费。',
-  cost:'总成本 = 星图含税价 + DOU+消耗 + 线下打款总花费\n− 直播团队分摊成本 − 达人返点。\n线下打款、直播团队分摊成本和达人返点为空时，统计按0参与计算；原字段仍保留为空。',
+  cost:'总成本 = 星图含税价 + DOU+消耗 + 线下打款总花费\n− 其他团队分摊 − 达人返点。\n线下打款、其他团队分摊和达人返点为空时，统计按0参与计算；原字段仍保留为空。',
   performance:'用于提成核算的视频成交数据从视频发布日累计，至发布次月7日锁定。锁定状态以系统返回为准，已锁定的数据仅可查看。',
-  offline:'结算前须填写线下打款、直播团队分摊成本和达人返点；没有费用请填写0。留空会在到期时通过飞书提醒；结算后仍留空不自动补0，列表和导出继续留空，统计按0参与计算。\n线下打款金额须在视频发布当月填完，跨月默认锁定。跨月补填或更正需单独申请权限；实际付款可在发票、合同齐备后发起。',
-  settlementFees:'结算前须填写线下打款、直播团队分摊成本和达人返点；没有费用请填写0。留空会在到期时通过飞书提醒；结算后仍留空不自动补0，列表和导出继续留空，统计按0参与计算。',
+  offline:'结算前须填写线下打款、其他团队分摊和达人返点；无分摊请选择“不分摊”，其他费用为零请填写0。留空会在到期时通过飞书提醒；结算后仍留空不自动补0，列表和导出继续留空，统计按0参与计算。\n线下打款金额须在视频发布当月填完，跨月默认锁定。跨月补填或更正需单独申请权限；实际付款可在发票、合同齐备后发起。',
+  allocation:'选择不分摊、直播、达播或品牌。不分摊金额为0；选择团队后须填写金额，从本条总成本中扣除。',
+  settlementFees:'结算前须填写线下打款、其他团队分摊和达人返点；无分摊请选择“不分摊”，其他费用为零请填写0。留空会在到期时通过飞书提醒；结算后仍留空不自动补0，列表和导出继续留空，统计按0参与计算。',
   qcMonth:'所选时间内发布的视频，从视频发布日期至次月7日的千川GMV数据。千川GMV = 千川直播 GMV + 千川商品 GMV。此处展示完整金额，计入总 GMV 时按10%折算。',
   roiWithHistory:'「（所选时段内发布视频的当月看后搜GMV+当月橱窗GMV+当月千川GMV×10%）+剔除当月发布视频的总千川GMV（含历史视频）×10%」/当月总成本',
   history:'所选时间内所有视频的千川GMV数据',
   record:'当前记录是否可编辑以系统权限及锁定状态为准。视频成交数据于发布次月7日锁定；线下打款金额跨月默认锁定。需要更正时申请相应权限。'
 };
-var FIELD_RULE_KEYS={roiWithHistory:'roiWithHistory',qcMonth:'qcMonth',history:'history',publicationFilter:'publicationFilter',pub:'performance',search:'search',win:'win',qcLive:'qcLive',qcCart:'qcCart',qc:'qc',gmv:'gmv',offlineAmount:'offline',payType:'offline',offline:'paymentTotal',share:'settlementFees',rebate:'settlementFees',cost:'cost',roi:'roi',afterSearchUv:'afterSearchUv',a3IncrCntAll:'a3IncrCntAll',exposureCount:'exposureCount',record:'record'};
-var FIELD_RULE_LABELS={'看后搜人数':'afterSearchUv','A3询问用户数':'a3IncrCntAll','观看次数':'exposureCount','视频发布时间':'pub','看后搜GMV':'search','橱窗GMV':'win','千川直播GMV':'qcLive','千川商品GMV':'qcCart','千川GMV':'qc','当月千川GMV':'qcMonth','总GMV':'gmv','总千川GMV（含历史视频）':'history','历史千川成交':'history','线下打款金额':'offlineAmount','线下打款金额（元）':'offlineAmount','线下打款方式':'payType','线下打款总花费':'offline','直播团队分摊成本':'settlementFees','达人返点':'settlementFees','总成本':'cost','ROI':'roi','总ROI':'roi','总ROI（含历史视频）':'roiWithHistory','看后搜ROI':'record','数据状态':'record'};
+var FIELD_RULE_KEYS={roiWithHistory:'roiWithHistory',qcMonth:'qcMonth',history:'history',publicationFilter:'publicationFilter',pub:'performance',search:'search',win:'win',qcLive:'qcLive',qcCart:'qcCart',qc:'qc',gmv:'gmv',offlineAmount:'offline',payType:'offline',offline:'paymentTotal',share:'allocation',rebate:'settlementFees',cost:'cost',roi:'roi',afterSearchUv:'afterSearchUv',a3IncrCntAll:'a3IncrCntAll',exposureCount:'exposureCount',record:'record'};
+var FIELD_RULE_LABELS={'看后搜人数':'afterSearchUv','A3询问用户数':'a3IncrCntAll','观看次数':'exposureCount','视频发布时间':'pub','看后搜GMV':'search','橱窗GMV':'win','千川直播GMV':'qcLive','千川商品GMV':'qcCart','千川GMV':'qc','当月千川GMV':'qcMonth','总GMV':'gmv','总千川GMV（含历史视频）':'history','历史千川成交':'history','线下打款金额':'offlineAmount','线下打款金额（元）':'offlineAmount','线下打款方式':'payType','线下打款总花费':'offline','其他团队分摊':'share','达人返点':'settlementFees','总成本':'cost','ROI':'roi','总ROI':'roi','总ROI（含历史视频）':'roiWithHistory','看后搜ROI':'record','数据状态':'record'};
 function fieldRuleKey(label){return FIELD_RULE_LABELS[infoText(label).replace(/<[^>]*>/g,'').replace(/\s/g,'')]||''}
 function fieldRuleText(key){if((key==='offlineAmount'||key==='payType')&&typeof dateRange!=='undefined'&&unpublishedView()&&state.page==='data')return '可按星图任务保存线下打款信息；金额和方式是否可改以该任务的锁定状态为准。';if(key==='cost'&&typeof dateRange!=='undefined'&&unpublishedView()&&state.page==='data')return tagDemoRole==='financeBP'?'未发布任务的冻结资金单独显示，不计入总成本或总ROI。':'未发布任务不计入已发布视频的总成本。';return FIELD_RULE_TEXT[FIELD_RULE_KEYS[key]]||''}
 function ruleHelp(key,label,extra){
@@ -1403,27 +1406,45 @@ function detailRoi(gmv,cost){
   if(!Number.isFinite(gmv)||!Number.isFinite(cost))return null;
   return cost>0?gmv/cost:0; // 已知成交但成本非正时暂沿用 G05，环比不参与。
 }
-function mk(vid,talent,cat,pub,plat,star,doujia,offline,share,rebate,win,search,appr,owner){
+/* 模拟罗盘短视频列表，金额为元，观看次数为次；不读取线上店铺。 */
+var compassDemoVideos=new Map([
+  ['7391820465',{'引流支付金额':58000,'观看次数':182460}],
+  ['7392041873',{'引流支付金额':32000,'观看次数':96730}],
+  ['7392450912',{'引流支付金额':78000,'观看次数':247810}],
+  ['7392816634',{'引流支付金额':16000,'观看次数':58420}],
+  ['7393188021',{'引流支付金额':92000,'观看次数':326900}],
+  ['7393402567',{'引流支付金额':28000,'观看次数':82400}],
+  ['7393664918',{'引流支付金额':84000,'观看次数':263150}],
+  ['7393901274',{'引流支付金额':48000,'观看次数':138620}],
+  ['7394128856',{'引流支付金额':88000,'观看次数':219750}],
+  ['7394382093',{'引流支付金额':14000,'观看次数':42570}],
+  ['7394610378',{'引流支付金额':56000,'观看次数':158940}],
+  ['7394826501',{'引流支付金额':60000,'观看次数':189360}],
+  ['DEMO-QC-0901',{'引流支付金额':300000,'观看次数':null}],
+  ['DEMO-QC-0902',{'引流支付金额':280000,'观看次数':null}]
+]);
+function mk(vid,talent,cat,pub,plat,star,doujia,offline,share,rebate,win,appr,owner){
+  var report=plat==='人工新增'?null:compassDemoVideos.get(vid),search=report?report['引流支付金额']:null;
   var cost=star+doujia+offline-share-rebate;
   var q=attributedQc(vid,pub),gmv=[win,search,q.qc].every(Number.isFinite)?win+search+q.qc*.1:null;
   return {vid:vid,talent:talent,cat:cat,pub:pub,plat:plat,star:star,doujia:doujia,offline:offline,
-    share:share,rebate:rebate,win:win,search:search,qcCart:q.qcCart,qcLive:q.qcLive,
+    share:share,shareTeam:share==null?null:share===0?'不分摊':'直播',rebate:rebate,win:win,search:search,exposureCount:report?report['观看次数']:null,qcCart:q.qcCart,qcLive:q.qcLive,
     cost:cost,gmv:gmv,roi:detailRoi(gmv,cost),appr:appr,owner:owner,locked:false};
 }
 /* 示例来源仅演示合作类型，不代表真实任务归属。 */
 var D=[
- mk('7391820465','橙子同学','气垫','2026-10-08','星图指派',28600,3200,0,1200,0,42000,58000,'已通过','朱琴'),
- mk('7392041873','小满日记','粉底液','2026-10-11','星图指派',19800,2100,0,0,0,26000,32000,'审批中','刘欣'),
- mk('7392450912','阿柚Ayu','口红','2026-10-15','星图招募',35200,1800,0,2000,500,52000,78000,'已通过','朱琴'),
- mk('7392816634','栗子酱','遮瑕','2026-10-19','星图指派',12000,900,0,0,0,12000,16000,'未提交','王成'),
- mk('7393188021','一颗桃子','气垫','2026-10-21','星图指派',42000,5600,8400,3000,0,68000,92000,'已通过','刘欣'),
- mk('7393402567','沐沐Mumu','洗面奶','2026-10-22','星图招募',15800,1200,0,0,0,18000,28000,'已通过','朱琴'),
- mk('7393664918','大橘大利','粉底液','2026-10-24','星图指派',33000,4200,12000,1800,600,58000,84000,'已通过','王成'),
- mk('7393901274','阿茶','口红','2026-10-25','星图指派',22000,2400,0,0,0,34000,48000,'已拒绝','刘欣'),
- mk('7394128856','小鹿乱撞','气垫','2026-10-27','星图招募',38500,3800,6400,2200,0,62000,88000,'已通过','朱琴'),
- mk('7394382093','Nana奈奈','遮瑕','2026-10-28','星图指派',9800,800,0,0,0,9000,14000,'审批中','王成'),
- mk('7394610378','陈皮皮','泡泡精华','2026-10-29','星图指派',26500,3100,0,1200,0,38000,56000,'已通过','刘欣'),
- mk('7394826501','柚子茶','气垫','2026-10-31','星图招募',30800,2600,0,0,0,44000,60000,'已通过','朱琴')
+ mk('7391820465','橙子同学','气垫','2026-10-08','星图指派',28600,3200,0,1200,0,42000,'已通过','朱琴'),
+ mk('7392041873','小满日记','粉底液','2026-10-11','星图指派',19800,2100,0,0,0,26000,'审批中','刘欣'),
+ mk('7392450912','阿柚Ayu','口红','2026-10-15','星图招募',35200,1800,0,2000,500,52000,'已通过','朱琴'),
+ mk('7392816634','栗子酱','遮瑕','2026-10-19','星图指派',12000,900,0,0,0,12000,'未提交','王成'),
+ mk('7393188021','一颗桃子','气垫','2026-10-21','星图指派',42000,5600,8400,3000,0,68000,'已通过','刘欣'),
+ mk('7393402567','沐沐Mumu','洗面奶','2026-10-22','星图招募',15800,1200,0,0,0,18000,'已通过','朱琴'),
+ mk('7393664918','大橘大利','粉底液','2026-10-24','星图指派',33000,4200,12000,1800,600,58000,'已通过','王成'),
+ mk('7393901274','阿茶','口红','2026-10-25','星图指派',22000,2400,0,0,0,34000,'已拒绝','刘欣'),
+ mk('7394128856','小鹿乱撞','气垫','2026-10-27','星图招募',38500,3800,6400,2200,0,62000,'已通过','朱琴'),
+ mk('7394382093','Nana奈奈','遮瑕','2026-10-28','星图指派',9800,800,0,0,0,9000,'审批中','王成'),
+ mk('7394610378','陈皮皮','泡泡精华','2026-10-29','星图指派',26500,3100,0,1200,0,38000,'已通过','刘欣'),
+ mk('7394826501','柚子茶','气垫','2026-10-31','星图招募',30800,2600,0,0,0,44000,'已通过','朱琴')
 ];
 /* 预置审批状态和单号均为本地演示数据，不代表真实飞书审批。 */
 (function(){
@@ -1437,24 +1458,24 @@ var D=[
   });
 })();
 
-/* 本地预置样例：[看后搜人数、A3询问用户数、观看次数]；不用于新增、导入或真实数据。 */
+/* 本地预置样例：[看后搜人数、A3询问用户数]；不用于新增、导入或真实数据。 */
 (function(){
   var counts={
-    '7391820465':[3846,7512,182460],
-    '7392041873':[2184,4975,96730],
-    '7392450912':[5128,9463,247810],
-    '7392816634':[1046,2307,58420],
-    '7393188021':[6342,12385,326900],
-    '7393402567':[1725,3864,82400],
-    '7393664918':[4830,9826,263150],
-    '7393901274':[2849,5732,138620],
-    '7394128856':[4276,8640,219750],
-    '7394382093':[936,1854,42570],
-    '7394610378':[3128,6241,158940],
-    '7394826501':[3567,7135,189360]
+    '7391820465':[3846,7512],
+    '7392041873':[2184,4975],
+    '7392450912':[5128,9463],
+    '7392816634':[1046,2307],
+    '7393188021':[6342,12385],
+    '7393402567':[1725,3864],
+    '7393664918':[4830,9826],
+    '7393901274':[2849,5732],
+    '7394128856':[4276,8640],
+    '7394382093':[936,1854],
+    '7394610378':[3128,6241],
+    '7394826501':[3567,7135]
   };
   D.forEach(function(row){var sample=counts[row.vid];if(!sample)return;
-    [row.afterSearchUv,row.a3IncrCntAll,row.exposureCount]=sample;
+    [row.afterSearchUv,row.a3IncrCntAll]=sample;
   });
 })();
 
@@ -1478,7 +1499,8 @@ D.forEach(function(row,index){var demoTimes=['09:30','12:15','18:40','10:05','15
     /* 仅将预置样例中代表未填的占位0改为空；真实录入的0保留。 */
     if(r.offline===0){r.offline=null;r.offlineAmount=null}
     else r.offlineAmount=Math.round(r.offline/(r.payType==='云账户'?1.0665:1)*100)/100;
-    if(r.share===0)r.share=null;
+    if(r.share===0&&i!==5){r.share=null;r.shareTeam=null}
+    if(i===2)r.shareTeam='达播';if(i===4)r.shareTeam='品牌';
     if(r.rebate===0)r.rebate=null;
   });
 })();
@@ -1487,7 +1509,7 @@ var CATS=['全部品类','气垫','粉底液','口红','遮瑕','洗面奶','泡
 var ALL=[
  {k:'talent',t:'达人信息',fix:1,w:270},{k:'owner',t:'负责人',d:1,w:113.4},{k:'pub',t:'视频发布时间',d:1,required:1,w:184},{k:'vid',t:'视频信息',w:285.6},{k:'brand',t:'品牌',d:1,w:104},{k:'cat',t:'品类',d:1,w:120},
  {k:'plat',t:'合作方式',w:278},{k:'star',t:'星图含税价',m:1,sum:1,d:1},{k:'doujia',t:'DOU+消耗',m:1,sum:1},
- {k:'offlineAmount',t:'线下打款金额',m:1,sum:1,w:170},{k:'offline',t:'线下打款总花费',m:1,sum:1},{k:'share',t:'直播团队分摊成本',m:1,sum:1},{k:'rebate',t:'达人返点',m:1,sum:1,w:146},
+ {k:'offlineAmount',t:'线下打款金额',m:1,sum:1,w:170},{k:'offline',t:'线下打款总花费',m:1,sum:1},{k:'share',t:'其他团队分摊',m:1,sum:1,w:168},{k:'rebate',t:'达人返点',m:1,sum:1,w:146},
  {k:'cost',t:'总成本',m:1,sum:1,d:1},{k:'search',t:'看后搜 GMV',m:1,sum:1},{k:'win',t:'橱窗 GMV',m:1,sum:1},
  {k:'qcLive',t:'千川直播 GMV',m:1,sum:1,d:1,w:174},{k:'qcCart',t:'千川商品 GMV',m:1,sum:1,d:1,w:174},{k:'qc',t:'千川GMV',m:1,sum:1,d:1,w:160},{k:'afterSearchUv',t:'看后搜人数',n:1,sum:1,d:1,w:154},{k:'a3IncrCntAll',t:'A3询问用户数',n:1,sum:1,d:1,w:166},{k:'exposureCount',t:'观看次数',n:1,sum:1,d:1,w:142},{k:'gmv',t:'总 GMV',m:1,sum:1,d:1},{k:'roi',t:'ROI',d:1},
  {k:'appr',t:'飞书审批状态',d:1,w:170},{k:'op',t:'操作',d:1,w:130}
@@ -1514,17 +1536,20 @@ var HEADER_SCHEMAS={
   vid:{type:'text',tagKey:'contentTag',fields:[['videoTitle','视频标题'],['vid','视频ID']]},
   pub:{type:'date'},
   talent:{type:'text',tagKey:'accountTag',fields:[['talent','达人昵称'],['douyinHandle','抖音号'],['douyinId','抖音ID'],['authorId','星图ID']]},
-  brand:{type:'multi'},cat:{type:'multi'},plat:{type:'multi'},offlineAmount:{type:'payment'},payType:{type:'multi'},appr:{type:'multi'},contentTag:{type:'multi'},accountTag:{type:'multi'},
+  brand:{type:'multi'},cat:{type:'multi'},plat:{type:'multi'},offlineAmount:{type:'payment'},share:{type:'range',choiceKey:'shareTeam'},payType:{type:'multi'},appr:{type:'multi'},contentTag:{type:'multi'},accountTag:{type:'multi'},
   apprNo:{type:'text',fields:[['apprNo','飞书审批编号']]},owner:{type:'multi',search:true}
 };
 ALL.forEach(function(c){if(c.k!=='op'&&!HEADER_SCHEMAS[c.k])HEADER_SCHEMAS[c.k]={type:'range'}});
 var HEADER_PANEL=null,datePickerAnchorId='rangeTrigger';
 var FILTER_SVG='<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 3h12l-4.5 5v4l-3 1V8L2 3Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
-/* 来源：2026-11-19线上部署列表的公开列定义，原字段名保留供后续接口映射。 */
-var SOURCE_FIELD_MAP={vid:'itemId',pub:'releaseTime',talent:'authorName',authorId:'authorId',videoTitle:'videoTitle',contentTag:'contentTag',accountTag:'accountTag',brand:'brandName',cat:'category',plat:'platform',star:'taxInclusivePrice',doujia:'douPlusSpend',offlineAmount:'offlinePaymentAmount',payType:'offlinePaymentMethod',offline:'offlineTotalCost',share:'liveAllocation',rebate:'influencerRebate',cost:'totalCost',search:'yuntuGmv',win:'windowGmv',qcLive:'qianchuanLiveGmv',qcCart:'qianchuanProductGmv',qc:'qianchuanTransaction',afterSearchUv:'afterSearchUv',a3IncrCntAll:'a3IncrCntAll',exposureCount:'exposureCount',gmv:'totalGmv',roi:'roi',appr:'approvalStatusLabel',apprNo:'approvalSerialNumber',owner:'ownerName'};
+/* 历史列沿用线上映射；V2.1 新口径按罗盘列名读取，分摊使用本地演示映射。 */
+var SOURCE_FIELD_MAP={vid:'itemId',pub:'releaseTime',talent:'authorName',authorId:'authorId',videoTitle:'videoTitle',contentTag:'contentTag',accountTag:'accountTag',brand:'brandName',cat:'category',plat:'platform',star:'taxInclusivePrice',doujia:'douPlusSpend',offlineAmount:'offlinePaymentAmount',payType:'offlinePaymentMethod',offline:'offlineTotalCost',share:'otherTeamAllocationAmount',shareTeam:'allocationTeam',rebate:'influencerRebate',cost:'totalCost',search:'引流支付金额',win:'windowGmv',qcLive:'qianchuanLiveGmv',qcCart:'qianchuanProductGmv',qc:'qianchuanTransaction',afterSearchUv:'afterSearchUv',a3IncrCntAll:'a3IncrCntAll',exposureCount:'观看次数',gmv:'totalGmv',roi:'roi',appr:'approvalStatusLabel',apprNo:'approvalSerialNumber',owner:'ownerName'};
 function sourceFieldValue(row,key){
   if(Object.prototype.hasOwnProperty.call(row,key))return row[key];
-  var source=SOURCE_FIELD_MAP[key];return source?row[source]:undefined;
+  var source=SOURCE_FIELD_MAP[key];
+  if(source&&Object.hasOwn(row,source))return row[source];
+  if(key==='share')return row.liveAllocation; // 仅兼容旧金额；新数据以成对保存的金额、分摊方为准。
+  return undefined;
 }
 function dataNumber(value){return isEmptyField(value)||!Number.isFinite(Number(value))?null:Number(value)}
 function fieldTagValues(value){if(isEmptyField(value))return [];return (Array.isArray(value)?value:infoText(value).split('、')).map(function(v){return infoText(v).trim()}).filter(function(v){return !isEmptyField(v)})}
@@ -1536,6 +1561,7 @@ function categoryValues(value){
 }
 function categoryText(value){return categoryValues(value).join('、')}
 function tableFieldValue(row,key){
+  if(key==='shareTeam')return allocationTeam(row);
   if(key==='cat')return categoryText(sourceFieldValue(row,key));
   if(isUnpublishedTask(row)){
     if(unpublishedBlankFields.has(key))return null;
@@ -1581,6 +1607,10 @@ function columnMatches(row,key,filter,overrideSchema){
   if(key==='appr'&&!approvalNumberMatches(row,filter.serialQuery))return false;
   if(schema.type==='text'){var textMatch=schema.fields.every(function(pair){var q=infoText(filter[pair[0]]).trim();return !q||headerContains(tableFieldValue(row,pair[0]),q)});if(!textMatch)return false;if(!schema.tagKey||!filter.tagValues||!filter.tagValues.length)return true;var tags=fieldTagValues(tableFieldValue(row,schema.tagKey));if(!tags.length)tags=[''];return tags.some(function(tag){return filter.tagValues.includes(tag)})}
   if(schema.type==='multi'){var options=(key==='cat'||key==='contentTag'||key==='accountTag'||key==='plat')?fieldTagValues(tableFieldValue(row,key)):[infoText(tableFieldValue(row,key))];if(!options.length)options=[''];return !filter.values||!filter.values.length||options.some(function(v){return filter.values.includes(v)})}
+  if(schema.choiceKey){
+    if(filter.values&&filter.values.length&&!filter.values.includes(tableFieldValue(row,schema.choiceKey)))return false;
+    if((filter.min==null||filter.min==='')&&(filter.max==null||filter.max===''))return true;
+  }
   var raw=tableFieldValue(row,key);if(isEmptyField(raw))return false;
   var number=Number(raw);if(!Number.isFinite(number))return false;
   return (filter.min===''||filter.min===undefined||number>=Number(filter.min))&&(filter.max===''||filter.max===undefined||number<=Number(filter.max));
@@ -1609,8 +1639,9 @@ function filtered(){
     return ad===bd?0:(ad<bd?-1:1);
   });
 }
-function headerLabel(key){var c=ALL.find(function(c){return c.k===key});return c?c.t:({contentTag:'内容标签',accountTag:'账号标签'}[key]||key)}
+function headerLabel(key){var c=ALL.find(function(c){return c.k===key});return c?c.t:({contentTag:'内容标签',accountTag:'账号标签',shareTeam:'分摊方'}[key]||key)}
 function headerOptions(key){
+  if(key==='shareTeam')return ALLOCATION_TEAMS.map(v=>({value:v,label:v}));
   var source=activeDetailSource();
   if(key==='owner')return ownerOptions('',source.map(ownerFilterValue));
   if(key==='appr')return APPROVAL_STATUSES.map(function(status){return {value:status,label:status}});
@@ -1649,7 +1680,7 @@ function renderSortButton(key,label,dir,detail){
 function renderColumnHeader(c){
   if(c.k==='op')return '<th data-col="op"><span class="table-header-label">操作</span></th>';
   var absent=unpublishedView()&&c.k!=='pub'&&unpublishedBlankFields.has(c.k),active=!absent&&(hasColumnFilter(c.k)||c.k==='pub'),locked=c.k==='cat'&&state.cat!=='全部品类';
-  var title=absent?'视频发布后才有此项数据':locked?'已固定为「'+state.cat+'」，请先切换上方「全部品类」':c.k==='pub'?'筛选视频发布时间（与上方同步）':c.k==='offlineAmount'?'筛选线下打款金额和方式':'筛选'+c.t;
+  var title=absent?'视频发布后才有此项数据':locked?'已固定为「'+state.cat+'」，请先切换上方「全部品类」':c.k==='pub'?'筛选视频发布时间（与上方同步）':c.k==='offlineAmount'?'筛选线下打款金额和方式':c.k==='share'?'筛选其他团队分摊金额和分摊方':'筛选'+c.t;
   var sortable=!absent&&!(unpublishedView()&&c.k==='pub')&&SORTABLE_COLUMNS.indexOf(c.k)>=0,current=state.sortKey===c.k,dir=current?state.sortDir:null;
   var sort=sortable?renderSortButton(c.k,c.t,dir,false):'';
   return '<th data-col="'+c.k+'"'+(sortable&&current?' aria-sort="'+(dir==='asc'?'ascending':'descending')+'"':'')+'><div class="table-header-cell"><span class="table-header-label">'+c.t+(c.k==='pub'?'':ruleHelp(c.k,c.t,c.k==='roi'?'以所选视频发布时间内所有有效明细ROI的算术平均值为基准。大于或等于均值显示红色，小于均值显示绿色。':''))+'</span><span class="table-header-tools">'+sort+'<button type="button" id="headerFilter-'+c.k+'" class="header-filter-button'+(active?' active':'')+'" data-filter-key="'+c.k+'" title="'+infoAttr(title)+'" aria-label="'+infoAttr(title)+'" aria-haspopup="dialog" aria-expanded="false"'+((locked||absent)?' disabled':'')+' onclick="openHeaderFilter(this.dataset.filterKey,this)">'+FILTER_SVG+'</button></span></div></th>';
@@ -1680,7 +1711,7 @@ function openHeaderFilter(key,anchor,detail){
   if(HEADER_PANEL&&!HEADER_PANEL.edit&&HEADER_PANEL.key===key&&HEADER_PANEL.detail===!!detail){closeHeaderFilter(true);return}
   closeHeaderFilter();closeDatePicker();
   var saved=(detail?historyView:state).filters[key]||{},draft=JSON.parse(JSON.stringify(saved));
-  if(schema.type==='multi')draft.values=key==='owner'&&saved.mine?[demoStaffId]:(saved.values||[]).slice();
+  if(schema.type==='multi'||schema.choiceKey)draft.values=key==='owner'&&saved.mine?[demoStaffId]:(saved.values||[]).slice();
   if(schema.tagKey)draft.tagValues=(saved.tagValues||[]).slice();
   HEADER_PANEL={key:key,schema:schema,detail:!!detail,draft:draft,triggerId:detail?'historyFilter-'+key:'headerFilter-'+key,rows:detail?historyData().rows:null};
   var body='';
@@ -1694,6 +1725,7 @@ function openHeaderFilter(key,anchor,detail){
     body='<p class="header-filter-description">按视频发布日筛选，包含起止日；留空表示不限。</p><div class="header-range-fields header-date-fields"><label class="header-filter-field">开始日期<input type="date" id="historyPubStart" value="'+infoAttr(draft.start||'')+'"></label><span class="dash">—</span><label class="header-filter-field">结束日期<input type="date" id="historyPubEnd" value="'+infoAttr(draft.end||'')+'"></label></div>';
   }else if(schema.type==='range'){
     body='<p class="header-filter-description">包含上下限；可只填写一端，留空表示不限。</p><div class="header-range-fields"><label class="header-filter-field" for="header-range-min">最小值<input id="header-range-min" inputmode="decimal" value="'+infoAttr(draft.min||'')+'" placeholder="不限" autocomplete="off"></label><span class="dash">—</span><label class="header-filter-field" for="header-range-max">最大值<input id="header-range-max" inputmode="decimal" value="'+infoAttr(draft.max||'')+'" placeholder="不限" autocomplete="off"></label></div>';
+    if(schema.choiceKey)body+='<div class="composite-tag-filter">'+multiChoiceBody(schema.choiceKey,'分摊方（可多选）：选中任一方即可；与金额范围同时生效。')+'</div>';
   }else{
     body=multiChoiceBody(key,'支持多选，满足其中任一项即可；未选择表示不限。');
   }
@@ -1711,7 +1743,7 @@ function mountChoicePanel(title,body,wide,secondary,primary,onSecondary,onSubmit
   panel.innerHTML='<div class="header-filter-top"><strong>'+infoAttr(title)+'</strong><button type="button" aria-label="'+(current.edit?'关闭编辑品类':'关闭筛选')+'" onclick="closeHeaderFilter(true)">×</button></div><div class="header-filter-body">'+body+'</div><div class="header-filter-error" id="headerFilterError" role="alert"></div><div class="header-filter-bottom"><button type="button" class="btn text">'+infoAttr(secondary)+'</button><button type="submit" class="btn primary">'+infoAttr(primary)+'</button></div>';
   panel.querySelector('.header-filter-bottom button').onclick=function(){if(current===HEADER_PANEL)onSecondary()};
   panel.onsubmit=function(event){event.preventDefault();if(current===HEADER_PANEL)onSubmit()};document.body.appendChild(panel);
-  if(schema.type==='multi')renderHeaderOptions('');if(schema.type==='payment')renderPaymentFilterOptions('');if(schema.tagKey)renderCompositeTagOptions('');positionHeaderFilter();
+  if(schema.type==='multi'||schema.choiceKey)renderHeaderOptions('');if(schema.type==='payment')renderPaymentFilterOptions('');if(schema.tagKey)renderCompositeTagOptions('');positionHeaderFilter();
   if(HEADER_PANEL!==current)return;
   var trigger=panelAnchor(current);if(trigger)trigger.setAttribute('aria-expanded','true');
   var input=panel.querySelector('input');if(input)focusWithoutScrolling(input);
@@ -1727,7 +1759,7 @@ function toggleCompositeTag(value,checked){var selected=HEADER_PANEL.draft.tagVa
 function selectVisibleCompositeTags(checked){document.querySelectorAll('#compositeTagOptions input').forEach(function(input){toggleCompositeTag(input.dataset.tagValue,checked)});renderCompositeTagOptions(document.getElementById('compositeTagSearch').value)}
 function renderHeaderOptions(query){
   if(!HEADER_PANEL)return;var selected=HEADER_PANEL.draft.values,key=HEADER_PANEL.key;
-  var options=HEADER_PANEL.edit?HEADER_PANEL.options.filter(function(o){return headerContains(o.label,query)}):HEADER_PANEL.detail?historyFilterOptions(key,query,HEADER_PANEL.rows):key==='owner'?ownerOptions(query,Array.from(demoStaffNames.keys()).concat(activeDetailSource().map(ownerFilterValue))):headerOptions(key).filter(function(o){return headerContains(o.label,query)});
+  var options=HEADER_PANEL.edit?HEADER_PANEL.options.filter(function(o){return headerContains(o.label,query)}):HEADER_PANEL.detail?historyFilterOptions(key,query,HEADER_PANEL.rows):key==='owner'?ownerOptions(query,Array.from(demoStaffNames.keys()).concat(activeDetailSource().map(ownerFilterValue))):headerOptions(HEADER_PANEL.schema.choiceKey||key).filter(function(o){return headerContains(o.label,query)});
   document.getElementById('headerOptions').innerHTML=options.length?options.map(function(o){return '<label class="header-option"><input type="checkbox" data-value="'+infoAttr(o.value)+'"'+(selected.includes(o.value)?' checked':'')+' onchange="toggleHeaderOption(this.dataset.value,this.checked)"><span>'+infoAttr(o.label)+'</span></label>'}).join(''):'<span class="empty-option">没有匹配选项</span>';
   document.getElementById('headerOptionCount').textContent='已选 '+selected.length+' 项';
   if(HEADER_PANEL.edit)positionHeaderFilter();
@@ -1746,6 +1778,7 @@ function applyHeaderFilter(){
   }
   else if(schema.type==='range'){
     draft={min:document.getElementById('header-range-min').value.trim(),max:document.getElementById('header-range-max').value.trim()};
+    if(schema.choiceKey)draft.values=HEADER_PANEL.draft.values.slice();
     var numeric=function(v){return /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v)&&Number.isFinite(Number(v))};
     if([draft.min,draft.max].some(function(v){return v!==''&&!numeric(v)})){document.getElementById('headerFilterError').textContent='请输入有效的数字范围。';return false}
     if(draft.min!==''&&draft.max!==''&&Number(draft.min)>Number(draft.max)){document.getElementById('headerFilterError').textContent='最小值不能大于最大值。';return false}
@@ -1793,7 +1826,12 @@ function appliedFilterEntries(){
     if(key==='owner'&&f.mine)desc=demoStaffNames.get(demoStaffId);
     else if(key==='offlineAmount'){var parts=[];if((f.min!=null&&f.min!=='')||(f.max!=null&&f.max!==''))parts.push((f.min!=null&&f.min!==''?f.min:'不限')+' ～ '+(f.max!=null&&f.max!==''?f.max:'不限'));if(f.methods&&f.methods.length)parts.push('方式：'+f.methods.map(function(v){return v||'未填方式'}).join('、'));desc=parts.join('，');}
     else if(schema.type==='multi'){desc=(f.values||[]).map(function(v){return key==='owner'?ownerFilterLabel(v):displayField(v)}).join('、');if(key==='appr'&&f.serialQuery)desc+=(desc?'，':'')+'审批单号含「'+f.serialQuery+'」';}
-    else if(schema.type==='range')desc=(f.min!==''?f.min:'不限')+' ～ '+(f.max!==''?f.max:'不限');
+    else if(schema.type==='range'){
+      var parts=[];
+      if(schema.choiceKey&&f.values&&f.values.length)parts.push(headerLabel(schema.choiceKey)+'：'+f.values.join('、'));
+      if((f.min!=null&&f.min!=='')||(f.max!=null&&f.max!==''))parts.push((f.min!=null&&f.min!==''?f.min:'不限')+' ～ '+(f.max!=null&&f.max!==''?f.max:'不限'));
+      desc=parts.join('，');
+    }
     else desc=schema.fields.filter(function(pair){return f[pair[0]]}).map(function(pair){return pair[1]+'含「'+f[pair[0]]+'」'}).join('，');
     if(schema.tagKey&&f.tagValues&&f.tagValues.length)desc+=(desc?'，':'')+headerLabel(schema.tagKey)+'：'+f.tagValues.map(displayField).join('、');
     var visible=state.cols.includes(key);entries.push({key:key,text:headerLabel(key)+'：'+desc+(visible?'':'（列已隐藏）')});
@@ -2319,7 +2357,7 @@ function claimTalent(id){
   if(!marketingActor()||row.canClaim===false){toast('当前身份不能认领');return false}
   if(!entry||entry.ownerId===undefined||entry.ownerId===null){toast('达人归属待确认，请刷新后重试');return false}
   if(entry.ownerId!==''){renderTable();toast(entry.ownerId===actor?'已由你认领，无需重复操作':'该达人已被认领，请刷新查看负责人');return false}
-  if(cellDraft&&cellDraft.value!==cellDraft.original){toast('请先保存或取消正在编辑的内容');return false}
+  if(cellDraftChanged()){toast('请先保存或取消正在编辑的内容');return false}
   // 本地同步检查演示竞争保护；正式服务需原子校验“负责人为空”，只允许首个请求写入。
   entry.ownerId=actor;
   if(!Array.isArray(entry.claimHistory))entry.claimHistory=[];
@@ -2677,7 +2715,7 @@ function openDrawer(vid){
     item('视频 ID',fieldHTML(r.vid))+item('达人昵称',fieldHTML(r.talent))+item('星图 ID',fieldHTML(sourceFieldValue(r,'authorId')))+item('内容标签',renderFieldTags(tableFieldValue(r,'contentTag'),'content'))+item('账号标签',renderFieldTags(tableFieldValue(r,'accountTag'),'account'))+item('品牌',fieldHTML(r.brand))+item('品类',fieldHTML(tableFieldValue(r,'cat')))+item('视频发布时间',renderPublished(r))+
     item('合作方式',renderCooperationInfo(r))+item('负责人',ownerDisplayHTML(r,tableFieldValue(r,'owner')))+item('审批状态',fieldHTML(tableFieldValue(r,'appr')))+item('数据状态',talentAccessReason(r)?'<span class="tag gray">'+infoAttr(talentAccessReason(r))+'</span>':r.locked?'<span class="tag err">已锁死</span>':'<span class="tag ok">可编辑</span>')+'</div>';
   h+='<h4>费用侧（元）</h4><div class="dgrid">'+
-    item('星图含税价',fmt(r.star))+item('DOU+消耗',fmt(r.doujia))+item('线下打款总花费',fmt(r.offline))+item('直播团队分摊成本',fmt(r.share))+
+    item('星图含税价',fmt(r.star))+item('DOU+消耗',fmt(r.doujia))+item('线下打款总花费',fmt(r.offline))+item('其他团队分摊',allocationDisplay(r))+
     item('达人返点',fmt(r.rebate))+item('<b style="color:var(--o-700)">总成本</b>','<b style="color:var(--o-700)">'+fmt(r.cost)+'</b>')+'</div>';
   h+='<h4>效果侧（元）</h4><div class="dgrid">'+
     item('看后搜 GMV',fmt(r.search))+item('橱窗 GMV',fmt(r.win))+item('千川商品 GMV',fmt(r.qcCart))+item('千川直播 GMV',fmt(r.qcLive))+
@@ -2731,6 +2769,7 @@ function exportCSV(){
     if(c.k==='vid')fields.push({k:'vid',t:'视频ID'},{k:'videoTitle',t:'视频标题'},{k:'videoUrl',t:'视频链接'},{k:'videoCover',t:'视频封面'},{k:'contentTag',t:'内容标签'});
     else if(c.k==='talent')fields.push({k:'talent',t:'达人昵称'},{k:'douyinHandle',t:'抖音号'},{k:'douyinId',t:'抖音ID'},{k:'authorId',t:'星图ID'},{k:'accountTag',t:'账号标签'},{k:'douyinHomeUrl',t:'抖音主页'},{k:'xingtuHomeUrl',t:'星图主页'});
     else if(c.k==='plat')fields.push(c,{k:'sourceAccount',t:'星图账号'},{k:'taskId',t:'任务ID'},{k:'recordTalent',t:'达人ID'});
+    else if(c.k==='share')fields.push(c,{k:'shareTeam',t:'分摊方'});
     else if(c.k==='offlineAmount')fields.push(c,{k:'payType',t:'线下打款方式'});
     else if(c.k==='appr')fields.push(c,{k:'apprNo',t:'飞书审批编号'});
     else fields.push(c);
@@ -2899,7 +2938,19 @@ document.addEventListener('change',function(e){
   if(e.target.checked&&(tagCatalog(tagDraft.row,tagDraft.key).includes(v)||tagDraft.original.includes(v)))tagDraft.selected.add(v);
   else tagDraft.selected.delete(v);
 });
-var CELL_LABELS={share:'直播团队分摊成本',rebate:'达人返点',owner:'负责人',brand:'品牌',cat:'品类'},cellDraft=null;
+var CELL_LABELS={share:'其他团队分摊',rebate:'达人返点',owner:'负责人',brand:'品牌',cat:'品类'},cellDraft=null;
+var ALLOCATION_TEAMS=['不分摊','直播','达播','品牌'];
+function allocationTeam(row){
+  var team=sourceFieldValue(row,'shareTeam');
+  if(ALLOCATION_TEAMS.includes(team))return team;
+  var legacy=dataNumber(row.liveAllocation);
+  return !Object.hasOwn(row,'share')&&!Object.hasOwn(row,'otherTeamAllocationAmount')&&legacy!==null?(legacy===0?'不分摊':'直播'):'';
+}
+function allocationDisplay(row){
+  var value=tableFieldValue(row,'share'),team=allocationTeam(row);
+  return renderTableMoney(value,'share')+(team?'<small class="allocation-team">'+infoAttr(team)+'</small>':'');
+}
+function cellDraftChanged(){return cellDraft&&(cellDraft.value!==cellDraft.original||cellDraft.team!==cellDraft.originalTeam)}
 function isClassification(key){return key==='brand'||key==='cat'}
 function classificationOptions(key,row){return key==='brand'?BRANDS:BRAND_CATEGORIES[tableFieldValue(row,'brand')]||CATS.slice(1)}
 var CELL_PENCIL='<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.2 4.4 3.4 3.4M3.4 16.6l3.9-.8 9-9a1.6 1.6 0 0 0 0-2.3l-1.8-1.8a1.6 1.6 0 0 0-2.3 0l-9 9-.8 3.9Z" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -2922,15 +2973,19 @@ function editableCell(row,key,value){
   var claim=key==='owner'&&canClaimTalent(row)?'<span class="owner-claim-slot"><button type="button" class="btn text owner-claim" data-claim-row="'+infoAttr(detailRowKey(row))+'" aria-label="认领'+infoAttr(row.talent)+'" title="认领后由你负责该达人的合作">认领</button></span>':'';
   if(claim&&(tagDemoRole!=='supervisor'||ownerCellState(row)==='hidden'))return claim;
   var opState=editableCellState(row,key),display=key==='owner'?ownerDisplayHTML(row,value):key==='brand'?(isEmptyField(value)?'':infoAttr(value)):key==='cat'?renderCategoryTag(value):renderTableMoney(value,key);
+  if(key==='share')display=allocationDisplay(row);
   if(opState==='hidden')return cellValueOnly(display,key==='owner'?'owner-view-only':'');
   if(cellDraft&&cellDraft.id===detailRowKey(row)&&cellDraft.key===key&&opState==='enabled'){
     var d=cellDraft,controlAttrs=' class="inp" id="cellEditInput" aria-label="'+label+(key==='owner'||isClassification(key)?'':'（元）')+'"';
     var control;
-    if(key==='brand'){
+    if(key==='share'){
+      control='<select class="inp" id="cellEditInput" aria-label="分摊方" aria-describedby="cellEditError"><option value="" disabled'+(!d.team?' selected':'')+'>请选择分摊方</option>'+ALLOCATION_TEAMS.map(function(t){return '<option'+(t===d.team?' selected':'')+'>'+t+'</option>'}).join('')+'</select>'+
+        '<input class="inp" id="allocationAmount" aria-label="分摊金额（元）" aria-describedby="cellEditError" inputmode="decimal" autocomplete="off" placeholder="填写分摊金额" value="'+infoAttr(d.value)+'"'+(!d.team||d.team==='不分摊'?' disabled':'')+'>';
+    }else if(key==='brand'){
       var options=classificationOptions(key,row),current=options.includes(d.value);
       control='<select'+controlAttrs+' aria-describedby="cellEditError" aria-invalid="'+!!d.error+'"><option value="" disabled'+(!current?' selected':'')+'>'+infoAttr(!current&&d.value?d.value+'（请选择新值）':'请选择'+label)+'</option>'+options.map(function(v){return '<option value="'+infoAttr(v)+'"'+(v===d.value?' selected':'')+'>'+infoAttr(v)+'</option>'}).join('')+'</select>';
     }else control=key==='owner'?'<select'+controlAttrs+'><option value="">未指定</option>'+Array.from(demoStaffNames).filter(function(pair){return activeStaff(pair[0])||pair[0]===d.original}).map(function(pair){return '<option value="'+infoAttr(pair[0])+'"'+(pair[0]===d.value?' selected':'')+'>'+infoAttr(ownerFilterLabel(pair[0]))+'</option>'}).join('')+'</select>':
-      '<input'+controlAttrs+' type="text" inputmode="decimal" autocomplete="off" placeholder="'+((key==='share'||key==='rebate')?'可留空；没有费用填0':'')+'" aria-describedby="cellEditError" aria-invalid="'+!!d.error+'" value="'+infoAttr(d.value)+'">';
+      '<input'+controlAttrs+' type="text" inputmode="decimal" autocomplete="off" placeholder="'+(key==='rebate'?'可留空；没有费用填0':'')+'" aria-describedby="cellEditError" aria-invalid="'+!!d.error+'" value="'+infoAttr(d.value)+'">';
     return '<form class="cell-editor"'+attrs+'>'+control+'<span class="cell-edit-error" id="cellEditError" role="alert">'+infoAttr(d.error)+'</span><div class="cell-edit-buttons"><button type="submit" class="btn primary">保存</button><button type="button" class="btn" data-cell-cancel>取消</button></div></form>';
   }
   var reason=opState==='disabled'?(key==='owner'||isClassification(key)?'达人归属或任务标识待核实':'当前记录已锁定'):'';
@@ -2945,7 +3000,7 @@ function beginCellEdit(button){
   var key=button.dataset.editKey,row=key==='offlineAmount'?paymentRowByKey(button.dataset.editRow):detailRowByKey(button.dataset.editRow);
   if(key==='offlineAmount'?paymentActionState(row)!=='enabled':(editableCellState(row,key)!=='enabled'||!Object.hasOwn(CELL_LABELS,key)))return;
   if(cellDraft){
-    if(cellDraft.value!==cellDraft.original){toast('请先保存或取消正在修改的'+CELL_LABELS[cellDraft.key]);document.getElementById('cellEditInput').focus();return}
+    if(cellDraftChanged()){toast('请先保存或取消正在修改的'+CELL_LABELS[cellDraft.key]);document.getElementById('cellEditInput').focus();return}
     endCellEdit(false);
   }
   if(key==='cat'){openCategoryEditor(row,button);return}
@@ -2953,6 +3008,7 @@ function beginCellEdit(button){
   if(key==='offlineAmount'){openSinglePayment(paymentRowKey(row));return}
   var value=tableFieldValue(row,key),amount=key==='owner'?null:dataNumber(value),raw=key==='owner'?((talentEntry(row)||{}).ownerId||''):isClassification(key)?infoText(value):amount===null?'':amount.toFixed(2);
   cellDraft={id:detailRowKey(row),key:key,value:raw,original:raw,error:''};
+  if(key==='share')cellDraft.team=cellDraft.originalTeam=allocationTeam(row);
   button.closest('td').innerHTML=editableCell(row,key,value);
   var input=document.getElementById('cellEditInput'),td=input.closest('td'),wrap=td.closest('.tblwrap');
   // 固定达人列（含批量模式的勾选列）不应盖住当前格内的输入或保存。
@@ -3003,7 +3059,13 @@ function saveCellEdit(form){
   var row=detailRowByKey(d.id);
   if(editableCellState(row,d.key)!=='enabled'||(d.key==='owner'&&talentEntry(row).ownerId!==d.original)){cellDraft=null;renderTable();toast(row?'当前记录不可编辑':'记录已不存在');return}
   var input=form.querySelector('#cellEditInput'),raw=input.value.trim(),next=raw||null;
-  if(d.key==='brand'){
+  if(d.key==='share'){
+    var team=input.value,amount=form.querySelector('#allocationAmount'),cents=team==='不分摊'?0:centsFromInput(amount.value);
+    var bad=!ALLOCATION_TEAMS.includes(team)?input:cents===null?amount:null;
+    if(bad){d.error=bad===input?'请选择分摊方。':amount.value.trim()?'请输入非负金额，最多两位小数，上限 999999999.99 元。':'请填写分摊金额。';
+      form.querySelector('.cell-edit-error').textContent=d.error;bad.setAttribute('aria-invalid','true');bad.focus();return}
+    row.shareTeam=team;row.share=cents/100;recalcDetailCost(row);
+  }else if(d.key==='brand'){
     if(infoText(tableFieldValue(row,d.key))!==d.original){endCellEdit(true);toast('该字段已更新，请重新选择');return}
     var options=classificationOptions(d.key,row);
     if(!options.includes(raw)){
@@ -3033,7 +3095,17 @@ detailTable.addEventListener('click',function(e){
   else if(e.target.closest('[data-cell-cancel]'))endCellEdit(true);
 });
 function updateCellDraft(e){
-  var input=e.target.closest('#cellEditInput');if(!cellDraft||!input)return;
+  var input=e.target.closest('#cellEditInput,#allocationAmount');if(!cellDraft||!input)return;
+  if(cellDraft.key==='share'){
+    var amount=document.getElementById('allocationAmount');
+    if(input.id==='cellEditInput'&&input.value!==cellDraft.team){
+      var wasNone=cellDraft.team==='不分摊';cellDraft.team=input.value;
+      amount.disabled=cellDraft.team==='不分摊'||!cellDraft.team;
+      if(amount.disabled)amount.value='0.00';else if(wasNone)amount.value='';
+    }
+    cellDraft.value=amount.value;cellDraft.error='';[amount,document.getElementById('cellEditInput')].forEach(el=>el.removeAttribute('aria-invalid'));
+    document.getElementById('cellEditError').textContent='';return;
+  }
   cellDraft.value=input.value;cellDraft.error='';input.removeAttribute('aria-invalid');document.getElementById('cellEditError').textContent='';
 }
 detailTable.addEventListener('input',updateCellDraft);detailTable.addEventListener('change',updateCellDraft);
@@ -3513,7 +3585,7 @@ function manualCreatorId(talent){
 function createOfflineRow(data,amount,pay,creator){
   amount=dataNumber(amount);
   var total=amount===null?null:Math.round(amount*(pay==='云账户'?1.0665:1)*100)/100;
-  var r=mk(data.videoId,data.talent,data.category,data.published,'人工新增',0,0,total,null,null,null,null,'未提交','');
+  var r=mk(data.videoId,data.talent,data.category,data.published,'人工新增',0,0,total,null,null,null,'未提交','');
   ['star','doujia','win','search','qcLive','qcCart','gmv','roi'].forEach(function(key){r[key]=null});r.cost=total;
   r.taskId=newLocalId('MAN-');r.talentId=manualCreatorId(creator);r.authorId=null;r.videoTitle=data.title;r.brand=data.brand;r.payType=pay||null;r.offlineAmount=amount;r.dataSource='本地原型新增';r.sourceType='MANUAL';r.hasFeishuApproval=false;r.approvalHistory=[];r.canDeleteManual=true;
   r.videoCover=USER_VIDEO_COVER;r.talentAvatar=USER_TALENT_AVATAR;r.douyinHandle='';r.douyinId='';r.videoUrl='';r.douyinHomeUrl='';r.xingtuHomeUrl='';return r;
@@ -4302,12 +4374,12 @@ function openApprovalRecordDetail(index){
 /* 飞书通知：模板共用；逐项保存规则，收件权限独立于业务操作权限。 */
 var noticeDay=null, noticeHistory=new Map(), noticeRows=[];
 var claimColumns=['达人昵称','任务创建时间','品牌','品类','视频发布时间'];
-var expenseColumns=['达人昵称','品牌','品类','视频发布时间','线下打款金额','直播团队分摊','达人返点'];
+var expenseColumns=['达人昵称','品牌','品类','视频发布时间','线下打款金额','其他团队分摊','达人返点'];
 var starColumns=['达人昵称','负责人','任务创建时间','任务状态','星图含税价','创建时长'];
 var noticeTemplates={
   claim:{title:'达人种草任务认领提醒',template:'记得及时认领你负责的达人种草任务。',columns:claimColumns,landingTitle:'去认领达人任务',role:'staff'},
   unclaimed:{title:'达人种草任务未认领统计',template:'截至今天 {发送时间}，有 {任务数} 个种草达人任务尚未认领，请尽快催促团队人员认领。',columns:claimColumns,landingTitle:'查看未认领达人',role:'supervisor'},
-  expenses:{title:'月末费用维护提醒',template:'你负责的达人种草任务中，有 {任务数} 个将当月结算，其中{任务数} 个存在线下打款、直播团队分摊、达人返点中的某项未填写；没有费用请填写0，留空会在到期时提醒，请尽快补齐，勿耽误结算。',columns:expenseColumns,landingTitle:'查看我的待维护视频',role:'staff'},
+  expenses:{title:'月末费用维护提醒',template:'你负责的达人种草任务中，有 {任务数} 个将当月结算，其中{任务数} 个存在线下打款、其他团队分摊、达人返点中的某项未填写；没有费用请填写0，留空会在到期时提醒，请尽快补齐，勿耽误结算。',columns:expenseColumns,landingTitle:'查看我的待维护视频',role:'staff'},
   star60:{title:'达人种草任务创建60日未发布视频提醒',template:'有 {任务数} 个星图达人种草任务已创建满60天，仍未发布视频。',columns:starColumns,role:'financeBP'}
 };
 function noticeTemplateHint(k){
@@ -4548,12 +4620,12 @@ document.addEventListener('click',function(event){
 // 既有两条9月历史视频的本地合作及归因金额；同一批记录也可切到9月在明细中核对。
 function seedComparisonExamples(){
   var samples=[
-    ['DEMO-QC-0901','7300000000000000901',195000,275000,300000],
-    ['DEMO-QC-0902','7300000000000000902',165000,235000,280000]
+    ['DEMO-QC-0901','7300000000000000901',195000,275000],
+    ['DEMO-QC-0902','7300000000000000902',165000,235000]
   ];
   samples.forEach(function(sample){
-    var [vid,task,star,win,search]=sample,v=qcPriorVideos.find(x=>x[0]===vid),person=D.find(x=>x.vid===v[1]);
-    var r=mk(vid,person.talent,v[6],v[2],'星图指派',star,0,null,0,0,win,search,'未提交',person.owner);
+    var [vid,task,star,win]=sample,v=qcPriorVideos.find(x=>x[0]===vid),person=D.find(x=>x.vid===v[1]);
+    var r=mk(vid,person.talent,v[6],v[2],'星图指派',star,0,null,0,0,win,'未提交',person.owner);
     ['authorId','douyinId','douyinHandle','talentAvatar','accountTag','douyinHomeUrl','xingtuHomeUrl','sourceAccount'].forEach(k=>r[k]=person[k]);
     Object.assign(r,{taskId:task,taskCreatedAt:dayOffset(v[2].slice(0,10),-7)+' 10:00',brand:v[5],videoTitle:v[3],contentTag:v[4],videoCover:USER_VIDEO_COVER,dataSource:'环比演示样例',approvalHistory:[]});
     D.push(r);
@@ -4563,7 +4635,7 @@ function seedNoticeExamples(){
   // 本月两位负责人相同的达人：一位有两条缺项视频，另一位三项均已填0。
   [4,12,15].forEach(function(n){
     var person=n===15?D[5]:D[0],vid='DEMO-NOV-'+n,row=createOfflineRow({videoId:vid,talent:person.talent,category:person.cat,published:'2026-11-'+padDate(n)+' 10:00:00',title:n===4?'秋冬气垫实测 · 上妆篇':'秋冬气垫实测 · 持妆篇',brand:person.brand},null,null,person);
-    row.taskCreatedAt='2026-11-'+padDate(n)+' 08:00';if(n===4)row.share=0;if(n===15){row.offlineAmount=0;row.share=0;row.rebate=0;row.offline=0;row.cost=0}row.taskId='DEMO-NOV-TASK-'+n;row.douyinId=person.douyinId;row.douyinHandle=person.douyinHandle;D.push(row);
+    row.taskCreatedAt='2026-11-'+padDate(n)+' 08:00';if(n===4||n===15){row.share=0;row.shareTeam='不分摊'}if(n===15){row.offlineAmount=0;row.rebate=0;row.offline=0;row.cost=0}row.taskId='DEMO-NOV-TASK-'+n;row.douyinId=person.douyinId;row.douyinHandle=person.douyinHandle;D.push(row);
   });
 }
 
