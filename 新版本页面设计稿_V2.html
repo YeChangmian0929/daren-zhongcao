@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>达人种草 V2.1 · 达人种草明细</title>
 <style>
+/* 全局细滚动条：横纵向均为 8px 拖动区、4px 可见滑块。 */
+@media not (forced-colors: active){
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+  ::-webkit-scrollbar-thumb{background-color:#ADB5C1;border:2px solid transparent;background-clip:padding-box;border-radius:8px}
+  ::-webkit-scrollbar-thumb:hover,::-webkit-scrollbar-thumb:active{background-color:#818C9D}
+  ::-webkit-scrollbar-button{display:none}
+  @supports not selector(::-webkit-scrollbar){
+    *{scrollbar-width:thin;scrollbar-color:#ADB5C1 transparent}
+  }
+}
+
 /* ===== Design Tokens V2 · 与 UI设计规范_V2.html 完全一致 ===== */
 :root{
   --o-50:#FFF5EE;--o-100:#FFE8D6;--o-200:#FFD0AA;--o-300:#FFB277;
@@ -920,7 +932,6 @@ html.list-scroll-docked{overflow-y:hidden}
 .offline-category-menu .header-option{flex:none;min-height:30px;padding:4px 7px;margin:0}
 .offline-category-menu .header-option:focus-within{outline:1px solid var(--o-400);outline-offset:-1px}
 @media(max-width:600px){.offline-fields.offline-classification{grid-template-columns:1fr}}
-#manageTagCategory{width:auto;max-width:110px;margin-inline-start:auto}
 .cell-editor .inp[aria-invalid=true]{border-color:var(--err)}
 .cell-edit-buttons{display:flex;gap:4px;align-items:center}
 .cell-edit-buttons .btn{min-width:0;height:24px;padding:0 6px;font-size:12px}
@@ -973,8 +984,7 @@ body:has(.mmask.show .approval-history-modal) .toast{z-index:240}
 .info-tags .tag-add:disabled{background:#F7F8FA;border-color:#D9DDE5;color:#B7BEC9;cursor:not-allowed}
 .mmask:has(.tag-modal){z-index:230}
 .mdl.tag-modal{--dialog-width:460px;--dialog-height:580px}
-.tag-picker-heading,.tag-create,.tag-library-list>div{display:flex;align-items:center;gap:8px}
-.tag-picker-heading,.tag-library-list>div{justify-content:space-between}
+.tag-picker-heading,.tag-create{display:flex;align-items:center;gap:8px}
 .tag-hint,.tag-empty{color:var(--text-2);font-size:12px;line-height:1.6;margin:5px 0 12px}
 .tag-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
 @media(max-width:360px){.tag-choices{grid-template-columns:minmax(0,1fr)}}
@@ -984,16 +994,35 @@ body:has(.mmask.show .approval-history-modal) .toast{z-index:240}
 .tag-choices--account input{accent-color:#535AA6}
 .tag-choices--content .tag-choice:has(input:checked){background:#FFF4E8;color:#A64B00;border-color:#FFD9B3}
 #tagLibraryDialog:not([open]){display:none}
-#tagLibraryDialog{--dialog-width:460px;--dialog-height:580px;margin:auto;max-width:calc(100% - 2 * var(--dialog-edge));min-width:min(var(--dialog-min-width),calc(100% - 2 * var(--dialog-edge)));transform:none;border:0;padding:0;color:var(--text)}
-#tagLibraryDialog::backdrop{background:transparent}
-body:has(#tagLibraryDialog[open]) #mdl.tag-modal{visibility:hidden}
-#tagLibraryDialog .tag-hint{margin:12px 0 6px}
+#tagLibraryDialog{--dialog-width:560px;--dialog-height:580px;margin:auto;max-width:calc(100% - 2 * var(--dialog-edge));min-width:min(var(--dialog-min-width),calc(100% - 2 * var(--dialog-edge)));transform:none;border:0;padding:0;color:var(--text)}
+#tagLibraryDialog::backdrop{background:rgba(23,28,38,.42)}
+body:has(#tagLibraryDialog[open]){overflow:hidden}
+.tag-toolbar-pair{display:inline-flex;align-items:center;gap:8px}
+#tagCreateForm{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:8px}
+#tagLibPicker .re-single-option{font-size:13px}
+#tagLibraryDialog .mb{min-height:min(230px,38dvh)}
+.tag-lib-scroll{max-height:260px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:6px;margin-top:14px}
+.tag-lib-scroll .tag-lib-table{margin-top:0;border:0;overflow:visible}
+.tag-lib-scroll th{position:sticky;top:0;z-index:1}
+@media(max-width:470px){#tagCreateForm{grid-template-columns:112px minmax(0,1fr)}#tagCreateForm button[type=submit]{grid-column:2;justify-self:end}}
+@media(max-width:350px){#tagCreateForm{grid-template-columns:100px minmax(0,1fr)}}
+.tag-lib-tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);margin:8px 0 14px}
+.tag-lib-tabs button{padding:8px 0;border-bottom:2px solid transparent;font-size:13px;color:var(--text-2)}
+.tag-lib-tabs button[aria-pressed=true]{color:var(--o-700);border-color:var(--o-600);font-weight:600}
 .tag-create input{flex:1;min-width:0}
-.tag-library-list{margin-top:8px}
-.tag-library-list>div{min-height:30px;border-bottom:1px solid var(--line);font-size:12px}
-.tag-library-list span{overflow-wrap:anywhere;min-width:0}
-.tag-library-list button{color:var(--red,#b3433c);flex:none}
+.tag-create .btn{flex:none}
+#tagLibraryDialog .inp,#tagLibraryDialog .tag-create .btn{font-size:13px}
 #tagError{color:var(--red,#b3433c);font-size:12px}
+#tagError:not(:empty){margin-top:4px}
+.tag-lib-table{width:100%;table-layout:fixed;border-spacing:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:14px;font-size:13px}
+.tag-lib-table th,.tag-lib-table td{padding:7px 10px;text-align:left;overflow-wrap:anywhere}
+.tag-lib-table th{color:var(--text-2);background:var(--n-50);font-weight:500}
+.tag-lib-table td{border-top:1px solid var(--line)}
+.tag-lib-table th:first-child{width:27%}
+.tag-lib-table th:last-child{width:62px}
+.tag-lib-table .tag-empty{text-align:center;padding:16px}
+.tag-lib-table button{color:var(--red,#b3433c);font-size:13px}
+#tagLibraryDialog .tag-hint{margin:8px 0 0}
 @media(max-width:740px){.specbar .tag-demo-role>span,.specbar:has(.tag-demo-role)>span:nth-child(3){display:none}.specbar:has(.tag-demo-role){gap:4px;padding:0 6px}.specbar:has(.tag-demo-role) .badge-lite{display:none}}
 
 .owner-claim-slot{display:grid;grid-template-columns:var(--cell-action-width);justify-content:end;justify-items:center;align-items:center}
@@ -1283,14 +1312,21 @@ body:has(#tagLibraryDialog[open]) #mdl.tag-modal{visibility:hidden}
 <div class="mmask" id="mmask" onclick="if(event.target===this)closeModal()">
   <div class="mdl" id="mdl" role="dialog" aria-modal="true" aria-label="明细表单"></div>
 </div>
-<dialog class="mdl tag-library-modal" id="tagLibraryDialog" aria-labelledby="tagLibraryTitle" aria-describedby="tagLibraryScope">
-  <div class="mh"><div class="dialog-heading"><h2 id="tagLibraryTitle">管理标签库</h2><p id="tagLibraryScope"></p></div><button type="button" class="x" data-library-close aria-label="关闭标签库">×</button></div>
+<dialog class="mdl tag-library-modal" id="tagLibraryDialog" aria-labelledby="tagLibraryTitle">
+  <div class="mh"><div class="dialog-heading"><h2 id="tagLibraryTitle">标签管理</h2></div><button type="button" class="x" data-library-close aria-label="关闭标签管理">×</button></div>
   <div class="mb">
-    <form class="tag-create" id="tagCreateForm"><input class="inp" id="tagNewName" aria-label="新标签名称" placeholder="输入新标签名称" autocomplete="off"><button class="btn" type="submit">新增标签</button></form>
+    <div class="tag-lib-tabs" role="group" aria-label="标签类型"><button type="button" data-lib-key="accountTag" aria-controls="tagLibraryList" aria-pressed="true">账号标签</button><button type="button" data-lib-key="contentTag" aria-controls="tagLibraryList" aria-pressed="false">视频标签</button></div>
+    <form class="tag-create" id="tagCreateForm">
+      <div id="tagLibPicker" class="offline-category-picker re-field re-picker re-single">
+        <button type="button" id="tagLibCategory" class="inp offline-category-toggle" role="combobox" aria-label="所属品类" aria-haspopup="listbox" aria-expanded="false" aria-controls="tagLibMenu" data-re-picker="libCategory" data-re-single><span class="re-single-value"></span></button>
+        <div class="offline-category-menu re-single-menu" id="tagLibMenu" tabindex="-1" role="listbox" aria-label="所属品类" hidden></div>
+      </div>
+      <input class="inp" id="tagNewName" aria-label="新标签名称" aria-describedby="tagError" placeholder="输入新标签名称" autocomplete="off"><button class="btn primary" type="submit">新增标签</button></form>
     <div id="tagError" role="alert"></div>
-    <p class="tag-hint">删除后不能再选，已打的标签保留。</p><div class="tag-library-list" id="tagLibraryList"></div>
+    <div class="tag-lib-scroll"><table class="tag-lib-table" aria-label="当前品类标签"><thead><tr><th scope="col">所属品类</th><th scope="col">标签名称</th><th scope="col">操作</th></tr></thead><tbody id="tagLibraryList"></tbody></table></div>
+    <p class="tag-hint">「全部品类」标签可用于任何品类。删除只影响后续选用，已打的标签保留。</p>
   </div>
-  <div class="mf"><button type="button" class="btn" data-library-close>取消</button><button type="button" class="btn primary" data-library-save>保存标签库</button></div>
+  <div class="mf"><button type="button" class="btn" data-library-close>关闭</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="ok">✓</span><span id="toastTxt">已复制</span></div>
 
@@ -1602,7 +1638,7 @@ function tableFieldValue(row,key){
     if(key==='appr'&&[row.appr,row.approvalStatusLabel,row.offlineApprovalStatus,row.approvalStatus].every(isEmptyField))return null;
   }
   if(key==='recordTalent')return cooperationTalentId(row);
-  if(key==='owner'){var entry=talentEntry(row);return entry?demoStaffNames.get(entry.ownerId)||'':''}
+  if(key==='owner'){var entry=taskOwnerEntry(row);return entry?demoStaffNames.get(entry.ownerId)||'':''}
   if(key==='accountTag')return assignedAccountTags(row);
   if(key==='apprNo')return infoText(row.offlineApprovalId||sourceFieldValue(row,'apprNo')||row.approvalNo||'');
   if(key==='appr')return paymentApprovalStatus(row);
@@ -1635,7 +1671,7 @@ function columnMatches(row,key,filter,overrideSchema){
     if(filter.max!==''&&filter.max!==undefined&&(amountValue===null||amountValue>Number(filter.max)))return false;
     return true;
   }
-  if(key==='owner'&&filter.mine){var entry=talentEntry(row);return !!demoStaffId&&!!entry&&entry.ownerId===demoStaffId}
+  if(key==='owner'&&filter.mine){var entry=taskOwnerEntry(row);return !!demoStaffId&&!!entry&&entry.ownerId===demoStaffId}
   if(key==='owner')return !filter.values||!filter.values.length||filter.values.includes(ownerFilterValue(row));
   if(key==='appr'&&!approvalNumberMatches(row,filter.serialQuery))return false;
   if(schema.type==='text'){var textMatch=schema.fields.every(function(pair){var q=infoText(filter[pair[0]]).trim();return !q||headerContains(tableFieldValue(row,pair[0]),q)});if(!textMatch)return false;if(!schema.tagKey||!filter.tagValues||!filter.tagValues.length)return true;var tags=fieldTagValues(tableFieldValue(row,schema.tagKey));if(!tags.length)tags=[''];return tags.some(function(tag){return filter.tagValues.includes(tag)})}
@@ -1873,7 +1909,7 @@ function appliedFilterEntries(){
 }
 function renderChips(){
   var entries=appliedFilterEntries();
-  document.getElementById('chips').innerHTML='<div class="applied-filter-content"><span class="lb">已生效条件</span>'+(entries.length?entries.map(function(e){return '<span class="filter-chip"><span class="chip-label" title="'+infoAttr(e.text)+'">'+infoAttr(e.text)+'</span>'+(e.key==='pub'?'':'<button type="button" data-clear-filter="'+e.key+'" aria-label="移除'+infoAttr(e.text)+'" onclick="removeFilterChip(this.dataset.clearFilter)">×</button>')+'</span>'}).join(''):'<span class="empty-hint">暂无条件，点击表头筛选</span>')+'</div><div class="applied-filter-actions"><label class="quick-filter-check" title="'+(demoStaffId?'只看我负责的达人任务':'当前演示身份未关联负责人账号')+'"><input type="checkbox" id="myTalentFilter" aria-label="只展示我的达人"'+(isMyTalentFilter()?' checked':'')+(!demoStaffNames.has(demoStaffId)?' disabled':'')+' onchange="toggleMyTalent(this.checked)"><span>只展示我的达人</span></label><button type="button" class="btn sm chips-reset" onclick="resetFilter()">重置筛选</button><button type="button" class="btn sm chips-export" onclick="exportCSV()">导出数据</button><button type="button" class="btn sm chips-columns" id="columnConfigTrigger" aria-controls="colPanel" aria-expanded="false" onclick="toggleCols()">列配置</button></div>';
+  document.getElementById('chips').innerHTML='<div class="applied-filter-content"><span class="lb">已生效条件</span>'+(entries.length?entries.map(function(e){return '<span class="filter-chip"><span class="chip-label" title="'+infoAttr(e.text)+'">'+infoAttr(e.text)+'</span>'+(e.key==='pub'?'':'<button type="button" data-clear-filter="'+e.key+'" aria-label="移除'+infoAttr(e.text)+'" onclick="removeFilterChip(this.dataset.clearFilter)">×</button>')+'</span>'}).join(''):'<span class="empty-hint">暂无条件，点击表头筛选</span>')+'</div><div class="applied-filter-actions"><label class="quick-filter-check" title="'+(demoStaffId?'只看分配给我的任务':'当前演示身份未关联负责人账号')+'"><input type="checkbox" id="myTalentFilter" aria-label="只展示我的达人"'+(isMyTalentFilter()?' checked':'')+(!demoStaffNames.has(demoStaffId)?' disabled':'')+' onchange="toggleMyTalent(this.checked)"><span>只展示我的达人</span></label><button type="button" class="btn sm chips-reset" onclick="resetFilter()">重置筛选</button><button type="button" class="btn sm chips-export" onclick="exportCSV()">导出数据</button><span class="tag-toolbar-pair"><button type="button" class="btn sm chips-columns" id="columnConfigTrigger" aria-controls="colPanel" aria-expanded="false" onclick="toggleCols()">列配置</button>'+(canManageTags()?'<button type="button" class="btn sm" id="tagLibraryTrigger" onclick="openTagLibrary()" aria-haspopup="dialog" aria-controls="tagLibraryDialog">标签管理</button>':'')+'</span></div>';
   syncColumnConfigTrigger();
 }
 function removeFilterChip(key){if(key==='pub')return;if(key==='tab')selectCategoryTab('全部品类');else clearColumnFilter(key)}
@@ -1908,7 +1944,7 @@ function agg(rows){
 }
 
 
-// 用同一账号取负责人及达人信息；往期视频有独立的视频标识、标题及发布时间。
+// 往期视频可复用达人资料，负责人只取其对应任务，不沿用同账号其他任务。
 var qcPriorVideos=[
   ['DEMO-QC-0901','7391820465','2026-09-04 09:30:00','换季气垫实测：上脸六小时后还服帖吗？',['持妆测评'],'BABI','气垫'],
   ['DEMO-QC-0902','7392041873','2026-09-16 12:15:00','秋季底妆记录：粉底液持妆对比',[],'BABI','粉底液'],
@@ -1990,7 +2026,7 @@ function historyData(){
   qcPriorVideos.forEach(function(v){
     if(catalog.has(v[0]))return;
     var person=catalog.get(v[1]);if(!person)return;
-    var prior={vid:v[0],pub:v[2],videoTitle:v[3],contentTag:v[4]||[],brand:v[5],cat:v[6],videoCover:USER_VIDEO_COVER};
+    var prior={taskId:'7300000000000000801',vid:v[0],pub:v[2],videoTitle:v[3],contentTag:v[4]||[],brand:v[5],cat:v[6],videoCover:USER_VIDEO_COVER};
     ['talent','authorId','douyinId','douyinHandle','talentAvatar','accountTag','douyinHomeUrl','xingtuHomeUrl'].forEach(function(k){prior[k]=person[k]});
     catalog.set(prior.vid,prior);
   });
@@ -2349,59 +2385,55 @@ function setListDemoMetadata(){
 
 setListDemoMetadata();
  
-// 原型的人员目录和达人归属仅使用演示标识；归属独立于视频、当前筛选和显示昵称。
+// 演示人员目录；任务归属独立于达人账号、筛选及姓名。
 var demoStaffNames=new Map([['staff','朱琴'],['staff-liu','刘欣'],['staff-wang','王成'],['supervisor','周岚'],['staff-former','林宁']]);
 var formerStaffIds=new Set(['staff-former']);
 function activeStaff(id){return demoStaffNames.has(id)&&!formerStaffIds.has(id)}
 function marketingActor(){return ['staff','supervisor'].includes(tagDemoRole)&&activeStaff(demoStaffId)}
 function ownerDisplayHTML(row,value){
-  var entry=talentEntry(row);
+  var entry=taskOwnerEntry(row);
   if(!value)return '';
   return '<span class="owner-display"><span class="owner-name">'+infoAttr(value)+'</span>'+(entry&&formerStaffIds.has(entry.ownerId)?'<span class="owner-status">已离职</span>':'')+'</span>';
 }
-var talentDirectory=new Map(),demoStaffId='staff';
-function registerDemoTalent(row,ownerId){
-  var entry={ownerId:ownerId};accountKeys(row).forEach(function(k){talentDirectory.set(k,entry)});return entry;
+// 负责人按任务ID＋达人ID定位；账号标签另按账号维护。
+var taskOwners=new Map(),demoStaffId='staff';
+function ownerTaskKey(row){return detailRowKey(row)}
+function taskOwnerEntry(row){var key=ownerTaskKey(row);return key?taskOwners.get(key)||null:null}
+function registerTaskOwner(row,ownerId){
+  var key=ownerTaskKey(row);if(!key||taskOwners.has(key))return;
+  taskOwners.set(key,{ownerId:ownerId});
 }
-// 初始归属来自演示账号清单；从此处起，负责人字段不作为写入凭据。
-var initialTalentOwners={staff:[1,6,9],'staff-former':[3],supervisor:[8],'staff-liu':[2,5,11],'staff-wang':[7,10],'':[4,12]};
-Object.entries(initialTalentOwners).forEach(function(pair){
-  pair[1].forEach(function(n){var id='800000000000000'+String(n).padStart(3,'0'),row=D.find(function(r){return r.douyinId===id});if(row)registerDemoTalent(row,pair[0])});
-});
-registerDemoTalent({douyinId:'DEMO-DOUYIN-21'},'staff');
-function talentEntry(row){
-  if(!row)return null;
-  var matches=new Set(accountKeys(row).map(function(k){return talentDirectory.get(k)}).filter(Boolean));
-  return matches.size===1?matches.values().next().value:null;
-}
-function talentAccessReason(row){
-  var entry=talentEntry(row);
+var sampleOwners=['staff','staff-liu','staff-former','','staff-liu','staff','staff-wang','supervisor','staff','staff-wang','staff-liu',''];
+D.forEach(function(row,i){registerTaskOwner(row,sampleOwners[i])});
+function taskAccessReason(row){
+  var entry=taskOwnerEntry(row);
   if(!marketingActor())return '当前身份仅可查看';
-  if(!entry||entry.ownerId===undefined||entry.ownerId===null)return '达人归属待确认，仅可查看';
-  if(entry.ownerId==='')return '请先认领该达人，再进行操作';
-  return entry.ownerId===demoStaffId?'':'仅该达人的负责人可操作';
+  if(!entry||entry.ownerId===undefined||entry.ownerId===null)return '任务归属待确认，仅可查看';
+  if(entry.ownerId==='')return '请先认领当前任务，再进行操作';
+  return entry.ownerId===demoStaffId?'':'仅该任务的负责人可操作';
 }
-function parsedTalentAccess(result){return talentAccessReason(result&&result.talent)}
-function isUnclaimedTalent(row){var entry=talentEntry(row);return !!entry&&entry.ownerId===''}
+// 链接对应新任务，没有现存任务可继承归属。录入资格与已有任务的编辑权分别校验。
+function parsedTalentAccess(result){return marketingActor()&&result&&result.talent?'':'当前身份不能新增合作'}
+function isUnclaimedTalent(row){var entry=taskOwnerEntry(row);return !!entry&&entry.ownerId===''}
 function canClaimTalent(row){return !!row&&row.canClaim!==false&&marketingActor()&&isUnclaimedTalent(row)}
 function claimTalent(id){
-  var row=detailRowByKey(id),actor=demoStaffId,entry=talentEntry(row);
+  var row=detailRowByKey(id),actor=demoStaffId,entry=taskOwnerEntry(row);
   if(!row){toast('记录已不存在');return false}
   if(!marketingActor()||row.canClaim===false){toast('当前身份不能认领');return false}
-  if(!entry||entry.ownerId===undefined||entry.ownerId===null){toast('达人归属待确认，请刷新后重试');return false}
-  if(entry.ownerId!==''){renderTable();toast(entry.ownerId===actor?'已由你认领，无需重复操作':'该达人已被认领，请刷新查看负责人');return false}
+  if(!entry||entry.ownerId===undefined||entry.ownerId===null){toast('任务归属待确认，请刷新后重试');return false}
+  if(entry.ownerId!==''){renderTable();toast(entry.ownerId===actor?'已由你认领，无需重复操作':'该任务已被认领，请刷新查看负责人');return false}
   if(cellDraftChanged()){toast('请先保存或取消正在编辑的内容');return false}
   // 本地同步检查演示竞争保护；正式服务需原子校验“负责人为空”，只允许首个请求写入。
   entry.ownerId=actor;
   if(!Array.isArray(entry.claimHistory))entry.claimHistory=[];
   entry.claimHistory.push({fromOwnerId:'',ownerId:actor,claimedAt:new Date().toISOString(),demo:true});
   cellDraft=null;renderTable();renderKpis();
-  toast('已认领为'+demoStaffNames.get(actor)+'，该达人关联合作同步生效');
+  toast('已认领为'+demoStaffNames.get(actor)+'，仅当前任务中这位达人的合作生效');
   focusWithoutScrolling(findCellPencil(id,'owner')||document.getElementById('headerFilter-owner'));
   return true;
 }
 function ownerFilterValue(row){
-  var entry=talentEntry(row);return entry&&entry.ownerId===''?'__unclaimed__':entry&&demoStaffNames.has(entry.ownerId)?entry.ownerId:'__owner_unknown__';
+  var entry=taskOwnerEntry(row);return entry&&entry.ownerId===''?'__unclaimed__':entry&&demoStaffNames.has(entry.ownerId)?entry.ownerId:'__owner_unknown__';
 }
 function ownerFilterLabel(id){
   return id==='__unclaimed__'?'未认领':id==='__owner_unknown__'?'归属待确认':(demoStaffNames.get(id)||'')+(formerStaffIds.has(id)?'（已离职）':'');
@@ -2412,8 +2444,8 @@ function ownerOptions(query,ids){
     return (!formerStaffIds.has(id)||q)&&headerContains(ownerFilterLabel(id),q);
   }).map(function(id){return {value:id,label:ownerFilterLabel(id)}});
 }
-function changeTalentOwner(row,ownerId){
-  var entry=talentEntry(row);
+function changeTaskOwner(row,ownerId){
+  var entry=taskOwnerEntry(row);
   if(ownerCellState(row)!=='enabled'||!entry||(ownerId!==''&&!activeStaff(ownerId)&&ownerId!==entry.ownerId))return false;
   entry.ownerId=ownerId;
   Object.keys(state.sel).forEach(function(id){if(batchEligibility(batchRowById(id)))delete state.sel[id]});
@@ -2447,7 +2479,7 @@ function hasPaymentApprovalHistory(row){
 function manualDeleteReason(row){
   if(!row)return '记录已不存在';
   if(!isManualRecord(row))return '仅人工新增的种草信息可删除';
-  if(talentAccessReason(row))return talentAccessReason(row);
+  if(taskAccessReason(row))return taskAccessReason(row);
   if(row.canEdit===false)return '没有删除权限';
   if(hasPaymentApprovalHistory(row))return '该记录已走过飞书打款审批，不能删除';
   if(row.canDeleteManual===false)return row.manualDeleteReason||'该记录暂不可删除';
@@ -2470,7 +2502,7 @@ function confirmDeleteRecord(){
 }
 function deleteActionState(row){
   if(!row||!isManualRecord(row)||!['staff','supervisor'].includes(tagDemoRole))return 'hidden';
-  if(talentAccessReason(row)||row.canEdit===false)return 'hidden';
+  if(taskAccessReason(row)||row.canEdit===false)return 'hidden';
   return manualDeleteReason(row)?'disabled':'enabled';
 }
 function renderRecordActions(row){
@@ -2533,7 +2565,7 @@ function cellVal(r,k,roiMean){
 /* 页面与列表顺序滚动：先到列表，再滚内容；向上到表首后交还页面。 */
 var LIST_SCROLL=null;
 function listScrollBlocked(target){
-  if(document.querySelector('.mmask.show,.drawer.show,.copy-fallback'))return true;
+  if(document.querySelector('.mmask.show,.drawer.show,.copy-fallback,#tagLibraryDialog[open]'))return true;
   return !!(target&&target.closest&&target.closest('input,textarea,select,[contenteditable="true"],.range-popover,.header-filter-panel,.colpanel,.field-rule-tooltip'));
 }
 function setListPageScroll(y){
@@ -2746,7 +2778,7 @@ function openDrawer(vid){
   var item=function(l,v){return '<div class="di"><span>'+fieldLabelHelp(l)+'</span><b class="num">'+(isEmptyField(v)?'-':v)+'</b></div>'};
   var h='<h4>基础信息</h4><div class="dgrid">'+
     item('视频 ID',fieldHTML(r.vid))+item('达人昵称',fieldHTML(r.talent))+item('星图 ID',fieldHTML(sourceFieldValue(r,'authorId')))+item('内容标签',renderFieldTags(tableFieldValue(r,'contentTag'),'content'))+item('账号标签',renderFieldTags(tableFieldValue(r,'accountTag'),'account'))+item('品牌',fieldHTML(r.brand))+item('品类',fieldHTML(tableFieldValue(r,'cat')))+item('视频发布时间',renderPublished(r))+
-    item('合作方式',renderCooperationInfo(r))+item('负责人',ownerDisplayHTML(r,tableFieldValue(r,'owner')))+item('审批状态',fieldHTML(tableFieldValue(r,'appr')))+item('数据状态',talentAccessReason(r)?'<span class="tag gray">'+infoAttr(talentAccessReason(r))+'</span>':r.locked?'<span class="tag err">已锁死</span>':'<span class="tag ok">可编辑</span>')+'</div>';
+    item('合作方式',renderCooperationInfo(r))+item('负责人',ownerDisplayHTML(r,tableFieldValue(r,'owner')))+item('审批状态',fieldHTML(tableFieldValue(r,'appr')))+item('数据状态',taskAccessReason(r)?'<span class="tag gray">'+infoAttr(taskAccessReason(r))+'</span>':r.locked?'<span class="tag err">已锁死</span>':'<span class="tag ok">可编辑</span>')+'</div>';
   h+='<h4>费用侧（元）</h4><div class="dgrid">'+
     item('星图含税价',fmt(r.star))+item('DOU+消耗',fmt(r.doujia))+item('线下打款总花费',fmt(r.offline))+item('其他团队分摊',allocationDisplay(r))+
     item('达人返点',fmt(r.rebate))+item('<b style="color:var(--o-700)">总成本</b>','<b style="color:var(--o-700)">'+fmt(r.cost)+'</b>')+'</div>';
@@ -2829,14 +2861,14 @@ var tagDemoRole='staff',tagCatalogs=new Map(),accountTagAssignments=new Map(),ta
 function tagActionState(row){
   if(!row||!marketingActor()||row.canEdit===false||row.canTag===false)return 'hidden';
   // 主管可在非本人负责的记录上进入打标弹窗；普通人员仍按负责人权限判断。
-  if(tagDemoRole!=='supervisor'&&talentAccessReason(row))return 'hidden';
+  if(tagDemoRole!=='supervisor'&&taskAccessReason(row))return 'hidden';
   return detailRowByKey(detailRowKey(row))===row?'enabled':'disabled';
 }
 function canAssignTags(row){return tagActionState(row)==='enabled'}
 function canManageTags(){return tagDemoRole==='supervisor'}
 function demoActorLabel(){return tagDemoRole==='financeBP'?'财务BP':demoStaffNames.get(demoStaffId)||'只读用户'}
 function changeTagDemoRole(value){
-  if(tagLibraryDialog.open)closeTagLibrary(false);if(document.getElementById('mmask').classList.contains('show'))closeModal();
+  if(tagLibraryDialog.open)closeTagLibrary();if(document.getElementById('mmask').classList.contains('show'))closeModal();
   closeDrawer();cellDraft=null;state.sel={};batchSelectionMode=false;
   closeHeaderFilter();demoStaffId=activeStaff(value)?value:'';
   tagDemoRole=value==='financeBP'?'financeBP':value==='supervisor'?'supervisor':demoStaffId?'staff':'readonly';
@@ -2852,14 +2884,17 @@ function assignedAccountTags(row){
   return key===undefined?sourceFieldValue(row,'accountTag'):accountTagAssignments.get(key);
 }
 function tagCatalog(row,key){
-  return Array.from(new Set(categoryValues(tableFieldValue(row,'cat')).flatMap(function(cat){return categoryTagCatalog(cat,key)})));
+  return availableTags(categoryValues(tableFieldValue(row,'cat')),key);
+}
+function availableTags(cats,key){
+  return Array.from(new Set([CATS[0],...cats].flatMap(cat=>categoryTagCatalog(cat,key))));
 }
 function categoryTagCatalog(cat,key){
   var scope=JSON.stringify([cat,key]);
   if(!tagCatalogs.has(scope)){
     var known=Object.hasOwn(EDIT_DEMO_TAGS,cat);
     var sample=!known?[]:key==='contentTag'?EDIT_DEMO_TAGS[cat]:['洗面奶','泡泡精华'].includes(cat)?['护肤分享','成分测评']:['美妆教程','彩妆测评'];
-    var used=D.filter(function(r){return tableFieldValue(r,'cat')===cat}).flatMap(function(r){return fieldTagValues(sourceFieldValue(r,key))});
+    var used=cat===CATS[0]?[]:D.filter(function(r){return tableFieldValue(r,'cat')===cat}).flatMap(function(r){return fieldTagValues(sourceFieldValue(r,key))});
     tagCatalogs.set(scope,Array.from(new Set(sample.concat(used))));
   }
   return tagCatalogs.get(scope);
@@ -2869,19 +2904,18 @@ function openTagPicker(trigger){
   if(!['accountTag','contentTag'].includes(key)||!canAssignTags(row))return;
   var original=Array.from(new Set(fieldTagValues(tableFieldValue(row,key))));
   tagDraft={row:row,key:key,cat:tableFieldValue(row,'cat'),original:original,selected:new Set(original)};
-  var title=key==='accountTag'?'账号标签':'内容标签';
+  var title=key==='accountTag'?'账号标签':'视频标签';
   modalShell('tags',title,key==='accountTag'?tableDisplayField(tableFieldValue(row,'talent')):tableDisplayField(tableFieldValue(row,'videoTitle'))||row.vid,'<div id="tagPicker"></div>','<button type="button" class="btn" onclick="closeModal()">取消</button><button type="button" class="btn primary" onclick="saveTags()">保存</button>');
   renderTagPicker();
   focusWithoutScrolling(document.querySelector('#tagPicker input, #tagPicker button, #mdl .mf .btn.primary'));
 }
 function renderTagPicker(){
   var d=tagDraft;if(!d||MODAL.type!=='tags')return;
-  var host=document.getElementById('tagPicker'),account=d.key==='accountTag',label=account?'账号标签':'内容标签';
+  var host=document.getElementById('tagPicker'),account=d.key==='accountTag',label=account?'账号标签':'视频标签';
   var options=tagCatalog(d.row,d.key),values=Array.from(new Set(options.concat(d.original.filter(function(v){return d.selected.has(v)}))));
-  var cats=categoryValues(d.cat),scopePicker=cats.length>1?'<select class="inp" id="manageTagCategory" aria-label="要维护的品类">'+cats.map(function(v){return '<option>'+infoAttr(v)+'</option>'}).join('')+'</select>':'';
-  var h='<div class="tag-picker-heading"><strong>选择'+label+'</strong>'+(canManageTags()&&cats.length?scopePicker+'<button type="button" class="btn sm" data-tag-manage aria-haspopup="dialog" aria-controls="tagLibraryDialog">管理标签库</button>':'')+'</div>';
+  var h='<div class="tag-picker-heading"><strong>选择'+label+'</strong></div>';
   h+='<p class="tag-hint">勾选或取消勾选，保存后更新'+(account?'该达人':'该视频')+'的标签。</p><div class="tag-choices tag-choices--'+(account?'account':'content')+'">';
-  values.forEach(function(v){var old=!options.includes(v);h+='<label class="tag-choice"><input type="checkbox" value="'+infoAttr(v)+'"'+(d.selected.has(v)?' checked':'')+'><span>'+infoAttr(v)+(old?'（已停用）':'')+'</span></label>'});
+  values.forEach(function(v){var old=!options.includes(v);h+='<label class="tag-choice"><input type="checkbox" value="'+infoAttr(v)+'"'+(d.selected.has(v)?' checked':'')+'><span>'+infoAttr(v)+(old?'（历史标签）':'')+'</span></label>'});
   h+='</div>'+(!values.length?'<p class="tag-empty">当前品类暂无可选'+label+'。</p>':'');
   host.innerHTML=h;
 }
@@ -2908,65 +2942,68 @@ function saveTags(){
   focusWithoutScrolling(trigger||document.querySelector('#dt th[data-col="'+(d.key==='accountTag'?'talent':'vid')+'"] button'));
   toast('标签已保存');
 }
-var tagLibraryDialog=document.getElementById('tagLibraryDialog'),libraryDraft=null,libraryScope=null;
-function openTagLibrary(row,key){
+var tagLibraryDialog=document.getElementById('tagLibraryDialog'),libraryScope=null;
+function openTagLibrary(){
   if(!canManageTags()||tagLibraryDialog.open)return;
-  if(!row){if(!tagDraft||MODAL.type!=='tags')return;row=tagDraft.row;key=tagDraft.key}
-  if(!['accountTag','contentTag'].includes(key)||!row.cat||(key==='contentTag'&&isUnpublishedTask(row)))return;
-  var cats=categoryValues(tableFieldValue(row,'cat')),picker=document.getElementById('manageTagCategory'),cat=cats.length===1?cats[0]:picker&&picker.value;
-  if(!cats.includes(cat))return;
-  libraryScope={cat:cat,key:key};
-  libraryDraft=categoryTagCatalog(cat,key).slice();
-  document.getElementById('tagLibraryTitle').textContent=key==='accountTag'?'管理账号标签库':'管理内容标签库';
-  document.getElementById('tagLibraryScope').textContent=cat;
+  closeHeaderFilter();closeDatePicker();document.getElementById('colPanel').classList.add('hidden');syncColumnConfigTrigger();
+  var picker=document.getElementById('tagLibCategory');
+  picker.value=CATS.includes(state.cat)?state.cat:CATS[0];
+  picker.nextElementSibling.innerHTML=CATS.map((cat,i)=>'<div class="re-single-option" id="tagCatOpt-'+i+'" role="option" aria-selected="false" data-pick-value="'+infoAttr(cat)+'"><span>'+infoAttr(cat)+'</span></div>').join('');
+  syncRowSingle(picker);
+  libraryScope={cat:picker.value,key:'accountTag'};
+  resetLibraryInput();renderTagLibrary();tagLibraryDialog.showModal();focusWithoutScrolling(picker);
+}
+function resetLibraryInput(){
   document.getElementById('tagNewName').value='';document.getElementById('tagError').textContent='';
-  renderTagLibrary();tagLibraryDialog.showModal();focusWithoutScrolling(document.getElementById('tagNewName'));
 }
 function renderTagLibrary(){
-  var list=document.getElementById('tagLibraryList');
-  list.innerHTML=libraryDraft.length?libraryDraft.map(function(v){return '<div><span>'+infoAttr(v)+'</span><button type="button" data-tag-delete="'+infoAttr(v)+'" aria-label="从标签库删除'+infoAttr(v)+'">删除</button></div>'}).join(''):'<p class="tag-empty">暂无标签</p>';
+  var s=libraryScope,scopes=s.cat===CATS[0]?CATS:[CATS[0],s.cat];
+  var rows=scopes.flatMap(cat=>categoryTagCatalog(cat,s.key).map(name=>({cat,name})));
+  tagLibraryDialog.querySelectorAll('[data-lib-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.libKey===s.key)));
+  document.getElementById('tagLibraryList').innerHTML=rows.length?rows.map(({cat,name})=>'<tr><td>'+infoAttr(cat)+'</td><td>'+infoAttr(name)+'</td><td><button type="button" data-tag-scope="'+infoAttr(cat)+'" data-tag-delete="'+infoAttr(name)+'" aria-label="删除'+infoAttr(cat)+'标签：'+infoAttr(name)+'">删除</button></td></tr>').join(''):'<tr><td colspan="3" class="tag-empty">暂无'+(s.key==='accountTag'?'账号标签':'视频标签')+'</td></tr>';
 }
-function closeTagLibrary(save){
+function closeTagLibrary(){
   if(!tagLibraryDialog.open)return;
-  if(save&&canManageTags()&&libraryScope&&libraryDraft){
-    tagCatalogs.set(JSON.stringify([libraryScope.cat,libraryScope.key]),libraryDraft.slice());
-    if(tagDraft)tagDraft.selected.forEach(function(v){if(!tagCatalog(tagDraft.row,tagDraft.key).includes(v)&&!tagDraft.original.includes(v))tagDraft.selected.delete(v)});
-  }
-  libraryDraft=null;libraryScope=null;tagLibraryDialog.close();
-  if(tagDraft&&MODAL.type==='tags'){
-    renderTagPicker();focusWithoutScrolling(document.querySelector('#tagPicker [data-tag-manage], #tagPicker input, #mdl .mf .btn.primary'));
-  }
+  closeRowPickers(false);tagLibraryDialog.close();libraryScope=null;focusWithoutScrolling(document.getElementById('tagLibraryTrigger'));
 }
-tagLibraryDialog.addEventListener('keydown',function(e){
-  // 不让父窗的 Esc 和 Tab 处理器干扰此弹窗。
-  e.stopPropagation();
-  if(e.key==='Escape'){e.preventDefault();closeTagLibrary(false)}
+tagLibraryDialog.addEventListener('keydown',function(e){e.stopPropagation()});
+tagLibraryDialog.addEventListener('cancel',function(e){e.preventDefault();closeTagLibrary()});
+document.getElementById('tagLibCategory').addEventListener('change',function(){
+  if(!tagLibraryDialog.open||!canManageTags()||!CATS.includes(this.value))return;
+  libraryScope.cat=this.value;syncRowSingle(this);document.getElementById('tagError').textContent='';renderTagLibrary();tagLibraryDialog.querySelector('.tag-lib-scroll').scrollTop=0;
 });
-tagLibraryDialog.addEventListener('cancel',function(e){e.preventDefault();closeTagLibrary(false)});
 tagLibraryDialog.addEventListener('click',function(e){
   if(e.target===tagLibraryDialog){
     var r=tagLibraryDialog.getBoundingClientRect();
-    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeTagLibrary(false);
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeTagLibrary();
     return;
   }
-  if(e.target.closest('[data-library-close]')){closeTagLibrary(false);return}
-  if(e.target.closest('[data-library-save]')){closeTagLibrary(true);return}
+  if(e.target.closest('[data-library-close]')){closeTagLibrary();return}
+  if(!tagLibraryDialog.open||!canManageTags())return;
+  var tab=e.target.closest('[data-lib-key]'),s=libraryScope;
+  if(tab){if(tab.dataset.libKey!==s.key){s.key=tab.dataset.libKey;resetLibraryInput();renderTagLibrary()}return}
   var del=e.target.closest('[data-tag-delete]');
-  if(!del||!libraryDraft||!canManageTags())return;
-  libraryDraft=libraryDraft.filter(function(v){return v!==del.dataset.tagDelete});renderTagLibrary();focusWithoutScrolling(document.getElementById('tagNewName'));
+  if(!del)return;
+  var cat=del.dataset.tagScope;if(!CATS.includes(cat)||(s.cat!==CATS[0]&&cat!==s.cat&&cat!==CATS[0]))return;
+  var tags=categoryTagCatalog(cat,s.key),i=Array.from(document.querySelectorAll('#tagLibraryList [data-tag-delete]')).indexOf(del);
+  if(i<0||!tags.includes(del.dataset.tagDelete))return;
+  tagCatalogs.set(JSON.stringify([cat,s.key]),tags.filter(v=>v!==del.dataset.tagDelete));document.getElementById('tagError').textContent='';renderTagLibrary();
+  var buttons=tagLibraryDialog.querySelectorAll('[data-tag-delete]');focusWithoutScrolling(buttons[Math.min(i,buttons.length-1)]||document.getElementById('tagNewName'));
 });
 document.getElementById('tagCreateForm').addEventListener('submit',function(e){
-  e.preventDefault();if(!tagLibraryDialog.open||!libraryDraft||!canManageTags())return;
-  var input=document.getElementById('tagNewName'),error=document.getElementById('tagError'),name=input.value.trim();
-  if(isEmptyField(name)||name.includes('、')||libraryDraft.includes(name)){
+  e.preventDefault();if(!tagLibraryDialog.open||!canManageTags())return;
+  var s=libraryScope,tags=categoryTagCatalog(s.cat,s.key),input=document.getElementById('tagNewName'),error=document.getElementById('tagError'),name=input.value.trim();
+  if(isEmptyField(name)||name.includes('、')||tags.includes(name)){
     error.textContent=isEmptyField(name)?'请输入有效的标签名称':name.includes('、')?'请每次新增一个标签':'该标签已存在';input.focus();return;
   }
-  libraryDraft.push(name);renderTagLibrary();error.textContent='';input.value='';input.focus();
+  // 冻结本类型原有品类样例，避免通用标签打到记录后被误当成本品类的初始候选。
+  if(s.cat===CATS[0])CATS.slice(1).forEach(cat=>categoryTagCatalog(cat,s.key));
+  tagCatalogs.set(JSON.stringify([s.cat,s.key]),tags.concat(name));resetLibraryInput();renderTagLibrary();
+  var added=Array.from(document.querySelectorAll('#tagLibraryList [data-tag-delete]')).find(b=>b.dataset.tagScope===s.cat&&b.dataset.tagDelete===name);
+  if(added)added.scrollIntoView({block:'nearest'});focusWithoutScrolling(input);
 });
 document.addEventListener('click',function(e){
-  var trigger=e.target.closest('[data-tag-row]');if(trigger){openTagPicker(trigger);return}
-  var library=e.target.closest('[data-library-row]');if(library){var row=detailRowByKey(library.dataset.libraryRow);if(row)openTagLibrary(row,library.dataset.libraryKey);return}
-  if(e.target.closest('#tagPicker [data-tag-manage]'))openTagLibrary();
+  var trigger=e.target.closest('[data-tag-row]');if(trigger)openTagPicker(trigger);
 });
 document.addEventListener('change',function(e){
   if(!tagDraft||!canAssignTags(tagDraft.row)||!e.target.matches('#tagPicker .tag-choice input'))return;
@@ -2992,14 +3029,14 @@ function classificationOptions(key,row){return key==='brand'?BRANDS:BRAND_CATEGO
 var CELL_PENCIL='<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.2 4.4 3.4 3.4M3.4 16.6l3.9-.8 9-9a1.6 1.6 0 0 0 0-2.3l-1.8-1.8a1.6 1.6 0 0 0-2.3 0l-9 9-.8 3.9Z" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function ownerCellState(row){
   if(!row||!marketingActor()||row.canEdit===false||row.canAssignOwner===false)return 'hidden';
-  var entry=talentEntry(row);
+  var entry=taskOwnerEntry(row);
   if(tagDemoRole!=='supervisor'&&(!entry||entry.ownerId!==demoStaffId))return 'hidden';
   return entry&&(entry.ownerId===''||demoStaffNames.has(entry.ownerId))&&detailRowByKey(detailRowKey(row))===row?'enabled':'disabled';
 }
 function editableCellState(row,key){
   if(!row||!['staff','supervisor'].includes(tagDemoRole))return 'hidden';
   if(key==='owner')return ownerCellState(row);
-  if(talentAccessReason(row)||row.canEdit===false)return 'hidden';
+  if(taskAccessReason(row)||row.canEdit===false)return 'hidden';
   if(isClassification(key))return detailRowByKey(detailRowKey(row))===row?'enabled':'disabled';
   return row.locked?'disabled':'enabled';
 }
@@ -3019,7 +3056,7 @@ function rowEditAction(row){
 }
 function rowEditValues(r){
   var str=k=>{var v=tableFieldValue(r,k);return v==null?'':String(v)},tags=k=>fieldTagValues(tableFieldValue(r,k)).sort();
-  return {brand:str('brand'),cat:categoryValues(str('cat')),owner:(talentEntry(r)||{}).ownerId||'',share:str('share'),team:allocationTeam(r),rebate:str('rebate'),accountTag:tags('accountTag'),contentTag:tags('contentTag'),
+  return {brand:str('brand'),cat:categoryValues(str('cat')),owner:(taskOwnerEntry(r)||{}).ownerId||'',share:str('share'),team:allocationTeam(r),rebate:str('rebate'),accountTag:tags('accountTag'),contentTag:tags('contentTag'),
     amount:str('offlineAmount'),method:str('payType'),...normalizePaymentRecipient(r.paymentRecipient||{})};
 }
 function rowEditFieldState(key){
@@ -3084,7 +3121,7 @@ function rowPickerSummary(k){
   return values.length?values.slice(0,2).map(v=>'<span class="tag '+tone+'">'+infoAttr(v)+'</span>').join('')+(values.length>2?'<span class="tag gray">+'+(values.length-2)+'</span>':''):'<span class="offline-category-placeholder">请选择'+RE_MULTI[k]+'</span>';
 }
 function rowChoices(k){
-  var d=ROW_EDIT,v=d.v,s=d.rights[k],choices=k==='cat'?(BRAND_CATEGORIES[v.brand]||CATS.slice(1)):Array.from(new Set(v.cat.flatMap(c=>categoryTagCatalog(c,k))));
+  var d=ROW_EDIT,v=d.v,s=d.rights[k],choices=k==='cat'?(BRAND_CATEGORIES[v.brand]||CATS.slice(1)):availableTags(v.cat,k);
   var offered=Array.from(new Set(choices.concat(v[k]))),label=RE_MULTI[k],id='re-'+k;
   return rowFrame(k,label,'<div class="offline-category-picker re-picker"><button type="button" class="inp offline-category-toggle" id="'+id+'" data-re-picker="'+k+'" aria-expanded="false" aria-controls="'+id+'-menu" aria-describedby="'+id+'-error" title="'+infoAttr(v[k].join('、')||'请选择'+label)+'"'+(s==='enabled'?'':' disabled')+'><span class="offline-category-summary">'+rowPickerSummary(k)+'</span></button>'+
     '<div class="offline-category-menu" id="'+id+'-menu" hidden><input class="inp header-option-search" type="search" autocomplete="off" placeholder="搜索'+label+'" aria-label="搜索'+label+'"><div class="header-options" role="group" aria-label="'+label+'选项">'+offered.map(x=>'<label class="header-option"><input type="checkbox" data-re-multi="'+k+'" value="'+infoAttr(x)+'"'+(v[k].includes(x)?' checked':'')+'><span>'+infoAttr(x)+'</span></label>').join('')+
@@ -3096,14 +3133,14 @@ function rowFilterOptions(search){
   list.querySelector('.empty-option').hidden=match;list.scrollTop=0;
 }
 function closeRowPickers(restore){
-  var b=document.querySelector('#rowEditForm [data-re-picker][aria-expanded=true]');if(!b)return;
+  var b=document.querySelector('#rowEditForm [data-re-picker][aria-expanded=true], #tagLibCategory[aria-expanded=true]');if(!b)return;
   b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true;b.removeAttribute('aria-activedescendant');if(restore)focusWithoutScrolling(b);
 }
 function openRowPicker(b){
   if(b.disabled)return;closeRowPickers(false);var menu=b.nextElementSibling;
   menu.hidden=false;b.setAttribute('aria-expanded','true');positionChoiceMenu(menu);
   if(b.hasAttribute('data-re-single')){
-    var option=menu.querySelector('[aria-selected=true]')||menu.firstElementChild;focusWithoutScrolling(b);rowSingleActive(b,option,false);
+    var option=menu.querySelector('[aria-selected=true]')||menu.firstElementChild;focusWithoutScrolling(b);rowSingleActive(b,option,false);if(option)option.scrollIntoView({block:'nearest'});
   }else{var search=menu.querySelector('[type=search]');search.value='';rowFilterOptions(search);focusWithoutScrolling(search)}
 }
 function rowControlHandlers(form){
@@ -3128,8 +3165,10 @@ function rowControlHandlers(form){
   });
 }
 document.addEventListener('pointerdown',function(e){
-  var open=document.querySelector('#rowEditForm [data-re-picker][aria-expanded=true]');if(open&&!open.parentElement.contains(e.target))closeRowPickers(false);
+  var open=document.querySelector('#rowEditForm [data-re-picker][aria-expanded=true], #tagLibCategory[aria-expanded=true]');if(open&&!open.parentElement.contains(e.target))closeRowPickers(false);
 });
+rowControlHandlers(document.getElementById('tagCreateForm'));
+tagLibraryDialog.querySelector('.mb').addEventListener('scroll',function(){positionChoiceMenu(document.getElementById('tagLibMenu'))});
 function rowFieldFeedback(k,msg){
   var input=document.getElementById('re-'+k),err=document.getElementById('re-'+k+'-error');
   if(!input||!err)return;
@@ -3206,7 +3245,7 @@ function rowEditInput(e){
     if(k==='cat')for(var tag of ['accountTag','contentTag']){
       var wrap=document.getElementById('re-wrap-'+tag);
       if(wrap){
-        var allowed=d.v.cat.flatMap(c=>categoryTagCatalog(c,tag));
+        var allowed=availableTags(d.v.cat,tag);
         d.v[tag]=d.v[tag].filter(x=>allowed.includes(x)||d.base[tag].includes(x));
         wrap.outerHTML=rowChoices(tag);
       }
@@ -3243,7 +3282,7 @@ function saveRowEdit(){
   }
   for(var k of ['accountTag','contentTag'])if(dirty(k)){
     if(!eq(current.cat,d.base.cat))return fail('记录品类已更新，请重新打开。');
-    var allowed=v.cat.flatMap(c=>categoryTagCatalog(c,k));
+    var allowed=availableTags(v.cat,k);
     if(v[k].some(x=>!allowed.includes(x)&&!d.base[k].includes(x)))return fail('请选择当前品类已有的标签。',k);
   }
   if(dirty('owner')&&v.owner!==''&&!activeStaff(v.owner))return fail('请选择在职负责人。','owner');
@@ -3270,7 +3309,7 @@ function saveRowEdit(){
     syncEditedPaymentDrafts(r,prior);
   }
   if(dirty('payment')||dirty('share')||dirty('rebate'))recalcDetailCost(r);
-  if(dirty('owner'))changeTalentOwner(r,v.owner);
+  if(dirty('owner'))changeTaskOwner(r,v.owner);
   var id=d.id;closeModal();renderCats();renderChips();renderKpis();renderTable();
   focusWithoutScrolling(Array.from(document.querySelectorAll('#dt [data-row-editor]')).find(b=>b.dataset.rowEditor===id)||document.getElementById('headerFilter-owner'));
   toast(changes.size?'明细已保存':'没有需要保存的修改');return true;
@@ -3279,7 +3318,7 @@ function saveRowEdit(){
 function cellValueOnly(display,extra){return '<span class="cell-value-edit '+(extra||'')+'"><span class="cell-value">'+display+'</span></span>'}
 function editableCell(row,key,value){
   var label=CELL_LABELS[key],attrs=' data-edit-row="'+infoAttr(detailRowKey(row))+'" data-edit-key="'+key+'"';
-  var claim=key==='owner'&&canClaimTalent(row)?'<span class="owner-claim-slot"><button type="button" class="btn text owner-claim" data-claim-row="'+infoAttr(detailRowKey(row))+'" aria-label="认领'+infoAttr(row.talent)+'" title="认领后由你负责该达人的合作">认领</button></span>':'';
+  var claim=key==='owner'&&canClaimTalent(row)?'<span class="owner-claim-slot"><button type="button" class="btn text owner-claim" data-claim-row="'+infoAttr(detailRowKey(row))+'" aria-label="认领'+infoAttr(row.talent)+'的当前任务" title="仅认领当前任务中这位达人的合作记录">认领</button></span>':'';
   if(claim&&(tagDemoRole!=='supervisor'||ownerCellState(row)==='hidden'))return claim;
   var opState=editableCellState(row,key),display=key==='owner'?ownerDisplayHTML(row,value):key==='brand'?(isEmptyField(value)?'':infoAttr(value)):key==='cat'?renderCategoryTag(value):renderTableMoney(value,key);
   if(key==='share')display=allocationDisplay(row);
@@ -3297,7 +3336,7 @@ function editableCell(row,key,value){
       '<input'+controlAttrs+' type="text" inputmode="decimal" autocomplete="off" placeholder="'+(key==='rebate'?'可留空；没有费用填0':'')+'" aria-describedby="cellEditError" aria-invalid="'+!!d.error+'" value="'+infoAttr(d.value)+'">';
     return '<form class="cell-editor"'+attrs+'>'+control+'<span class="cell-edit-error" id="cellEditError" role="alert">'+infoAttr(d.error)+'</span><div class="cell-edit-buttons"><button type="submit" class="btn primary">保存</button><button type="button" class="btn" data-cell-cancel>取消</button></div></form>';
   }
-  var reason=opState==='disabled'?(key==='owner'||isClassification(key)?'达人归属或任务标识待核实':'当前记录已锁定'):'';
+  var reason=opState==='disabled'?(key==='owner'||isClassification(key)?'任务归属或任务标识待核实':'当前记录已锁定'):'';
   return cellEditDisplay(row,key,label,claim||display,reason,key==='cat');
 }
 function cellEditDisplay(row,key,label,display,reason,dialog,hidden){
@@ -3315,7 +3354,7 @@ function beginCellEdit(button){
   if(key==='cat'){openCategoryEditor(row,button);return}
   closeHeaderFilter();
   if(key==='offlineAmount'){openSinglePayment(paymentRowKey(row));return}
-  var value=tableFieldValue(row,key),amount=key==='owner'?null:dataNumber(value),raw=key==='owner'?((talentEntry(row)||{}).ownerId||''):isClassification(key)?infoText(value):amount===null?'':amount.toFixed(2);
+  var value=tableFieldValue(row,key),amount=key==='owner'?null:dataNumber(value),raw=key==='owner'?((taskOwnerEntry(row)||{}).ownerId||''):isClassification(key)?infoText(value):amount===null?'':amount.toFixed(2);
   cellDraft={id:detailRowKey(row),key:key,value:raw,original:raw,error:''};
   if(key==='share')cellDraft.team=cellDraft.originalTeam=allocationTeam(row);
   button.closest('td').innerHTML=editableCell(row,key,value);
@@ -3366,7 +3405,7 @@ function recalcDetailCost(row){
 function saveCellEdit(form){
   var d=cellDraft;if(!d||form.dataset.editRow!==d.id||form.dataset.editKey!==d.key)return;
   var row=detailRowByKey(d.id);
-  if(editableCellState(row,d.key)!=='enabled'||(d.key==='owner'&&talentEntry(row).ownerId!==d.original)){cellDraft=null;renderTable();toast(row?'当前记录不可编辑':'记录已不存在');return}
+  if(editableCellState(row,d.key)!=='enabled'||(d.key==='owner'&&taskOwnerEntry(row).ownerId!==d.original)){cellDraft=null;renderTable();toast(row?'当前记录不可编辑':'记录已不存在');return}
   var input=form.querySelector('#cellEditInput'),raw=input.value.trim(),next=raw||null;
   if(d.key==='share'){
     var team=input.value,amount=form.querySelector('#allocationAmount'),cents=team==='不分摊'?0:centsFromInput(amount.value);
@@ -3386,7 +3425,7 @@ function saveCellEdit(form){
     if(raw&&cents===null){d.error='请输入非负金额，最多两位小数，上限 999999999.99 元。';form.querySelector('.cell-edit-error').textContent=d.error;input.setAttribute('aria-invalid','true');input.focus();return}
     next=raw?cents/100:null;
     if(next!==dataNumber(tableFieldValue(row,d.key))){row[d.key]=next;recalcDetailCost(row)}
-  }else if(!raw||demoStaffNames.has(raw)){if(!changeTalentOwner(row,raw)){toast('无法确认达人账号，暂不能修改负责人');return}}
+  }else if(!raw||demoStaffNames.has(raw)){if(!changeTaskOwner(row,raw)){toast('无法确认当前任务，暂不能修改负责人');return}}
   else{toast('请选择名单中的负责人');input.focus();return}
   cellDraft=null;renderKpis();renderTable();
   finishCellSave(d.id,d.key,row);
@@ -3425,7 +3464,7 @@ function openModal(type,vid){
   if(type==='add')return openOfflineModal();
   if(type==='import')return openImportModal();
 }
-function closeModal(){if(MODAL.type==='rowEdit'){ROW_EDIT=null;document.getElementById('mdl').innerHTML='';MODAL.type=''}if(tagLibraryDialog&&tagLibraryDialog.open)closeTagLibrary(false);if(MODAL.type==='tags'){tagDraft=null;MODAL={type:'',vid:''}}if(MODAL.type==='offline')cancelOfflineVideoParse();pendingDeleteVideo='';closeFieldRule();if(typeof BATCH!=='undefined'&&MODAL.type==='batch'){BATCH=null;document.getElementById('mdl').innerHTML='';MODAL.type='';}document.getElementById('mmask').classList.remove('show');document.body.style.overflow='';if(typeof IMPORT!=='undefined')IMPORT.version++;if(lastModalFocus&&lastModalFocus.isConnected)lastModalFocus.focus();lastModalFocus=null;}
+function closeModal(){if(MODAL.type==='rowEdit'){ROW_EDIT=null;document.getElementById('mdl').innerHTML='';MODAL.type=''}if(tagLibraryDialog&&tagLibraryDialog.open)closeTagLibrary();if(MODAL.type==='tags'){tagDraft=null;MODAL={type:'',vid:''}}if(MODAL.type==='offline')cancelOfflineVideoParse();pendingDeleteVideo='';closeFieldRule();if(typeof BATCH!=='undefined'&&MODAL.type==='batch'){BATCH=null;document.getElementById('mdl').innerHTML='';MODAL.type='';}document.getElementById('mmask').classList.remove('show');document.body.style.overflow='';if(typeof IMPORT!=='undefined')IMPORT.version++;if(lastModalFocus&&lastModalFocus.isConnected)lastModalFocus.focus();lastModalFocus=null;}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();closeDrawer()}});
 
 /* 日期与线下合作交互：仅维护本地设计稿状态，不发起付款或线上审批。 */
@@ -3466,8 +3505,9 @@ var demoTaskProfiles={
   '7300000000000001107':['demo_creator_02','7654689321742605831',[],null],
   '7300000000000001115':['demo_creator_04','7654926801537842963',[],3200]
 };
-demoStarTasks.forEach(function(r){
+demoStarTasks.forEach(function(r,index){
   r.sourceAccount=r.brand==='BABI'?'星图演示主账号':'星图演示二号';var p=demoTaskProfiles[r.taskId];r.douyinHandle=p[0];r.authorId=p[1];r.accountTag=p[2];r.star=p[3];r.talentAvatar=USER_TALENT_AVATAR;
+  registerTaskOwner(r,['staff','staff-former','staff-liu',''][index]);
 });
 var unpublishedBlankFields=new Set(['pub','vid','videoTitle','videoUrl','videoCover','contentTag','doujia','search','win','qcLive','qcCart','qc','afterSearchUv','a3IncrCntAll','exposureCount','gmv','roi']);
 function unpublishedView(){return !dateRange.start&&!dateRange.end}
@@ -3761,7 +3801,7 @@ function positionChoiceMenu(menu){
 }
 function positionOfflineCategoryMenu(){positionChoiceMenu(document.getElementById('off-category-menu'))}
 function positionOpenChoiceMenu(){
-  positionOfflineCategoryMenu();
+  positionOfflineCategoryMenu();positionChoiceMenu(document.getElementById('tagLibMenu'));
   positionChoiceMenu(document.querySelector('#rowEditForm .offline-category-menu:not([hidden])'));
 }
 function initOfflineCategoryPicker(){
@@ -3928,7 +3968,7 @@ function saveOfflineCooperation(){
   row.brandResolution=offlineClassificationSource('brand');row.categoryResolution=offlineClassificationSource('category');
   row.titleTagClassification={brands:OFFLINE_PARSE.matches.brands.slice(),categories:OFFLINE_PARSE.matches.categories.slice()};
   row.dataSource=result.demo?'V2.1链接新增（演示）':'V2.1链接新增';
-  D.unshift(row);var visible=filtered().some(function(r){return r===row});closeModal();updateFilteredView();
+  registerTaskOwner(row,'');D.unshift(row);var visible=filtered().some(function(r){return r===row});closeModal();updateFilteredView();
   toast(visible?'已添加到当前演示列表，刷新后不保留':'已添加到演示列表；记录不在当前筛选范围内，刷新后不保留');return true;
 }
 
@@ -4066,7 +4106,7 @@ function commitImport(){
     row.talentAvatar=talent.avatar||'';row.douyinHandle=talent.handle;row.douyinId=talent.douyinId;row.douyinHomeUrl=talent.homeUrl;
     row.videoParseSource=result.demo?'本地演示解析':'视频解析服务';row.dataSource=result.demo?'V2.1链接批量导入（演示）':'V2.1链接批量导入';
     row.brandResolution='import';row.categoryResolution='import';
-    D.push(row);existing.add(item.videoId);added++;
+    registerTaskOwner(row,'');D.push(row);existing.add(item.videoId);added++;
   });
   IMPORT.rows=[];document.getElementById('importStart').disabled=true;document.getElementById('importStart').textContent='已导入';
   var status=document.getElementById('importStatus');status.className=added?'import-state success':'import-state error';status.textContent='已导入 '+added+' 条到当前演示列表'+(duplicates?'，跳过 '+duplicates+' 条重复记录':'')+(denied.length?'；未导入：'+denied.join('；'):'')+'。仅本地预览生效，刷新后不保留。';
@@ -4102,7 +4142,7 @@ function paymentRowByKey(id){
 }
 // 只读角色不能送审；营销人员可代送审，独立保存费用另验维护权限。
 function paymentMaintenanceReason(r){
-  return !r?'记录已不存在':talentAccessReason(r)||(r.canEdit===false||r.canEditPayment===false?'没有维护付款信息的权限':'');
+  return !r?'记录已不存在':taskAccessReason(r)||(r.canEdit===false||r.canEditPayment===false?'没有维护付款信息的权限':'');
 }
 function paymentActionState(row){
   if(paymentMaintenanceReason(row))return 'hidden';
@@ -4941,14 +4981,16 @@ function noticeCutoff(k,day){return day+' '+(noticeHistory.get(noticeKey(k,day))
 function noticeGroups(kind,day,includeComplete){
   var groups=new Map(),monthly=kind==='expenses',cutoff=noticeCutoff(kind,day);
   (monthly?D:D.concat(demoStarTasks.filter(isUnpublishedTask))).forEach(function(r){
-    var e=talentEntry(r),pub=normalizeDateText(r.pub),created=normalizeDateText(r.taskCreatedAt||r.created);
-    if(!e)return;
+    var e=taskOwnerEntry(r),pub=normalizeDateText(r.pub),created=normalizeDateText(r.taskCreatedAt||r.created);
+    if(!e||!detailRowKey(r))return;
     if(monthly){
       if(!demoStaffId||e.ownerId!==demoStaffId||!pub||pub.slice(0,7)!==day.slice(0,7)||pub>cutoff)return;
       if(!includeComplete&&!['offlineAmount','share','rebate'].some(function(k){return isEmptyField(sourceFieldValue(r,k))}))return;
     }else if(e.ownerId!==''||(created?created>cutoff:!pub||pub>cutoff))return;
-    if(!groups.has(e))groups.set(e,[]);
-    groups.get(e).push(r);
+    // 先按任务核验负责人，再按稳定账号汇总人数，不能借同达人另一任务的归属。
+    var groupKey=accountKeys(r)[0]||cooperationTalentId(r)||detailRowKey(r);
+    if(!groups.has(groupKey))groups.set(groupKey,[]);
+    groups.get(groupKey).push(r);
   });return groups;
 }
 function noticeClaimRow(r,cutoff){
@@ -5029,7 +5071,7 @@ function noticeLanding(kind,day){
   });
   if(!monthly)body=noticeTable(kind,lines,kind==='claim'?actions:null);
   noticeDialog(noticeTemplates[kind].landingTitle,(monthly?day.slice(0,7)+' · 本人负责':'全部日期 · 当前可见范围')+' · '+groups.size+' 个达人',
-    (monthly?'<p class="bot-note">仅列出本次提醒范围内、目前仍有任一项费用未填写的视频；没有费用请填0，结算后仍留空不补0，统计按0参与。</p>':'')+(body||'<p class="bot-empty">'+(monthly?'当前没有待补填的视频。':'当前没有未认领的达人。')+'</p>'),
+    (monthly?'<p class="bot-note">仅列出本次提醒范围内、目前仍有任一项费用未填写的视频；没有费用请填0，结算后仍留空不补0，统计按0参与。</p>':'')+(body||'<p class="bot-empty">'+(monthly?'当前没有待补填的视频。':'当前没有未认领的任务。')+'</p>'),
     '<button class="btn" onclick="noticePreview()">返回通知预览</button><button class="btn" onclick="noticeInbox()">通知设置</button><button class="btn" onclick="closeModal()">关闭</button>');
 }
 document.addEventListener('click',function(event){
@@ -5053,14 +5095,14 @@ function seedComparisonExamples(){
     var r=mk(vid,person.talent,v[6],v[2],'星图指派',star,0,null,0,0,win,'未提交',person.owner);
     ['authorId','douyinId','douyinHandle','talentAvatar','accountTag','douyinHomeUrl','xingtuHomeUrl','sourceAccount'].forEach(k=>r[k]=person[k]);
     Object.assign(r,{taskId:task,taskCreatedAt:dayOffset(v[2].slice(0,10),-7)+' 10:00',brand:v[5],videoTitle:v[3],contentTag:v[4],videoCover:USER_VIDEO_COVER,dataSource:'环比演示样例',approvalHistory:[]});
-    D.push(r);
+    registerTaskOwner(r,vid==='DEMO-QC-0901'?'staff':'staff-liu');D.push(r);
   });
 }
 function seedNoticeExamples(){
   // 本月两位负责人相同的达人：一位有两条缺项视频，另一位三项均已填0。
   [4,12,15].forEach(function(n){
     var person=n===15?D[5]:D[0],vid='DEMO-NOV-'+n,row=createOfflineRow({videoId:vid,talent:person.talent,category:person.cat,published:'2026-11-'+padDate(n)+' 10:00:00',title:n===4?'秋冬气垫实测 · 上妆篇':'秋冬气垫实测 · 持妆篇',brand:person.brand},null,null,person);
-    row.taskCreatedAt='2026-11-'+padDate(n)+' 08:00';if(n===4||n===15){row.share=0;row.shareTeam='不分摊'}if(n===15){row.offlineAmount=0;row.rebate=0;row.offline=0;row.cost=0}row.taskId='DEMO-NOV-TASK-'+n;row.douyinId=person.douyinId;row.douyinHandle=person.douyinHandle;D.push(row);
+    row.taskCreatedAt='2026-11-'+padDate(n)+' 08:00';if(n===4||n===15){row.share=0;row.shareTeam='不分摊'}if(n===15){row.offlineAmount=0;row.rebate=0;row.offline=0;row.cost=0}row.taskId='DEMO-NOV-TASK-'+n;row.douyinId=person.douyinId;row.douyinHandle=person.douyinHandle;registerTaskOwner(row,'staff');D.push(row);
   });
 }
 
@@ -5075,6 +5117,7 @@ function seedNoticeExamples(){
     el.addEventListener('click',function(){toast('该模块不在本次 V2 设计范围内')});
   });
   seedApprovalSnapshots();seedComparisonExamples();seedNoticeExamples();
+  registerTaskOwner({taskId:'7300000000000000801',authorId:D[2].authorId},'staff-former');
   renderCats();renderChips();renderKpis();renderColPanel();renderTable();
   var p=pageFromHash();
   setPage(p);initListViewport();
