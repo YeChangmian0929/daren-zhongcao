@@ -56,7 +56,10 @@ a{color:inherit;text-decoration:none}
 
 .row-text-action{color:var(--o-600);font-size:12px;margin-right:9px;white-space:nowrap}
 .row-text-action:hover{text-decoration:underline}
-.row-text-action.danger{color:var(--err-ink)}
+.delete-icon{display:inline-grid;place-items:center;vertical-align:middle;flex:none;width:28px;height:28px;padding:0;border:0;border-radius:5px;color:var(--err-ink);background:transparent}
+.delete-icon:hover:not(:disabled){background:var(--err-soft)}
+.delete-icon:focus-visible{outline:2px solid var(--err-ink);outline-offset:1px;background:var(--err-soft)}
+.delete-icon:disabled{color:var(--n-400);cursor:not-allowed}
 .row-text-action:disabled{color:var(--n-400);cursor:not-allowed;text-decoration:none}
 .row-text-action:focus-visible{outline:2px solid var(--o-300);outline-offset:2px}
 .btn.danger{background:var(--err);border-color:var(--err);color:white}
@@ -1021,7 +1024,8 @@ body:has(#tagLibraryDialog[open]){overflow:hidden}
 .tag-lib-table th:first-child{width:27%}
 .tag-lib-table th:last-child{width:62px}
 .tag-lib-table .tag-empty{text-align:center;padding:16px}
-.tag-lib-table button{color:var(--red,#b3433c);font-size:13px}
+.tag-lib-table th:last-child,.tag-lib-table td:has(.delete-icon){text-align:center}
+.tag-lib-table td:has(.delete-icon){padding-block:3px}
 #tagLibraryDialog .tag-hint{margin:8px 0 0}
 @media(max-width:740px){.specbar .tag-demo-role>span,.specbar:has(.tag-demo-role)>span:nth-child(3){display:none}.specbar:has(.tag-demo-role){gap:4px;padding:0 6px}.specbar:has(.tag-demo-role) .badge-lite{display:none}}
 
@@ -2505,11 +2509,12 @@ function deleteActionState(row){
   if(taskAccessReason(row)||row.canEdit===false)return 'hidden';
   return manualDeleteReason(row)?'disabled':'enabled';
 }
+var DELETE_ICON='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 6.5h17M9 6.5V4.8c0-.7.5-1.3 1.2-1.3h3.6c.7 0 1.2.6 1.2 1.3v1.7M6 6.5l.9 12.8c.1.7.7 1.2 1.4 1.2h7.4c.7 0 1.3-.5 1.4-1.2L18 6.5M10 10v7m4-7v7"/></svg>';
 function renderRecordActions(row){
   var id=infoAttr(detailRowKey(row)),state=deleteActionState(row),edit=rowEditAction(row);
   if(state==='hidden')return edit;
   var reason=state==='disabled'?manualDeleteReason(row):'';
-  return edit+'<button type="button" class="row-text-action danger" data-record="'+id+'" onclick="openDeleteRecord(this.dataset.record)"'+(reason?' disabled title="'+infoAttr(reason)+'"':'')+'>删除</button>';
+  return edit+'<button type="button" class="delete-icon" aria-label="删除明细：'+infoAttr(row.talent||row.vid)+'" data-record="'+id+'" onclick="openDeleteRecord(this.dataset.record)"'+(reason?' disabled title="'+infoAttr(reason)+'"':' title="删除明细"')+'>'+DELETE_ICON+'</button>';
 }
 
 var MANUAL_ENTRY_KEYS=['offlineAmount','payType','share','rebate','contentTag','accountTag','owner'];
@@ -2960,7 +2965,7 @@ function renderTagLibrary(){
   var s=libraryScope,scopes=s.cat===CATS[0]?CATS:[CATS[0],s.cat];
   var rows=scopes.flatMap(cat=>categoryTagCatalog(cat,s.key).map(name=>({cat,name})));
   tagLibraryDialog.querySelectorAll('[data-lib-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.libKey===s.key)));
-  document.getElementById('tagLibraryList').innerHTML=rows.length?rows.map(({cat,name})=>'<tr><td>'+infoAttr(cat)+'</td><td>'+infoAttr(name)+'</td><td><button type="button" data-tag-scope="'+infoAttr(cat)+'" data-tag-delete="'+infoAttr(name)+'" aria-label="删除'+infoAttr(cat)+'标签：'+infoAttr(name)+'">删除</button></td></tr>').join(''):'<tr><td colspan="3" class="tag-empty">暂无'+(s.key==='accountTag'?'账号标签':'视频标签')+'</td></tr>';
+  document.getElementById('tagLibraryList').innerHTML=rows.length?rows.map(({cat,name})=>'<tr><td>'+infoAttr(cat)+'</td><td>'+infoAttr(name)+'</td><td><button type="button" class="delete-icon" title="删除标签" data-tag-scope="'+infoAttr(cat)+'" data-tag-delete="'+infoAttr(name)+'" aria-label="删除'+infoAttr(cat)+'标签：'+infoAttr(name)+'">'+DELETE_ICON+'</button></td></tr>').join(''):'<tr><td colspan="3" class="tag-empty">暂无'+(s.key==='accountTag'?'账号标签':'视频标签')+'</td></tr>';
 }
 function closeTagLibrary(){
   if(!tagLibraryDialog.open)return;
